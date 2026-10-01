@@ -2944,7 +2944,7 @@ MonoBehaviour:
   active: 1
   blockInteraction: 0
   failBranch: 
-  sceneName: Forest
+  sceneName: Forest2
   spawnPointIndex: 0
   sceneVariant: 0
   skybox: {fileID: 2100000, guid: ceb0a3ed2cb53a94fa21843cc958c52b, type: 2}

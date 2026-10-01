@@ -14,9 +14,9 @@ public class EnemyFinalBoss : EnemyCombatant
         base.DefaultAttack();
     }
 
-    public override float TakeDamage(Combatant caller, float baseDamage, DamageType damageType)
+    public override float TakeDamage(Combatant caller, float baseDamage, DamageType damageType, int triggerStatusEffect=1)
     {
-        float dmg = base.TakeDamage(caller, baseDamage, damageType);
+        float dmg = base.TakeDamage(caller, baseDamage, damageType, triggerStatusEffect);
         if(damageType != DamageType.None){
             if(weaknesses.Contains(damageType))
             {

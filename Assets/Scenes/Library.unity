@@ -5182,9 +5182,9 @@ MonoBehaviour:
   active: 1
   blockInteraction: 0
   failBranch: 
-  sceneName: Library
+  sceneName: TorchHouse
   spawnPointIndex: 0
-  sceneVariant: 0
+  sceneVariant: 1
   skybox: {fileID: 0}
   cameraTarget: {fileID: 520141413}
 --- !u!114 &399412744
@@ -17010,18 +17010,21 @@ MonoBehaviour:
       itemName: Viking Helmet
       quantity: 1
       description: 
+      mpCost: 0
       function: 
     cost: 50
   - item:
       itemName: DrPepper
       quantity: 2
       description: 
+      mpCost: 0
       function: 
     cost: 100
   - item:
       itemName: Hair Mace
       quantity: 1
       description: 
+      mpCost: 0
       function: 
     cost: 150
   cancel: {fileID: 0}

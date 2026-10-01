@@ -41,7 +41,7 @@ public class EnemyLibrarian : EnemyCombatant
         foreach(EnemyCombatant ally in allies)
         {
             ally.RemoveStatusEffect("");
-            ally.TakeDamage(this,9999,DamageType.Psychic);
+            ally.TakeDamage(this,9999,DamageType.Psychic,1);
             books ++;
         }
         Attack(

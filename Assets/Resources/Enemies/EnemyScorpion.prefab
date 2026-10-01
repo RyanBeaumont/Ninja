@@ -75,14 +75,15 @@ MonoBehaviour:
     damageType: 0
     targetType: 1
     statusEffect:
-      name: Poison
+      name: Poisoned
       stat: 
       sprite: {fileID: 0}
-      amount: 2
+      amount: 1
       description: 
       additive: 1
       duration: 2
       removeOnHit: 0
+      buff: 0
       caller: {fileID: 0}
       statusUpdate: 0
       particleEffect: {fileID: 0}
@@ -97,7 +98,7 @@ MonoBehaviour:
     damageType: 1
     targetType: 1
     statusEffect:
-      name: Poison
+      name: Poisoned
       stat: 
       sprite: {fileID: 0}
       amount: 2
@@ -105,6 +106,7 @@ MonoBehaviour:
       additive: 1
       duration: 2
       removeOnHit: 0
+      buff: 1
       caller: {fileID: 0}
       statusUpdate: 0
       particleEffect: {fileID: 0}
@@ -119,14 +121,15 @@ MonoBehaviour:
     damageType: 0
     targetType: 1
     statusEffect:
-      name: Poison
+      name: Poisoned
       stat: 
       sprite: {fileID: 0}
-      amount: 10
+      amount: 5
       description: 
       additive: 1
-      duration: 1
+      duration: 5
       removeOnHit: 0
+      buff: 0
       caller: {fileID: 0}
       statusUpdate: 0
       particleEffect: {fileID: 0}
@@ -166,6 +169,7 @@ MonoBehaviour:
       additive: 1
       duration: -1
       removeOnHit: 0
+      buff: 1
       caller: {fileID: 0}
       statusUpdate: 0
       particleEffect: {fileID: 0}

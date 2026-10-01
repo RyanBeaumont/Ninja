@@ -29,7 +29,7 @@ public class Card
     [Header("Rules")]
     public CardClass cardClass;
     public int cost;
-    public int tempCost = 0;
+    public int tempCost = -1;
     public int tpCost = 0;
     public int level = 0;
     public int discardCost = 0;
@@ -76,7 +76,6 @@ public class CardDatabase : MonoBehaviour
             se.additive = so.statusEffect.additive;
             se.removeOnHit = so.statusEffect.removeOnHit;
             se.particleEffect = so.statusEffect.particleEffect;
-            return se;
         }
         else
         {
@@ -137,13 +136,13 @@ public class CardDatabase : MonoBehaviour
             cardName = "Basic Strike",
             description = "A basic bludgeoning attack.",
             cost = 2,
-            level = 0,
+            level = 1,
             artwork = "IconFist",
             effects = new List<GameAction>()
             {
                 new DamageAction()
                 {
-                    damage = "15 + 15*LOW",
+                    damage = "20 + 20*LOW",
                     animation = "Jab",
                     damageType = DamageType.Bludgeoning,
                     targetType = TargetType.SingleEnemy,
@@ -155,16 +154,35 @@ public class CardDatabase : MonoBehaviour
 
         allCards.Add(new Card()
         {
+            cardName = "Channel Rage",
+            description = "Gain 3 levels of Strength this turn",
+            cost = 1,
+            cardClass = CardClass.None,
+            artwork = "IconSuperSaiyan",
+            level = 3,
+            effects = new List<GameAction>()
+            {
+                new StatusEffectAction()
+                {
+                    animation = "Burst",
+                    targetType = TargetType.Self,
+                    statusEffect = getStatusEffect("Rage",3,1)
+                }
+            }
+        });
+
+        allCards.Add(new Card()
+        {
             cardName = "Basic Slice",
             description = "A basic slashing attack.",
             cost = 2,
-            level = 0,
+            level = 1,
             artwork = "IconKnife",
             effects = new List<GameAction>()
             {
                 new DamageAction()
                 {
-                    damage = "15 + 15*LOW",
+                    damage = "20 + 20*LOW",
                     animation = "SwordBackhand",
                     damageType = DamageType.Slashing,
                     targetType = TargetType.SingleEnemy,
@@ -185,7 +203,7 @@ public class CardDatabase : MonoBehaviour
             {
                 new DamageAction()
                 {
-                    damage = "8 + 8*MED",
+                    damage = "10 + 10*MED",
                     animation = "Slap",
                     damageType = DamageType.Bludgeoning,
                     targetType = TargetType.SingleEnemy,
@@ -238,6 +256,58 @@ public class CardDatabase : MonoBehaviour
             }
         });
 
+         allCards.Add(new Card()
+        {
+            cardName = "Cheap Shot",
+            description = "Deal pure damage that always crits",
+            cost = 2,
+            level = 3,
+            artwork = "IconGroin",
+            effects = new List<GameAction>()
+            {
+                new AddCardAction()
+                {
+                    animation = "Rage",
+                    cardName = "Critical Hit",
+                    quantity = 1
+                },
+                new DamageAction()
+                {
+                    damage = "20 + 20*MED",
+                    animation = "Uppercut",
+                    receivingAnimation = "GroinHit",
+                    damageType = DamageType.None,
+                    targetType = TargetType.SingleEnemy,
+                    hits = 1,
+                    pattern = "3"
+                },
+                
+            }
+        });
+
+         allCards.Add(new Card()
+        {
+            cardName = "Smart Setup",
+            description = "Set up all enemies. When they take a heavy hit, draw a card",
+            cost = 1,
+            level = 3,
+            artwork = "IconKnife",
+            effects = new List<GameAction>()
+            {
+                new DamageAction()
+                {
+                    damage = "5 + 5*HIGH",
+                    targetType = TargetType.AllEnemies,
+                    animation = "KnifeBackhand",
+                    statusEffect = getStatusEffect("DrawOnHit"),
+                    damageType = DamageType.Slashing,
+                    hits = 1,
+                    pattern = "1"
+                },
+                
+            }
+        });
+
 
         allCards.Add(new Card()
         {
@@ -256,6 +326,29 @@ public class CardDatabase : MonoBehaviour
                     targetType = TargetType.AllEnemies,
                     hits = 1,
                     pattern = "1 1 1"
+                }
+            }
+        });
+
+        allCards.Add(new Card()
+        {
+            cardName = "Uppercut",
+            description = "Off-balance the enemy. Next heavy hit deals bonus damage",
+            cost = 2,
+            level = 1,
+            cardClass = CardClass.None,
+            artwork = "IconUppercut",
+            effects = new List<GameAction>()
+            {
+                new DamageAction()
+                {
+                    damage = "10 + 10*MED",
+                    animation = "Uppercut",
+                    damageType = DamageType.Bludgeoning,
+                    targetType = TargetType.SingleEnemy,
+                    statusEffect = getStatusEffect("Off-Balance"),
+                    hits = 1,
+                    pattern = "1 1"
                 }
             }
         });
@@ -280,12 +373,115 @@ public class CardDatabase : MonoBehaviour
         
 
         //---------------MONSTER LOOT----------------
+         allCards.Add(new Card()
+        {
+            cardName = "C-C-Combo",
+            cardClass = CardClass.None,
+            description = "3 Hits",
+            cost = 2,
+            level = 1,
+            artwork = "IconMultiFist",
+            effects = new List<GameAction>()
+            {
+                new DamageAction()
+                {
+                    damage = "8 + 8*LOW",
+                    animation = "PunchCombo",
+                    damageType = DamageType.Bludgeoning,
+                    targetType = TargetType.SingleEnemy,
+                    hits = 3,
+                    pattern = " 111"
+                }
+            }
+        });
 
+         allCards.Add(new Card()
+        {
+            cardName = "Gather Hella Chi",
+            description = "Draw 3 cards",
+            artwork = "IconCard",
+            cost = 4,
+            level = 4,
+            effects = new List<GameAction>()
+            {
+            new DrawCardsAction()
+                {
+                    cardCount = 3,
+                    animation = "GatherChi",
+                    targetType = TargetType.Self
+                }
+            }
+        });
 
         allCards.Add(new Card()
         {
-            cardName = "Poison Vial",
-            description = "Apply 2 poison",
+            cardName = "Think, Dammit",
+            description = "Drain your MP and draw that many cards",
+            artwork = "IconCard",
+            cost = 1,
+            level = 4,
+            effects = new List<GameAction>()
+            {
+            new DrawCardsMPAction()
+                {
+                    animation = "GatherChi",
+                    targetType = TargetType.Self
+                }
+            }
+        });
+
+        allCards.Add(new Card()
+        {
+            cardName = "Double Draw",
+            description = "Draw an extra card each turn",
+            cost = 3,
+            cardClass = CardClass.None,
+            artwork = "IconCard",
+            level = 15,
+            effects = new List<GameAction>()
+            {
+                new StatusEffectAction()
+                {
+                    animation = "Levitate",
+                    targetType = TargetType.Self,
+
+                    statusEffect = getStatusEffect("Draw")
+                },
+
+            }
+        });
+
+        allCards.Add(new Card()
+        {
+            cardName = "Heavy Blow",
+            description = "Deal heavy damage. Gain 2 fewer MP next turn",
+            cost = 2,
+            level = 11,
+            artwork = "IconSlash",
+            effects = new List<GameAction>()
+            {
+                
+                new StatusEffectAction()
+                {
+                    statusEffect = getStatusEffect("Exhausted",2,2),
+                    targetType = TargetType.Self,
+                    animation = "IdleDrunk"
+                },
+                new DamageAction()
+                {
+                    damage = "40 + 40*MED",
+                    animation = "SwordHeavy",
+                    damageType = DamageType.Slashing,
+                    targetType = TargetType.SingleEnemy,
+                    hits = 1,
+                    pattern = "1  222"
+                },
+            }
+        }); 
+        allCards.Add(new Card()
+        {
+            cardName = "Shame On You",
+            description = "Apply 2 Shame",
             cost = 2,
             level = 2,
             artwork = "IconDeath2",
@@ -298,7 +494,7 @@ public class CardDatabase : MonoBehaviour
                     animation = "Throw",
                     damageType = DamageType.Bludgeoning,
                     targetType = TargetType.SingleEnemy,
-                    statusEffect = getStatusEffect("Poisoned", 2, -1),
+                    statusEffect = getStatusEffect("Shamed", 2, -1),
                     hits = 1,
                     pattern = "22"
                 }
@@ -327,7 +523,7 @@ public class CardDatabase : MonoBehaviour
 
         allCards.Add(new Card()
         {
-            cardName = "M-M-Mystery Block",
+            cardName = "Anime Block",
             description = "Take half incoming damage",
             cost = 1,
             cardClass = CardClass.None,
@@ -346,26 +542,6 @@ public class CardDatabase : MonoBehaviour
             }
         });
 
-        allCards.Add(new Card()
-        {
-            cardName = "Combat E-S-Pow",
-            description = "3 turns: Draw a card when hitting a weakness",
-            cost = 4,
-            cardClass = CardClass.None,
-            artwork = "IconCard",
-            level = 2,
-            effects = new List<GameAction>()
-            {
-                new StatusEffectAction()
-                {
-                    animation = "Levitate",
-                    targetType = TargetType.Self,
-
-                    statusEffect = getStatusEffect("DrawOnCrit")
-                },
-
-            }
-        });
 
         allCards.Add(new Card()
         {
@@ -399,7 +575,7 @@ public class CardDatabase : MonoBehaviour
             {
                 new DamageAction()
                 {
-                    damage = "10 + 10*HIGHPSY",
+                    damage = "8 + 8*HIGHPSY",
                     animation = "PsychicLift",
                     damageType = DamageType.Psychic,
                     targetType = TargetType.SingleEnemy,
@@ -421,7 +597,7 @@ public class CardDatabase : MonoBehaviour
             {
                 new DamageAction()
                 {
-                    damage = "15 + 15*LOW",
+                    damage = "20 + 20*LOW",
                     animation = "Jab",
                     damageType = DamageType.Bludgeoning,
                     targetType = TargetType.SingleEnemy,
@@ -441,7 +617,7 @@ public class CardDatabase : MonoBehaviour
         allCards.Add(new Card()
         {
             cardName = "Psychoslash",
-            description = "A powerful slash attack.",
+            description = "A more powerfuller slash attack.",
             cost = 4,
             level = 6,
             artwork = "IconSlash",
@@ -449,7 +625,7 @@ public class CardDatabase : MonoBehaviour
             {
                 new DamageAction()
                 {
-                    damage = "50 + 50*MED",
+                    damage = "40 + 40*MED",
                     animation = "LongswordBlast",
                     damageType = DamageType.Slashing,
                     targetType = TargetType.SingleEnemy,
@@ -458,6 +634,7 @@ public class CardDatabase : MonoBehaviour
                 }
             }
         });
+
 
 
         allCards.Add(new Card()
@@ -471,7 +648,7 @@ public class CardDatabase : MonoBehaviour
             {
                 new DamageAction()
                 {
-                    damage = "40 + 40*LOW",
+                    damage = "20 + 20*LOW",
                     animation = "Sweep",
                     damageType = DamageType.Bludgeoning,
                     targetType = TargetType.AllEnemies,
@@ -488,17 +665,16 @@ public class CardDatabase : MonoBehaviour
             description = "Stun the opponent",
             artwork = "IconFist",
             cost = 4,
-            cardClass = CardClass.Grappler,
             level = 9,
             effects = new List<GameAction>()
             {
                 new DamageAction()
                 {
-                    damage = "40 + 40*MED",
+                    damage = "30 + 30*MED",
                     animation = "Punch",
                     damageType = DamageType.Bludgeoning,
                     targetType = TargetType.SingleEnemy,
-                    statusEffect = getStatusEffect("Stunned"),
+                    statusEffect = getStatusEffect("Stunned",1,-1),
                     hits = 1,
                     pattern = "2 3"
                 }
@@ -514,11 +690,11 @@ public class CardDatabase : MonoBehaviour
         allCards.Add(new Card()
         {
             cardName = "Sugar Rush",
-            description = "Snort raw sugar. Gain 1 MP",
+            description = "Snort raw sugar. Gain 1 MP. Draw 1 card",
             cost = 0,
             cardClass = CardClass.Ninja,
             artwork = "IconSuperSaiyan",
-            level = 6,
+            level = 3,
             effects = new List<GameAction>()
             {
                 new GainMPAction()
@@ -526,57 +702,75 @@ public class CardDatabase : MonoBehaviour
                     animation = "Burst",
                     mpAmount = "1"
                 },
+                new DrawCardsAction()
+                {
+                    animation = "Burst",
+                    cardCount = 1
+                },
 
             }
         });
          allCards.Add(new Card()
         {
-            cardName = "Quick Strike",
-            description = "Gain 2 MP",
-            cost = 2,
-            level = 3,
-            artwork = "IconFist",
+            cardName = "Slap of Shame",
+            description = "Don't even START with me",
+            cost = 0,
+            level = 1,
+            artwork = "IconSlap",
             cardClass = CardClass.Ninja,
             effects = new List<GameAction>()
             {
                 new DamageAction()
                 {
                     damage = "10+10*LOW",
-                    animation = "KnifeBackhand",
+                    animation = "Slap",
                     damageType = DamageType.Bludgeoning,
                     targetType = TargetType.SingleEnemy,
                     hits = 1,
-                    bonusActions = 1,
-                    pattern = "22"
-                },
-                new GainMPAction()
-                {
-                    mpAmount = "2",
-                    animation = "GatherChi",
-                    targetType = TargetType.None
+                    pattern = "2",
+                    statusEffect = getStatusEffect("Shamed",1,-1),
                 }
             }
         });
 
         allCards.Add(new Card()
         {
-            cardName = "Poison Strike",
-            description = "Apply 3 poison",
+            cardName = "Can o' Whoopin",
+            description = "Add 3 Slaps of Shame to your hand",
+            cost = 3,
+            cardClass = CardClass.Ninja,
+            level = 8,
+            artwork = "IconSlap",
+            effects = new List<GameAction>()
+            {
+                new AddCardAction()
+                {
+                    cardName = "Slap of Shame",
+                    targetType = TargetType.Self,
+                    quantity = 3,
+                    animation = "Sass"
+                }
+            }
+        });
+
+        allCards.Add(new Card()
+        {
+            cardName = "Kick of Shame",
+            description = "Apply 3 Shame",
             cost = 1,
-            level = 1,
-            artwork = "IconDeath",
+            level = 6,
+            artwork = "IconKick",
             cardClass = CardClass.Ninja,
             effects = new List<GameAction>()
             {
                 new DamageAction()
                 {
                     damage = "10*LOW",
-                    animation = "KnifeBackhand",
-                    damageType = DamageType.Slashing,
+                    animation = "SplitKick",
+                    damageType = DamageType.Bludgeoning,
                     targetType = TargetType.SingleEnemy,
-                    statusEffect = getStatusEffect("Poisoned", 3, -1),
+                    statusEffect = getStatusEffect("Shamed", 3, -1),
                     hits = 1,
-                    bonusActions = 1,
                     pattern = "22"
                 }
             }
@@ -586,10 +780,10 @@ public class CardDatabase : MonoBehaviour
         {
             cardName = "Flurry of Blows",
             description = "3 turns: Strike again for each hit against a weakness",
-            cost = 4,
+            cost = 3,
             cardClass = CardClass.Ninja,
             artwork = "IconNinja",
-            level = 4,
+            level = 9,
             effects = new List<GameAction>()
             {
                 new StatusEffectAction()
@@ -606,20 +800,20 @@ public class CardDatabase : MonoBehaviour
         allCards.Add(new Card()
         {
             cardName = "Dual Blades",
-            description = "Throw 2 poisoned knives at random",
-            cost = 3,
-            level = 2,
+            description = "Throw 2 shameful knives at random",
+            cost = 2,
+            level = 5,
             artwork = "IconDoubleKnife",
             cardClass = CardClass.Ninja,
             effects = new List<GameAction>()
             {
                 new DamageAction()
                 {
-                    damage = "10 + 10*MED",
+                    damage = "15 + 15*MED",
                     animation = "ThrowKnife",
                     damageType = DamageType.Slashing,
                     targetType = TargetType.None,
-                    statusEffect = getStatusEffect("Poisoned", 1, -1),
+                    statusEffect = getStatusEffect("Shamed", 1, -1),
                     hits = 2,
                     loopAnimation = true,
                     pattern = "11"
@@ -631,7 +825,7 @@ public class CardDatabase : MonoBehaviour
             cardName = "Stabby Stab",
             description = "Strikes for each hit you've dealt including items",
             cost = 2,
-            level = 3,
+            level = 2,
             artwork = "IconKnife",
             cardClass = CardClass.Ninja,
             effects = new List<GameAction>()
@@ -642,7 +836,7 @@ public class CardDatabase : MonoBehaviour
                     animation = "SwordBackhand",
                     damageType = DamageType.Slashing,
                     targetType = TargetType.SingleEnemy,
-                    statusEffect = getStatusEffect("Poisoned", 1, -1),
+                    statusEffect = getStatusEffect("Shamed", 1, -1),
                     hits = 1,
                     loopAnimation = true,
                     pattern = "11  2"
@@ -666,18 +860,18 @@ public class CardDatabase : MonoBehaviour
                     targetType = TargetType.SingleEnemy,
                     damageType = DamageType.Slashing,
                     animation = "SwordWhirlwind",  
-                    damage = "30 + 30*MED",
-                    statusEffect = getStatusEffect("Weak", 1, 1),
+                    damage = "20 + 20*MED",
+                    statusEffect = getStatusEffect("Weak", 2, 1),
                     pattern = "2 2"
                 },
             }
         });
          allCards.Add(new Card()
         {
-            cardName = "Get Poison'd",
-            description = "Your hits apply Poison for 2 turns",
+            cardName = "Dishonor!",
+            description = "Your hits apply Shame for 2 turns",
             cost = 2,
-            level = 4,
+            level = 11,
             artwork = "IconDeath2",
             cardClass = CardClass.Ninja,
             effects = new List<GameAction>()
@@ -694,10 +888,10 @@ public class CardDatabase : MonoBehaviour
         {
             cardName = "Tactical Reload",
             cardClass = CardClass.Ninja,
-            description = "Discard your hand and draw cards based on your PSY",
+            description = "Discard your hand and draw cards equal to your max MP",
             artwork = "IconCard",
             cost = 3,
-            level = 5,
+            level = 7,
             effects = new List<GameAction>()
             {
                 new DrawUntilAction()
@@ -708,117 +902,56 @@ public class CardDatabase : MonoBehaviour
                 }
             }
         });
+        
         allCards.Add(new Card()
         {
-            cardName = "Death Bomb",
-            description = "Attach a sticky bomb. When they Die, they Explode",
-            cost = 3,
-            level = 6,
-            artwork = "IconBomb",
-            cardClass = CardClass.Ninja,
-            effects = new List<GameAction>()
-            {
-                new DamageAction()
-                {
-                    damage = "1",
-                    animation = "Throw",
-                    damageType = DamageType.Bludgeoning,
-                    targetType = TargetType.Any,
-                    statusEffect = getStatusEffect("Death Bomb", 1, -1),
-                    hits = 1,
-                    pattern = "2"
-                }
-            }
-        });
-
-        allCards.Add(new Card()
-        {
-            cardName = "Shopping Spree",
-            description = "An attack that reduces the cost of all cards in hand.",
-            artwork = "IconSuperSaiyan",
-            cardClass = CardClass.Ninja,
-            level = 10,
-            cost = 4,
-            effects = new List<GameAction>()
-            {
-                new ReduceCostAction
-                {
-                    animation = "Slash",
-                    damage = "15 + 15*MEDPSY",
-                    damageType = DamageType.Slashing,
-                    targetType = TargetType.SingleEnemy,
-                    hits = 1,
-                    pattern = "1 3"
-                }
-            }
-        });
-        /*
-        allCards.Add(new Card()
-        {
-            cardName = "Speed Boost",
-            description = "Choose an ally to gain increased speed",
-            cost = 3,
-            level = 99,
-            artwork = "IconNinja",
-            cardClass = CardClass.Ninja,
-            effects = new List<GameAction>()
-            {
-                new StatusEffectAction()
-                {
-                    animation = "NinjaIdle",
-                    targetType = TargetType.SingleAlly,
-                    statusEffect = getStatusEffect("Speed Boost", 20, 3)
-                },
-            }
-        });
-
-
-        allCards.Add(new Card()
-        {
-            cardName = "Deploy Cat",
-            description = "Deploy Assault Kitten to the battlefield",
-            cost = 20,
-            artwork = "IconSuperSaiyan",
-            cardClass = CardClass.Ninja,
-            level = 99,
-            effects = new List<GameAction>()
-            {
-                new SummonAction()
-                {
-                    enemy = false,
-                    summon = Resources.Load<GameObject>("Enemies/EnemySpartan")
-                }
-            }
-        });
-        */
-
-        allCards.Add(new Card()
-        {
-            cardName = "It Was HIM!",
-            description = "Enemies can only target the chosen ally. Play again",
+            cardName = "Smackdown",
+            description = "Convert all your Critical Hit cards to Slaps of Shame",
             cost = 1,
-            level = 3,
-            artwork = "IconTarget",
+            level = 10,
+            artwork = "IconCard",
             cardClass = CardClass.Ninja,
+            effects = new List<GameAction>()
+            {
+                new ConvertToSlapsAction()
+                {
+                    animation = "Rage",
+                    cardName = "Slap of Shame",
+                    quantity = 0,
+                    targetType = TargetType.Self,
+                }
+            }
+        });
+
+
+        allCards.Add(new Card()
+        {
+            cardName = "Fuelled by Shame",
+            description = "3 turns: Draw a card whenever you Shame an opponent",
+            cost = 4,
+            cardClass = CardClass.Ninja,
+            artwork = "IconCard",
+            level = 13,
             effects = new List<GameAction>()
             {
                 new StatusEffectAction()
                 {
-                    animation = "Objection",
-                    targetType = TargetType.SingleAlly,
-                    statusEffect = getStatusEffect("Taunt", 1, -1),
-                    bonusActions = 1
-                }
+                    animation = "Levitate",
+                    targetType = TargetType.Self,
+
+                    statusEffect = getStatusEffect("DrawOnShame")
+                },
+
             }
         });
 
         allCards.Add(new Card()
         {
-            cardName = "Seven Knives",
-            description = "Costs 50 TP. Throw 7 knives at random",
+            cardName = "Five Knives",
+            description = "Costs 50 TP. Throw 5 knives at random",
             cost = 1,
             tpCost = 50,
-            level = 9,
+            level = 12,
             artwork = "IconDoubleKnife",
             cardClass = CardClass.Ninja,
             effects = new List<GameAction>()
@@ -831,11 +964,11 @@ public class CardDatabase : MonoBehaviour
                 },
                 new DamageAction()
                 {
-                    damage = "20 + 10*LOW",
+                    damage = "10 + 10*LOW",
                     animation = "ThrowKnife",
                     damageType = DamageType.Slashing,
                     targetType = TargetType.None,
-                    hits = 7,
+                    hits = 5,
                     loopAnimation = true,
                     pattern = "1 111 111"
                 }
@@ -848,7 +981,7 @@ public class CardDatabase : MonoBehaviour
         allCards.Add(new Card()
         {
             cardName = "Mind Strike",
-            description = "Deals mental damage that ignores status effects",
+            description = "PSY-based attack that ignores status effects",
             artwork = "IconPsychic",
             cardClass = CardClass.Psychic,
             level = 1,
@@ -857,12 +990,53 @@ public class CardDatabase : MonoBehaviour
             {
                 new DamageAction()
                 {
-                    damage = "30 + 30*HIGHPSY",
+                    damage = "30 + 30*MEDPSY",
                     animation = "PsychicLift",
                     damageType = DamageType.Psychic,
                     targetType = TargetType.SingleEnemy,
                     hits = 1,
+                    triggerStatusEffect = 0,
                     pattern = "3 3"
+                }
+            }
+        });
+
+        /*
+        allCards.Add(new Card()
+        {
+            cardName = "Channel TP",
+            description = "Gain 20 TP",
+            artwork = "IconPsychic",
+            cardClass = CardClass.Psychic,
+            level = 8,
+            cost = 1,
+            effects = new List<GameAction>()
+            {
+                new GainTPAction()
+                {
+                    tpAmount = "15",
+                    animation = "Levitate"
+                }
+            }
+        });
+        */
+
+
+        allCards.Add(new Card()
+        {
+            cardName = "Shopping Spree",
+            description = "Reduce the cost of an ally's cards",
+            artwork = "IconSuperSaiyan",
+            cardClass = CardClass.Psychic,
+            level = 10,
+            cost = 4,
+            effects = new List<GameAction>()
+            {
+                new ReduceCostAction
+                {
+                    animation = "Sass",
+                    targetType = TargetType.SingleAlly,
+                    pattern = "1 3"
                 }
             }
         });
@@ -872,7 +1046,7 @@ public class CardDatabase : MonoBehaviour
             cardName = "See the Future",
             description = "Look at an ally's top 3 cards. You may discard any of them",
             cost = 2,
-            level = 6,
+            level = 5,
             artwork = "IconCard",
             cardClass = CardClass.Psychic,
             effects = new List<GameAction>()
@@ -890,8 +1064,8 @@ public class CardDatabase : MonoBehaviour
         {
             cardName = "Gather Intel",
             description = "Deal 1 hit of each damage type",
-            cost = 2,
-            level = 7,
+            cost = 1,
+            level = 13,
             cardClass = CardClass.Psychic,
             artwork = "IconMultiFist",
             effects = new List<GameAction>()
@@ -936,7 +1110,7 @@ public class CardDatabase : MonoBehaviour
             description = "Steal MP from an enemy equal to your PSY",
             artwork = "IconPsychic",
             cardClass = CardClass.Psychic,
-            level = 4,
+            level = 7,
             cost = 2,
             effects = new List<GameAction>()
             {
@@ -957,7 +1131,7 @@ public class CardDatabase : MonoBehaviour
             
             cardClass = CardClass.Psychic,
             artwork = "IconSuperSaiyan",
-            level = 4,
+            level = 12,
             cost = 1,
             effects = new List<GameAction>()
             {
@@ -981,14 +1155,14 @@ public class CardDatabase : MonoBehaviour
             cardName = "Lightning",
             description = "Attack all enemies each turn until you take damage",
             cost = 3,
-            level = 10,
+            level = 15,
             artwork = "IconShield",
             cardClass = CardClass.Grappler,
             effects = new List<GameAction>()
             {
                 new StatusEffectAction()
                 {
-                    animation = "Rage",
+                    animation = "Burst",
                     targetType = TargetType.Self,
                     statusEffect = getStatusEffect("Lightning", 1, -1)
                 }
@@ -1003,7 +1177,7 @@ public class CardDatabase : MonoBehaviour
             cost = 1,
             cardClass = CardClass.Psychic,
             artwork = "IconPsychic",
-            level = 9,
+            level = 4,
             effects = new List<GameAction>()
             {
                 new CutAction(){},
@@ -1024,22 +1198,21 @@ public class CardDatabase : MonoBehaviour
         allCards.Add(new Card()
         {
             cardName = "Mind War",
-            description = "Drain your MP to deal equivalent psychic damage",
+            description = "You and the target fight. Whoever has more MP takes psychic damage",
             artwork = "IconPsychic",
             cardClass = CardClass.Psychic,
 
-            level = 5,
-            cost = 0,
+            level = 11,
+            cost = 2,
             effects = new List<GameAction>()
             {
-                new ChiBladeAction()
+                new BattleOfWillsAction()
                 {
-                    damage = "MP*10 + MP*10*MEDPSY",
                     animation = "Slash",
                     damageType = DamageType.Psychic,
                     targetType = TargetType.SingleEnemy,
                     hits = 1,
-                    pattern = "2111"
+                    pattern = "233"
                 }
             }
         });
@@ -1050,7 +1223,7 @@ public class CardDatabase : MonoBehaviour
             description = "Deal massive psychic damage to all enemies",
             artwork = "IconSuperSaiyan",
             cardClass = CardClass.Psychic,
-            level = 4,
+            level = 3,
             cost = 6,
             effects = new List<GameAction>()
             {
@@ -1072,7 +1245,7 @@ public class CardDatabase : MonoBehaviour
             description = "Target shares status effects with their team for 3 turns",
             artwork = "IconPsychic",
             cardClass = CardClass.Psychic,
-            level = 6,
+            level = 8,
             cost = 3,
             effects = new List<GameAction>()
             {
@@ -1080,7 +1253,7 @@ public class CardDatabase : MonoBehaviour
                 {
                     targetType = TargetType.SingleEnemy,
                     animation = "KnifeBackhand",
-                    damage = "40 + 40*LOWPSY",
+                    damage = "20 + 20*LOWPSY",
                     damageType = DamageType.Psychic,
                     statusEffect = getStatusEffect("Linked", 0, 2),
                     pattern = "3 3"
@@ -1113,7 +1286,7 @@ public class CardDatabase : MonoBehaviour
             description = "Affected ally gains an additional MP each turn but weakens their DEF. Play again",
             artwork = "IconPsychic",
             cardClass = CardClass.Psychic,
-            level = 8,
+            level = 9,
             cost = 3,
             effects = new List<GameAction>()
             {
@@ -1130,11 +1303,11 @@ public class CardDatabase : MonoBehaviour
         allCards.Add(new Card()
         {
             cardName = "Bounty",
-            description = "Choose an enemy. The first person to hit them gains 2 MP",
+            description = "Choose an enemy. The next person to land a heavy hit on them gains 2 MP",
             artwork = "IconSuperSaiyan",
             cost = 3,
-            cardClass = CardClass.Ninja,
-            level = 9,
+            cardClass = CardClass.Psychic,
+            level = 14,
             effects = new List<GameAction>()
             {
                 new StatusEffectAction()
@@ -1153,7 +1326,7 @@ public class CardDatabase : MonoBehaviour
             artwork = "IconHeal",
             
             cardClass = CardClass.Psychic,
-            level = 9,
+            level = 6,
             cost = 2,
             effects = new List<GameAction>()
             {
@@ -1170,50 +1343,49 @@ public class CardDatabase : MonoBehaviour
         ---------------------------------WARRIOR----------------------------------------------------------
         */
 
+        
         allCards.Add(new Card()
         {
-            cardName = "Uppercut",
-            description = "Knock the enemy off-balance, weakening their DEF",
-            cost = 2,
-            level = 1,
+            cardName = "Search for Answers",
+            description = "Discard 2 cards. Draw 2 cards",
+            artwork = "IconCard",
             cardClass = CardClass.Warrior,
-            artwork = "IconFist",
+            cost = 0,
+            discardCost = 2,
+            level = 9,
             effects = new List<GameAction>()
             {
-                new DamageAction()
+            new DrawCardsAction()
                 {
-                    damage = "15 + 15*MED",
-                    animation = "Uppercut",
-                    damageType = DamageType.Bludgeoning,
-                    targetType = TargetType.SingleEnemy,
-                    statusEffect = getStatusEffect("Off-Balance"),
-                    hits = 1,
-                    pattern = "1 1"
+                    cardCount = 2,
+                    animation = "GatherChi",
+                    targetType = TargetType.Self
                 }
             }
         });
 
         allCards.Add(new Card()
         {
-            cardName = "C-C-Combo",
+            cardName = "Soul Blast",
+            description = "Costs 1 MP less for every 2 cards in your discard pile",
+            cost = 8,
+            level = 6,
             cardClass = CardClass.Warrior,
-            description = "3 Hits",
-            cost = 3,
-            level = 2,
-            artwork = "IconMultiFist",
+            artwork = "IconSlash",
             effects = new List<GameAction>()
             {
                 new DamageAction()
                 {
-                    damage = "15 + 15*LOW",
-                    animation = "PunchCombo",
-                    damageType = DamageType.Bludgeoning,
+                    damage = "40 + 40*MED",
+                    animation = "LongswordBlast",
+                    damageType = DamageType.Slashing,
                     targetType = TargetType.SingleEnemy,
-                    hits = 3,
-                    pattern = " 111"
+                    hits = 1,
+                    pattern = "2 2 2"
                 }
             }
         });
+       
 
         allCards.Add(new Card()
         {
@@ -1240,18 +1412,18 @@ public class CardDatabase : MonoBehaviour
 
         allCards.Add(new Card()
         {
-            cardName = "Adrenaline",
+            cardName = "Feed with Blood",
             cardClass = CardClass.Warrior,
             description = "Gain 2 MP. Must discard 2 cards",
             cost = 0,
             discardCost = 2,
-            level = 6,
+            level = 8,
             artwork = "IconSuperSaiyan",
             effects = new List<GameAction>()
             {
                 new GainMPAction()
                 {
-                    animation = "Burst",
+                    animation = "Cut",
                     mpAmount = "2"
                 }
             }
@@ -1278,11 +1450,12 @@ public class CardDatabase : MonoBehaviour
                 },
                 new DamageAction()
                 {
-                    damage = "70 + 70*MED",
+                    damage = "60 + 60*MED",
                     animation = "Kick",
                     damageType = DamageType.Bludgeoning,
                     targetType = TargetType.SingleEnemy,
                     hits = 1,
+                    increasing = true,
                     pattern = "1 1  2"
                 }
             }
@@ -1297,7 +1470,7 @@ public class CardDatabase : MonoBehaviour
             exile = true,
             cardClass = CardClass.Warrior,
             artwork = "IconBomb",
-            level = 8,
+            level = 12,
             effects = new List<GameAction>()
             {
                 new CutAction(){},
@@ -1318,7 +1491,7 @@ public class CardDatabase : MonoBehaviour
             description = "Heals equal to damage dealt",
             cardClass = CardClass.Warrior,
             artwork = "IconHeal",
-            level = 1,
+            level = 2,
             cost = 3,
             effects = new List<GameAction>()
             {
@@ -1334,33 +1507,64 @@ public class CardDatabase : MonoBehaviour
             }
         });
 
+        
+
         allCards.Add(new Card()
         {
-            cardName = "Channel Rage",
-            description = "A small permanent attack boost",
-            cost = 1,
+            cardName = "Increasing Slash",
+            description = "On play or discard: Empower future Increasing Slashes and Sparta Kicks",
+            cost = 2,
             cardClass = CardClass.Warrior,
             artwork = "IconSuperSaiyan",
-            level = 3,
+            level = 1,
             effects = new List<GameAction>()
             {
                 new StatusEffectAction()
                 {
                     animation = "Burst",
                     targetType = TargetType.Self,
-                    statusEffect = getStatusEffect("Rage",2,-1)
+                    statusEffect = getStatusEffect("Increasing Slash")
+                },
+                new DamageAction()
+                {
+                    damage = "10 + 10*MED",
+                    animation = "LongswordBlast",
+                    damageType = DamageType.Slashing,
+                    targetType = TargetType.SingleEnemy,
+                    hits = 1,
+                    increasing = true,
+                    pattern = "222"
                 }
             }
         });
 
-        
+        allCards.Add(new Card()
+        {
+            cardName = "Combat E-S-Pow",
+            description = "3 turns: Draw a card when hitting a weakness",
+            cost = 2,
+            cardClass = CardClass.Warrior,
+            artwork = "IconCard",
+            level = 10,
+            effects = new List<GameAction>()
+            {
+                new StatusEffectAction()
+                {
+                    animation = "Levitate",
+                    targetType = TargetType.Self,
+
+                    statusEffect = getStatusEffect("DrawOnCrit")
+                },
+
+            }
+        });
 
         allCards.Add(new Card()
         {
             cardName = "Uberslash",
             description = "A powerful slash attack.",
             cost = 4,
-            level = 5,
+            level = 7,
             discardCost = 1,
             cardClass = CardClass.Warrior,
             artwork = "IconSlash",
@@ -1378,40 +1582,14 @@ public class CardDatabase : MonoBehaviour
             }
         });
 
-        allCards.Add(new Card()
-        {
-            cardName = "Heavy Blow",
-            description = "Deal heavy damage. Gain 2 fewer MP next turn",
-            cost = 2,
-            level = 6,
-            artwork = "IconSlash",
-            effects = new List<GameAction>()
-            {
-                
-                new StatusEffectAction()
-                {
-                    statusEffect = getStatusEffect("Exhausted",2,2),
-                    targetType = TargetType.Self,
-                    animation = "IdleDrunk"
-                },
-                new DamageAction()
-                {
-                    damage = "40 + 40*MED",
-                    animation = "SwordHeavy",
-                    damageType = DamageType.Slashing,
-                    targetType = TargetType.SingleEnemy,
-                    hits = 1,
-                    pattern = "1  222"
-                },
-            }
-        });
+        
 
         allCards.Add(new Card()
         {
             cardName = "Wild Swing",
             description = "Play the top card of your deck for free. Exile this card",
-            cost = 2,
-            level = 6,
+            cost = 3,
+            level = 3,
             exile = true,
             artwork = "IconBomb",
             cardClass = CardClass.Warrior,
@@ -1432,7 +1610,7 @@ public class CardDatabase : MonoBehaviour
             {
                 new ExploitWeaknessAction()
                 {
-                    damage = "30 + 30*MED",
+                    damage = "20 + 20*MED",
                     animation = "Uppercut",
                     damageType = DamageType.Bludgeoning,
                     targetType = TargetType.SingleEnemy,
@@ -1446,21 +1624,16 @@ public class CardDatabase : MonoBehaviour
         {
             cardName = "Whirlwind",
             cardClass = CardClass.Warrior,
-            description = "Deal 3 hits to all enemies. Gain 1 less MP next turn",
+            description = "Deal 3 hits to all enemies. Gain 2 less MP next turn",
             cost = 3,
-            level = 7,
+            level = 11,
             artwork = "IconKick",
             effects = new List<GameAction>()
             {
-                new StatusEffectAction()
+               
+               new WhirlwindDamageAction()
                 {
-                    statusEffect = getStatusEffect("Exhausted",1,2),
-                    targetType = TargetType.Self,
-                    animation = "IdleDrunk"
-                },
-               new DamageAction()
-                {
-                    damage = "25 + 25*LOW",
+                    damage = "15 + 15*LOW",
                     animation = "SpinKick",
                     loopAnimation = true,
                     damageType = DamageType.Bludgeoning,
@@ -1498,7 +1671,7 @@ public class CardDatabase : MonoBehaviour
             cardName = "Here It Comes!",
             description = "Double your STRENGTH for your next turn",
             cost = 4,
-            level = 9,
+            level = 14,
             artwork = "IconSuperSaiyan",
             cardClass = CardClass.Warrior,
             effects = new List<GameAction>()
@@ -1518,7 +1691,8 @@ public class CardDatabase : MonoBehaviour
             description = "Deal damage based on missing HP",
             cost = 3,
             discardCost = 1,
-            level = 10,
+            cardClass = CardClass.Warrior,
+            level = 15,
             artwork = "IconDeath",
             effects = new List<GameAction>()
             {
@@ -1531,30 +1705,7 @@ public class CardDatabase : MonoBehaviour
                     pattern = "1  222"
                 },
             }
-        });
-
-        allCards.Add(new Card()
-        {
-            cardName = "Double Draw",
-            description = "Draw an extra card each turn",
-            cost = 3,
-            cardClass = CardClass.Warrior,
-            artwork = "IconCard",
-            level = 10,
-            effects = new List<GameAction>()
-            {
-                new StatusEffectAction()
-                {
-                    animation = "Levitate",
-                    targetType = TargetType.Self,
-
-                    statusEffect = getStatusEffect("Draw")
-                },
-
-            }
-        });
-
-        
+        });        
         
 
         /*
@@ -1564,9 +1715,9 @@ public class CardDatabase : MonoBehaviour
                 allCards.Add(new Card()
         {
             cardName = "Headbutt",
-            description = "Deal damage WITH YOUR HEAD. Knock the enemy Prone",
+            description = "Deal damage WITH YOUR HEAD. The next heavy hit will stun.",
             cost = 2,
-            level = 1,
+            level = 6,
             cardClass = CardClass.Grappler,
             artwork = "IconHeadbutt",
             effects = new List<GameAction>()
@@ -1577,13 +1728,14 @@ public class CardDatabase : MonoBehaviour
                     animation = "headbutt",
                     damageType = DamageType.Bludgeoning,
                     targetType = TargetType.SingleEnemy,
-                    statusEffect = getStatusEffect("Prone"),
+                    statusEffect = getStatusEffect("Concussed"),
                     hits = 1,
                     pattern = "2"
                 }
             }
         });
 
+/*
                 allCards.Add(new Card()
         {
             cardName = "Re-Concuss",
@@ -1606,6 +1758,7 @@ public class CardDatabase : MonoBehaviour
                 }
             }
         });
+        */
 
         allCards.Add(new Card()
         {
@@ -1613,7 +1766,7 @@ public class CardDatabase : MonoBehaviour
             cardClass = CardClass.Grappler,
             description = "Stun the opponent and yourself",
             cost = 2,
-            level = 4,
+            level = 14,
             artwork = "IconSuperSaiyan",
             effects = new List<GameAction>()
             {
@@ -1625,10 +1778,11 @@ public class CardDatabase : MonoBehaviour
                 },
                new DamageAction()
                 {
-                    damage = "40 + 20*MED",
+                    damage = "20 + 20*MED",
                     animation = "headbutt",
                     damageType = DamageType.Bludgeoning,
                     targetType = TargetType.SingleEnemy,
+                    statusEffect = getStatusEffect("Stunned",1,1),
                     hits = 1,
                     pattern = "2 2 2"
                 }
@@ -1639,38 +1793,66 @@ public class CardDatabase : MonoBehaviour
 
         allCards.Add(new Card()
         {
-            cardName = "Rock Solid",
+            cardName = "Casual Lean",
             description = "Increase your team's DEF. Counterattacks trigger Off-Balance",
             cost = 3,
-            level = 3,
+            level = 1,
             artwork = "IconShield",
             cardClass = CardClass.Grappler,
             effects = new List<GameAction>()
             {
                 new StatusEffectAction()
                 {
-                    animation = "ArmsCrossed",
+                    animation = "CasualLean",
                     targetType = TargetType.AllAllies,
-                    statusEffect = getStatusEffect("Rock Solid", 0, 2)
+                    statusEffect = getStatusEffect("Casual Lean", 0, 2)
                 }
             }
         });
 
         allCards.Add(new Card()
         {
-            cardName = "Back Stance",
-            description = "3 turns: Increase your counter damage",
+            cardName = "Insult",
+            description = "Enemies only target you, and your counter damage is increased",
             cost = 2,
-            level = 6,
-            artwork = "IconShield",
+            level = 8,
+            artwork = "IconObjection",
             cardClass = CardClass.Grappler,
             effects = new List<GameAction>()
             {
                 new StatusEffectAction()
                 {
                     animation = "Rage",
-                    targetType = TargetType.AllAllies,
-                    statusEffect = getStatusEffect("IncreasedCounter", 0, 2)
+                    targetType = TargetType.Self,
+                    statusEffect = getStatusEffect("IncreasedCounter", 1, 1)
+                },
+                new StatusEffectAction()
+                {
+                    animation = "Objection",
+                    targetType = TargetType.Self,
+                    statusEffect = getStatusEffect("Taunt", 1, 1)
+                }
+            }
+        });
+        allCards.Add(new Card()
+        {
+            cardName = "Death Bomb",
+            description = "Attach a sticky bomb. When they Die, they Explode",
+            cost = 3,
+            level = 11,
+            artwork = "IconBomb",
+            cardClass = CardClass.Grappler,
+            effects = new List<GameAction>()
+            {
+                new DamageAction()
+                {
+                    damage = "1",
+                    animation = "Throw",
+                    damageType = DamageType.Bludgeoning,
+                    targetType = TargetType.Any,
+                    statusEffect = getStatusEffect("Death Bomb", 1, -1),
+                    hits = 1,
+                    pattern = "2"
                 }
             }
         });
@@ -1678,20 +1860,21 @@ public class CardDatabase : MonoBehaviour
         allCards.Add(new Card()
         {
             cardName = "Y.E.E.T.",
-            description = "Throw an off-balance or prone enemy for massive damage",
-            cost = 3,
-            level = 2,
+            description = "Throw the enemy. All on-hit effects are triggered twice",
+            cost = 4,
+            level = 5,
             cardClass = CardClass.Grappler,
             artwork = "IconGrab",
             effects = new List<GameAction>()
             {
-                new SuplexDamageAction()
+                new DamageAction()
                 {
-                    damage = "60 + 60*HIGH",
+                    damage = "30 + 30*MED",
                     animation = "SlamAttacker",
                     receivingAnimation = "SlamVictim",
                     damageType = DamageType.Bludgeoning,
                     targetType = TargetType.SingleEnemy,
+                    triggerStatusEffect = 2,
                     hits = 1,
                     pattern = "1 11  2"
                 }
@@ -1700,17 +1883,41 @@ public class CardDatabase : MonoBehaviour
 
         allCards.Add(new Card()
         {
-            cardName = "Untouchable",
+            cardName = "S.L.A.M.",
+            description = "Throw the enemy. Reapply all on-hit effects",
+            cost = 4,
+            level = 2,
+            cardClass = CardClass.Grappler,
+            artwork = "IconGrab",
+            effects = new List<GameAction>()
+            {
+                new ReapplyDebuffsAction()
+                {
+                    damage = "30 + 30*MED",
+                    animation = "SlamAttacker",
+                    receivingAnimation = "SlamVictim",
+                    damageType = DamageType.Bludgeoning,
+                    targetType = TargetType.SingleEnemy,
+                    triggerStatusEffect = 1,
+                    hits = 1,
+                    pattern = "1 11  2"
+                }
+            }
+        });
+
+        allCards.Add(new Card()
+        {
+            cardName = "Rock Solid Abs",
             description = "You or an ally will automatically block 1 hit",
             cost = 2,
             cardClass = CardClass.Grappler,
             artwork = "IconShield",
-            level = 3,
+            level = 7,
             effects = new List<GameAction>()
             {
                 new StatusEffectAction()
                 {
-                    animation = "BlockSuccess",
+                    animation = "Rage",
                     targetType = TargetType.SingleAlly,
                     statusEffect = getStatusEffect("Block")
                 },
@@ -1725,7 +1932,7 @@ public class CardDatabase : MonoBehaviour
             cost = 5,
             cardClass = CardClass.Grappler,
             artwork = "IconShield",
-            level = 11,
+            level = 13,
             effects = new List<GameAction>()
             {
                 new StatusEffectAction()
@@ -1750,7 +1957,7 @@ public class CardDatabase : MonoBehaviour
             description = "Re-use your last played card",
             artwork = "IconGrab",
             cardClass = CardClass.Grappler,
-            level = 6,
+            level = 10,
             cost = 3,
             effects = new List<GameAction>()
             {
@@ -1767,7 +1974,7 @@ public class CardDatabase : MonoBehaviour
             cardName = "Identify Weakness",
             description = "3 turns: Hitting the enemy's weakness inflicts Off-Balance",
             cost = 2,
-            level = 4,
+            level = 3,
             cardClass = CardClass.Grappler,
             artwork = "IconTarget",
             effects = new List<GameAction>()
@@ -1783,13 +1990,13 @@ public class CardDatabase : MonoBehaviour
 
         allCards.Add(new Card()
         {
-            cardName = "Grand Slam",
-            description = "Stun an off-balance or prone enemy. Knock yourself off balance",
+            cardName = "Target: Nuts",
+            description = "Deal pure damage. The next heavy hit is a guaranteed double crit",
             tpCost = 50,
-            level = 5,
+            level = 4,
             cost = 1,
             cardClass = CardClass.Grappler,
-            artwork = "IconGrab",
+            artwork = "IconGroin",
             effects = new List<GameAction>()
             {
                 new CutAction(){},
@@ -1798,12 +2005,13 @@ public class CardDatabase : MonoBehaviour
                     animation = "Rage",  
                     targetType = TargetType.None,
                 },
-                new GrappleDamageAction()
+                new DamageAction()
                 {
-                    damage = "40 + 40*MED",
-                    animation = "ShoulderThrowAttacker",
-                    receivingAnimation = "ShoulderThrowVictim",
-                    damageType = DamageType.Bludgeoning,
+                    damage = "20 + 20*MED",
+                    animation = "GroinKick",
+                    receivingAnimation = "GroinHit",
+                    damageType = DamageType.None,
+                    statusEffect = CardDatabase.Instance.getStatusEffect("Target Nuts"),
                     targetType = TargetType.SingleEnemy,
                     hits = 1,
                     pattern = "2 2 2"
@@ -1816,26 +2024,27 @@ public class CardDatabase : MonoBehaviour
         allCards.Add(new Card()
         {
             cardName = "Omnisweep",
-            description = "All off-balance or prone enemies take heavy damage",
-            cost = 2,
-            level = 7,
+            description = "Deal heavy damage and knock all enemies off-balance",
+            cost = 5,
+            level = 9,
             cardClass = CardClass.Grappler,
             artwork = "IconKick",
             effects = new List<GameAction>()
             {
                 new OmnisweepDamageAction()
                 {
-                    damage = "50 + 50*MED",
+                    damage = "70*MED",
                     animation = "Sweep",
                     damageType = DamageType.Bludgeoning,
                     targetType = TargetType.AllEnemies,
-                    statusEffect = getStatusEffect("Prone"),
+                    statusEffect = getStatusEffect("Off-Balance"),
                     hits = 1,
                     pattern = "1111"
                 }
             }
         });
 
+/*
         allCards.Add(new Card()
         {
             cardName = "Quick Slap",
@@ -1859,6 +2068,7 @@ public class CardDatabase : MonoBehaviour
                 }
             }
         });
+        */
 
        
 
@@ -1867,7 +2077,7 @@ public class CardDatabase : MonoBehaviour
             cardName = "Nardbuster",
             description = "Stun the enemy, knock them prone, and enable party lifesteal",
             tpCost = 50,
-            level = 10,
+            level = 12,
             cardClass = CardClass.Grappler,
             artwork = "IconGroin",
             effects = new List<GameAction>()

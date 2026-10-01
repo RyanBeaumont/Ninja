@@ -752,8 +752,54 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 7181501521815549258, guid: baee556c48fb47b4e9ad1b188b6cd38a, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 72894574}
+    - targetCorrespondingSourceObject: {fileID: 7181501521815549258, guid: baee556c48fb47b4e9ad1b188b6cd38a, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 72894573}
   m_SourcePrefab: {fileID: 100100000, guid: baee556c48fb47b4e9ad1b188b6cd38a, type: 3}
+--- !u!1 &72894572 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 7181501521815549258, guid: baee556c48fb47b4e9ad1b188b6cd38a, type: 3}
+  m_PrefabInstance: {fileID: 72894571}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &72894573
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 72894572}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9fc188127f6a42c46a49d02911cf03b0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  encounterID: 
+  active: 1
+  blockInteraction: 0
+  failBranch: 
+  encounterMusic: {fileID: 0}
+  fadeTime: 1.5
+  sfx: Storm2
+--- !u!114 &72894574
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 72894572}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fb13d357c8524d4458483b65365c6668, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  encounterID: 
+  active: 1
+  blockInteraction: 0
+  failBranch: 
 --- !u!1001 &73259631
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -13806,6 +13852,7 @@ GameObject:
   - component: {fileID: 1732924296}
   - component: {fileID: 1732924295}
   - component: {fileID: 1732924294}
+  - component: {fileID: 1732924297}
   m_Layer: 0
   m_Name: Directional Light
   m_TagString: Untagged
@@ -13916,6 +13963,24 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 50, y: -30, z: 0}
+--- !u!114 &1732924297
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1732924293}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 21286fb8533397846b8c4b4e7d93a25d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  minimumDelay: 4
+  maximumDelay: 10
+  flashesPerStrike: 2
+  flashDuration: 0.08
+  delayBetweenFlashes: 0.06
+  intensityMultiplier: 4
 --- !u!1001 &1752665482
 PrefabInstance:
   m_ObjectHideFlags: 0

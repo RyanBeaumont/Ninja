@@ -62,11 +62,12 @@ public class EnemyCombatant : Combatant
 
     public override bool StartTurn()
     {
-        if(base.StartTurn()){
+        bool canTakeTurn = base.StartTurn();
+        if(canTakeTurn){
             GameManager.Instance.ShowMessage($"{combatantName}'s turn!");
             Invoke("DefaultAttack", 2f);
         }
-        return true;
+        return canTakeTurn;
     }
 
     public virtual void DefaultAttack()

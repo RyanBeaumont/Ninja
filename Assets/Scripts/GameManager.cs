@@ -68,6 +68,7 @@ public class GameManager : MonoBehaviour
     Menu menu;
 
     public List<string> finishedEncounters = new List<string>();
+    private readonly Dictionary<string, List<int>> shopStock = new Dictionary<string, List<int>>();
 
 
 
@@ -397,7 +398,7 @@ public class GameManager : MonoBehaviour
             case "Hair Mace":
                 newItem = new Equipment(name,1)
                 {
-                    description = "The only weapon a dojo girl needs. +5 ATK and +10 PSY",
+                    description = "The only weapon a dojo girl needs. +5 ATK and +3 PSY",
                     statusEffects = new StatusEffect[]
                     {
                         new StatusEffect()
@@ -411,7 +412,7 @@ public class GameManager : MonoBehaviour
                         {
                             name = "Hair Mace",
                             stat = "PSY",
-                            amount = 10,
+                            amount = 3,
                             duration = -1
                         }
                     },
@@ -750,6 +751,15 @@ public class GameManager : MonoBehaviour
         ChangeSceneVariant();
         
         SpawnPlayer(currentSpawnPointIndex);
+
+        Invoke("TriggerSceneLoadInteractables",0.5f);
+    }
+
+    void TriggerSceneLoadInteractables(){
+        foreach(SceneLoadInteractable s in FindObjectsByType<SceneLoadInteractable>(FindObjectsSortMode.None)){
+            s.Interact();
+            Debug.Log("Interacting with scene load");
+        }
     }
 
     void ChangeSceneVariant()
@@ -767,6 +777,51 @@ public class GameManager : MonoBehaviour
             finishedEncounters.Add(encounterID);
         }
     }
+
+    public List<int> RegisterShop(string shopID, List<int> startingStock)
+    {
+        if (!shopStock.TryGetValue(shopID, out var stock))
+        {
+            stock = new List<int>(startingStock);
+            shopStock.Add(shopID, stock);
+        }
+
+        return new List<int>(stock);
+    }
+
+    public void UpdateShopStock(string shopID, List<int> stock)
+    {
+        shopStock[shopID] = new List<int>(stock);
+    }
+
+    public List<SaveShopStock> GetShopStockForSave()
+    {
+        var savedStock = new List<SaveShopStock>();
+        foreach (var shop in shopStock)
+        {
+            savedStock.Add(new SaveShopStock
+            {
+                shopID = shop.Key,
+                quantities = new List<int>(shop.Value)
+            });
+        }
+
+        return savedStock;
+    }
+
+    public void LoadShopStock(List<SaveShopStock> savedStock)
+    {
+        shopStock.Clear();
+        if (savedStock == null)
+            return;
+
+        foreach (var shop in savedStock)
+        {
+            if (!string.IsNullOrEmpty(shop.shopID))
+                shopStock[shop.shopID] = new List<int>(shop.quantities ?? new List<int>());
+        }
+    }
+
     public void DisableFinishedEncounters()
     {
         var DisableEncounterObjects = FindObjectsByType<DisableEncounter>(FindObjectsInactive.Include, FindObjectsSortMode.None);
@@ -783,6 +838,7 @@ public class GameManager : MonoBehaviour
         {
             c.TryCheckConditions();
         }
+        
     }
 
     public void SpawnPlayer(int spawnPointIndex)

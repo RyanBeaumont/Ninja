@@ -52,7 +52,7 @@ MonoBehaviour:
   hp: 500
   attack: 10
   defense: 1
-  speed: 13
+  speed: 20
   psychic: 1
   surprise: 0
   mp: 0
@@ -83,6 +83,7 @@ MonoBehaviour:
       additive: 1
       duration: -1
       removeOnHit: 0
+      buff: 1
       caller: {fileID: 0}
       statusUpdate: 0
       particleEffect: {fileID: 0}
@@ -105,6 +106,7 @@ MonoBehaviour:
       additive: 1
       duration: -1
       removeOnHit: 0
+      buff: 1
       caller: {fileID: 0}
       statusUpdate: 0
       particleEffect: {fileID: 0}
@@ -127,6 +129,7 @@ MonoBehaviour:
       additive: 1
       duration: -1
       removeOnHit: 0
+      buff: 1
       caller: {fileID: 0}
       statusUpdate: 0
       particleEffect: {fileID: 0}
@@ -149,6 +152,7 @@ MonoBehaviour:
       additive: 1
       duration: -1
       removeOnHit: 0
+      buff: 1
       caller: {fileID: 0}
       statusUpdate: 0
       particleEffect: {fileID: 0}
@@ -171,6 +175,7 @@ MonoBehaviour:
       additive: 1
       duration: -1
       removeOnHit: 0
+      buff: 1
       caller: {fileID: 0}
       statusUpdate: 0
       particleEffect: {fileID: 0}
@@ -207,6 +212,7 @@ MonoBehaviour:
       additive: 1
       duration: -1
       removeOnHit: 0
+      buff: 1
       caller: {fileID: 0}
       statusUpdate: 0
       particleEffect: {fileID: 0}

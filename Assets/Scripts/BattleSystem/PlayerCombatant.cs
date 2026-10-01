@@ -90,7 +90,6 @@ public class PlayerCombatant : Combatant
         var cost = GetCardCost(card);
         if (hand.Contains(card) && mp >= cost && tp >= card.tpCost && BattleManager.Instance.discardPower >= card.discardCost)
         {
-            card.tempCost = 0;
             if (card.effects.Any(e => e is SuplexDamageAction || e is GrappleDamageAction || e is ReconcussDamageAction))
             {
                 var success = false;
@@ -115,7 +114,7 @@ public class PlayerCombatant : Combatant
         else
         {
             AudioManager.Instance.PlaySoundEffect("Negative",1f);
-            if(mp < card.cost)
+            if(mp < cost)
                 GameManager.Instance.ShowMessage("Not enough MP!");
             else if(tp < card.tpCost)
                 GameManager.Instance.ShowMessage("Not enough TP!");
@@ -148,14 +147,17 @@ public class PlayerCombatant : Combatant
 
     private int GetCardCost(Card card)
     {
-        return card.tempCost != 0 ? card.tempCost : card.cost;
+        return card.tempCost != -1 ? card.tempCost : card.cost;
     }
 
     public void DiscardCard(Card card)
     {
         hand.Remove(card);
-        if(card.cardName != "Critcal Hit"){ //Critical Hit card is not discarded, it is removed from the game
+        if(card.exile == false){ //Critical Hit card is not discarded, it is removed from the game
             discard.Add(card);
+        }
+        if(card.cardName == "Increasing Slash"){
+            statusEffects.Add(CardDatabase.Instance.getStatusEffect("Increasing Slash"));
         }
         BattleManager.Instance.UpdateDiscardPower(BattleManager.Instance.discardPower + 1);
         BattleManager.Instance.UpdateDeckSize();
@@ -247,7 +249,8 @@ public class PlayerCombatant : Combatant
        
         
         RemoveStatusEffect("Discard");
-        if (base.StartTurn())
+        bool canTakeTurn = base.StartTurn();
+        if (canTakeTurn)
         {
             DrawCards(1);
             maxMp = 10;
@@ -263,7 +266,7 @@ public class PlayerCombatant : Combatant
             ShowStats();
         }
         BattleManager.Instance.UpdateDeckSize();
-        return true;
+        return canTakeTurn;
         
     }
 

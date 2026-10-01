@@ -90,6 +90,14 @@ public class CutAction : GameAction
     }
 }
 
+public class WhirlwindDamageAction : DamageAction{
+    public override void Execute(BattleManager battleManager)
+    {
+        base.Execute(battleManager);
+        caller.ApplyStatusEffect(CardDatabase.Instance.getStatusEffect("Exhausted",2,2));
+    }
+}
+
 public class ExecuteAction : DamageAction
 {
     //A damage action that scales with missing HP percentage
@@ -221,22 +229,30 @@ public class DamageAction : GameAction
     public StatusEffect statusEffect = null;
     public bool loopAnimation = false;
     public bool multiDamageType = false;
+    public int triggerStatusEffect = 1;
+    public bool increasing = false;
 
     public override void Execute(BattleManager battleManager)
     {
-        if(caller.alive) battleManager.SetPose(caller.transform, "", CameraAngle.standard, "Mad");
         base.Execute(battleManager);
+        if(caller != null && caller.alive) battleManager.SetPose(caller.transform, "", CameraAngle.behind, "Mad");
         AudioManager.Instance.PlaySoundEffect("s_dbz_jump",UnityEngine.Random.Range(0.8f,1.2f));
         battleManager.waitingForInput = true; //wait for animation input
         battleManager.hitsRemaining = hits;
         battleManager.pendingDamage = caller.EvaluateStatFormula(damage);
+         var se = caller.HasStatusEffect("Increasing Slash");
+        if(increasing && se != null)
+        {
+            battleManager.pendingDamage += se.amount * 10f;
+        }
         Debug.Log($"Base damage: {caller.EvaluateStatFormula(damage)}");
         battleManager.pendingDamageType = damageType;
         if(statusEffect != null)
             statusEffect.caller = caller;
-         battleManager.pendingStatusEffect = statusEffect;
+        battleManager.pendingStatusEffect = statusEffect;
         battleManager.loopAnimation = loopAnimation;
         battleManager.multiDamageType = multiDamageType;
+        battleManager.triggerStatusEffect = triggerStatusEffect;
         if(receivingAnimation != ""){foreach(Combatant c in battleManager.currentTargets) c.PlayAnimation(receivingAnimation);}
     }
 }
@@ -260,7 +276,7 @@ public class SelfDamageAction : GameAction
     {
         base.Execute(battleManager);
         battleManager.clock = 2.1f;
-        caller.TakeDamage(caller,caller.EvaluateStatFormula(damage),damageType);
+        caller.TakeDamage(caller,caller.EvaluateStatFormula(damage),damageType,0);
     }
 
 }
@@ -283,8 +299,17 @@ public class BattleOfWillsAction : DamageAction
 {
     public override void Execute(BattleManager battleManager)
     {
-        damage = $"{(caller.mp - battleManager.currentTargets[0].mp) * 2}";
-        base.Execute(battleManager);
+        if(battleManager.currentTargets[0].mp > caller.mp+2){
+            battleManager.clock = 2.1f;
+            caller.TakeDamage(caller,battleManager.currentTargets[0].mp-(caller.mp+2) * 30,damageType,0);
+            GameManager.Instance.ShowMessage($"{caller.combatantName} lost the Mind War");
+        }
+        else
+        {
+            damage = $"{(caller.mp+2 - battleManager.currentTargets[0].mp) * 30}";
+            base.Execute(battleManager);
+        }
+        
     }
 }
 
@@ -299,6 +324,34 @@ public class SuplexDamageAction : DamageAction
         }
         caller.ApplyStatusEffect(CardDatabase.Instance.getStatusEffect("Off-Balance"));
         base.Execute(battleManager);
+    }
+}
+
+public class ReapplyDebuffsAction : DamageAction
+{
+    //After applying damage, reapply any debuffs that were removed
+    public override void Execute(BattleManager battleManager)
+    {
+        base.Execute(battleManager);
+        var statusesByTarget = battleManager.currentTargets
+            .Where(target => target != null)
+            .Select(target => (target: target, statuses: target.statusEffects.Where(se => se.removeOnHit).ToList()))
+            .ToList();
+
+        battleManager.AddAfterDamageResolved(() =>
+        {
+            foreach(var entry in statusesByTarget)
+            {
+                foreach(var se in entry.statuses)
+                {
+                    if(entry.target.alive && entry.target.HasStatusEffect(se.name) == null)
+                    {
+                        entry.target.ApplyStatusEffect(se);
+                        GameManager.Instance.ShowMessage($"{entry.target.combatantName} reapplies {se.name}");
+                    }
+                }
+            }
+        });
     }
 }
 
@@ -478,6 +531,11 @@ public class StatusEffectAction : GameAction
         foreach(var t in battleManager.currentTargets)
         {
             t.ApplyStatusEffect(statusEffect);
+            if(statusEffect.name == "Shamed" && caller is PlayerCombatant p && caller.HasStatusEffect("DrawOnShame") != null)
+            {
+                p.DrawCards(1);
+                GameManager.Instance.ShowMessage($"{p.combatantName} RELISHES in the enemy's shame");
+            }
         }
     }
 }
@@ -643,7 +701,7 @@ public class ChainKillAction : GameAction
         base.Execute(battleManager);
         if(battleManager.currentTargets[0] != null && battleManager.currentTargets[0].hp <= 50f)
         {
-            battleManager.currentTargets[0].TakeDamage(caller,100,DamageType.Slashing);
+            battleManager.currentTargets[0].TakeDamage(caller,100,DamageType.Slashing,1);
             if(battleManager.activePlayer != null)
             {
                 var card = battleManager.activePlayer.discard[0];
@@ -677,6 +735,21 @@ public class DrawCardsAction : GameAction
         {
             player.DrawCards(cardCount);
             GameManager.Instance.ShowMessage($"{caller.combatantName} draws {cardCount} cards!");
+        }
+    }
+}
+
+public class DrawCardsMPAction : GameAction
+{
+    public override void Execute(BattleManager battleManager)
+    {
+        caller.PlayAnimation(animation);
+        if (caller is PlayerCombatant player)
+        {
+            var mpToDraw = player.mp;
+            player.DrawCards((int)mpToDraw);
+            player.mp = 0;
+            GameManager.Instance.ShowMessage($"{caller.combatantName} draws {mpToDraw} cards!");
         }
     }
 }
@@ -718,7 +791,7 @@ public class DrawUntilAction : DrawCardsAction
         if (caller is PlayerCombatant player)
         {
             var handManager = GameObject.FindFirstObjectByType<HandManager>();
-            cardCount = (int)caller.EvaluateStatFormula("PSY/4");
+            cardCount = (int)caller.EvaluateStatFormula("PSY/6");
 
             for (int i = handManager.cardsInHand.Count - 1; i >= 0; i--)
             {
@@ -794,26 +867,92 @@ public class ChainOfPainAction : GameAction
     }
 }
 
-public class ReduceCostAction : DamageAction
+public class GainTPAction : GameAction
+{
+    public string tpAmount;
+
+    public override void Execute(BattleManager battleManager)
+    {
+        if(caller != null && caller.alive)
+        {
+            if(caller is PlayerCombatant p){
+            caller.PlayAnimation(animation);
+            p.tp += (int)caller.EvaluateStatFormula(tpAmount);
+            GameManager.Instance.ShowMessage($"{caller.combatantName} gains {caller.EvaluateStatFormula(tpAmount)} TP");
+            }
+        }
+    }
+}
+
+public class AddCardAction : GameAction
+{
+    public string cardName;
+    public int quantity;
+    public override void Execute(BattleManager battleManager)
+    {
+        base.Execute(battleManager);
+        if(caller is PlayerCombatant p)
+        {
+            var character = YourParty.instance.GetPartyMember(p.combatantName);
+                if(character != null)
+                {
+                    Card criticalCard = CardDatabase.Instance.GetCardByName(cardName);
+                    for(int i = 0; i < quantity; i++)
+                    {
+                        if(criticalCard != null)
+                        {
+                            criticalCard.exile = true;
+                            p.hand.Add(criticalCard);
+                            GameManager.Instance.ShowMessage($"<color=green>{p.combatantName} draws {cardName}!</color>");
+                        }
+                    }
+                }
+        }
+    }
+}
+
+public class ConvertToSlapsAction : AddCardAction
+{
+    public override void Execute(BattleManager battleManager)
+    {
+
+        if(caller is PlayerCombatant p)
+        {
+            foreach(var card in p.hand)
+            {
+                if(card.cardName == "Critical Hit")
+                {
+                    quantity ++;
+                    p.DiscardCard(card);
+                }
+            }
+            GameManager.Instance.ShowMessage($"{p.combatantName}'s Critical Hit cards have been converted to Slaps of Shame!");
+        }
+         base.Execute(battleManager);
+    }
+}
+
+public class ReduceCostAction : GameAction
 {
     public int amount;
 
     public override void Execute(BattleManager battleManager)
     {
         base.Execute(battleManager);
-        if(caller is PlayerCombatant p)
+        foreach(var t in battleManager.currentTargets)
         {
-            foreach(Card card in p.hand)
-            {
-                if(card.tempCost != 0)
-                card.tempCost = Mathf.Max(0,card.tempCost - 1);
-                else
-                card.tempCost = Mathf.Max(0,card.cost - 1);
+            if(t is PlayerCombatant p){
+                foreach(Card card in p.hand)
+                {
+                    if(card.tempCost != 0)
+                    card.tempCost = Mathf.Max(0,card.tempCost - 1);
+                    else
+                    card.tempCost = Mathf.Max(0,card.cost - 1);
+                }
+                GameObject.FindFirstObjectByType<HandManager>().UpdateHandVisuals();
+                GameManager.Instance.ShowMessage("Card cost reduced!");
             }
-            GameObject.FindFirstObjectByType<HandManager>().UpdateHandVisuals();
-            GameManager.Instance.ShowMessage("Card cost reduced!");
         }
-        
     }
 }
 

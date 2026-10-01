@@ -36,6 +36,9 @@ EditorBuildSettings:
     path: Assets/Scenes/FightClub.unity
     guid: c3d541e1b610ebf459677d959e6fd938
   - enabled: 1
+    path: Assets/Scenes/Forest2.unity
+    guid: 68c64cf42dc07354286e3544559e0f65
+  - enabled: 1
     path: Assets/Scenes/SamHouse.unity
     guid: 75847e06d11f05548b43c17f1fbd0a64
   - enabled: 1

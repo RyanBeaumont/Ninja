@@ -94,6 +94,11 @@ public class HandManager : MonoBehaviour
         RectTransform rt = cardsInHand[i].GetComponent<RectTransform>();
         CardDisplay cd = cardsInHand[i].GetComponent<CardDisplay>();
 
+        if (cd.card != null && cd.card.cardName == "Soul Blast" && BattleManager.Instance.activePlayer != null)
+        {
+            cd.card.tempCost = Mathf.Max(0, cd.card.cost - BattleManager.Instance.activePlayer.discard.Count / 2);
+        }
+
         float t = (cardCount > 1) ? i / (float)(cardCount - 1) : 0.5f;
         float centered = t * 2f - 1f;
 

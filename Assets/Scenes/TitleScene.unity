@@ -26,7 +26,7 @@ RenderSettings:
   m_AmbientIntensity: 1
   m_AmbientMode: 3
   m_SubtractiveShadowColor: {r: 0.40801886, g: 0.43405125, b: 0.5, a: 1}
-  m_SkyboxMaterial: {fileID: 2100000, guid: 617d9be015db68348a623b01ea51a8c5, type: 2}
+  m_SkyboxMaterial: {fileID: 2100000, guid: 169a1b8f06c17c84e8de491f2bfef986, type: 2}
   m_HaloStrength: 0.5
   m_FlareStrength: 1
   m_FlareFadeSpeed: 3
@@ -438,6 +438,7 @@ GameObject:
   - component: {fileID: 359108095}
   - component: {fileID: 359108094}
   - component: {fileID: 359108096}
+  - component: {fileID: 359108097}
   m_Layer: 0
   m_Name: Directional Light
   m_TagString: Untagged
@@ -455,8 +456,8 @@ Light:
   m_Enabled: 1
   serializedVersion: 11
   m_Type: 1
-  m_Color: {r: 1, g: 0.95686275, b: 0.8392157, a: 1}
-  m_Intensity: 1
+  m_Color: {r: 1, g: 0.73869056, b: 0.6745283, a: 1}
+  m_Intensity: 0.51
   m_Range: 10
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
@@ -518,13 +519,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 359108093}
   serializedVersion: 2
-  m_LocalRotation: {x: -0.6525702, y: -0.19082135, z: -0.1748556, w: 0.7121551}
+  m_LocalRotation: {x: -0.7274766, y: -0.4326001, z: 0.018887442, w: 0.5322389}
   m_LocalPosition: {x: 0, y: 3, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: -85, y: -30, z: 0}
+  m_LocalEulerAnglesHint: {x: -130.70801, y: 48.434006, z: -84.79599}
 --- !u!114 &359108096
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -548,6 +549,24 @@ MonoBehaviour:
   m_LightCookieSize: {x: 1, y: 1}
   m_LightCookieOffset: {x: 0, y: 0}
   m_SoftShadowQuality: 0
+--- !u!114 &359108097
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 359108093}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 21286fb8533397846b8c4b4e7d93a25d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  minimumDelay: 4
+  maximumDelay: 10
+  flashesPerStrike: 2
+  flashDuration: 0.08
+  delayBetweenFlashes: 0.06
+  intensityMultiplier: 4
 --- !u!1 &385210027
 GameObject:
   m_ObjectHideFlags: 0

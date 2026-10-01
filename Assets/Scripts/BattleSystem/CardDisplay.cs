@@ -54,7 +54,7 @@ public class CardDisplay : Selectable,
         descriptionText.text = card.description;
         costText.text = card.cost.ToString();
 
-        if (card.tempCost != 0)
+        if (card.tempCost != -1)
         {
             costText.text = card.tempCost.ToString();
         }
@@ -173,14 +173,12 @@ public class CardDisplay : Selectable,
         if (card.tpCost > 0)
         {
             costText.text = card.tpCost.ToString();
-        }
-        else if (card.tempCost != 0)
-        {
-            costText.text = card.tempCost.ToString();
+            costText.color = Color.cyan;
         }
         else
         {
-            costText.text = card.cost.ToString();
+            costText.text = (card.tempCost != -1 ? card.tempCost : card.cost).ToString();
+            costText.color = Color.white;
         }
     }
 
@@ -412,6 +410,7 @@ public class CardDisplay : Selectable,
                 BattleManager.Instance.DiscardCard();
                 handManager.cardsInHand.Remove(gameObject);
                 Destroy(gameObject);
+                handManager.UpdateHandVisuals();
           
             }else{
                 BattleManager.Instance.pendingCardObject = gameObject;

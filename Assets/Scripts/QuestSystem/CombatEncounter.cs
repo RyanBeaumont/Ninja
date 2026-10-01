@@ -22,6 +22,17 @@ public class CombatEncounter : ChainedInteractable
         BattleManager.Instance.onWin += onWin; 
     }
 
+    public void RestartBattle(GameObject retryPlayer)
+    {
+        player = retryPlayer;
+        if(player != null) player.SetActive(false);
+        foreach(var obj in hideObjects)
+        {
+            if(obj != null) obj.SetActive(false);
+        }
+        StartBattle();
+    }
+
     void onWin()
     {
         BattleManager.Instance.onWin -= onWin;

@@ -13,12 +13,29 @@ using System.Collections;
 
 public class Shop : ChainedInteractable
 {
+    [Tooltip("Optional stable ID for this shop. Leave empty to use the scene and position.")]
+    public string shopID;
     public List<ShopItem> items;
     bool shopActive = false;
     public Image cancel;
     GameObject shopUI;
     TMP_Text descriptionText;
     GameObject container;
+
+    protected override void Awake()
+    {
+        base.Awake();
+        if (string.IsNullOrEmpty(shopID))
+            shopID = encounterID;
+
+        var startingStock = new List<int>();
+        foreach (var item in items)
+            startingStock.Add(item.item.quantity);
+
+        var savedStock = GameManager.Instance.RegisterShop(shopID, startingStock);
+        for (int i = 0; i < items.Count && i < savedStock.Count; i++)
+            items[i].item.quantity = savedStock[i];
+    }
 
     public override void Interact()
     {
@@ -122,6 +139,10 @@ public class Shop : ChainedInteractable
             YourParty.instance.gold -= item.cost;
             GameManager.Instance.AddInventoryItem(item.item.itemName, 1);
             item.item.quantity -= 1;
+            var currentStock = new List<int>();
+            foreach (var shopItem in items)
+                currentStock.Add(shopItem.item.quantity);
+            GameManager.Instance.UpdateShopStock(shopID, currentStock);
             UpdateShop();
         }
         else

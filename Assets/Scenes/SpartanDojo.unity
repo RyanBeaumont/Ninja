@@ -31486,24 +31486,12 @@ PrefabInstance:
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 6465271996756332302, guid: af99c4916e80fd44aa5a52648222fb62, type: 3}
       insertIndex: 2
-      addedObject: {fileID: 1309376328}
-    - targetCorrespondingSourceObject: {fileID: 6465271996756332302, guid: af99c4916e80fd44aa5a52648222fb62, type: 3}
-      insertIndex: 3
-      addedObject: {fileID: 1309376327}
-    - targetCorrespondingSourceObject: {fileID: 6465271996756332302, guid: af99c4916e80fd44aa5a52648222fb62, type: 3}
-      insertIndex: 4
-      addedObject: {fileID: 1309376326}
-    - targetCorrespondingSourceObject: {fileID: 6465271996756332302, guid: af99c4916e80fd44aa5a52648222fb62, type: 3}
-      insertIndex: 5
-      addedObject: {fileID: 1309376325}
-    - targetCorrespondingSourceObject: {fileID: 6465271996756332302, guid: af99c4916e80fd44aa5a52648222fb62, type: 3}
-      insertIndex: 6
       addedObject: {fileID: 1309376331}
     - targetCorrespondingSourceObject: {fileID: 6465271996756332302, guid: af99c4916e80fd44aa5a52648222fb62, type: 3}
-      insertIndex: 7
+      insertIndex: 3
       addedObject: {fileID: 1309376330}
     - targetCorrespondingSourceObject: {fileID: 6465271996756332302, guid: af99c4916e80fd44aa5a52648222fb62, type: 3}
-      insertIndex: 8
+      insertIndex: 4
       addedObject: {fileID: 1309376329}
   m_SourcePrefab: {fileID: 100100000, guid: af99c4916e80fd44aa5a52648222fb62, type: 3}
 --- !u!4 &1309376323 stripped
@@ -31516,99 +31504,6 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 6465271996756332302, guid: af99c4916e80fd44aa5a52648222fb62, type: 3}
   m_PrefabInstance: {fileID: 1309376322}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &1309376325
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1309376324}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 31441617c7f832e43b2308e10814aa79, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  encounterID: 
-  active: 1
-  blockInteraction: 0
-  failBranch: 
-  branchName: 
---- !u!114 &1309376326
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1309376324}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 61b4ef69776623b4f92b74bdf634fb1e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  encounterID: 
-  active: 1
-  blockInteraction: 0
-  failBranch: 
-  sceneName: DojoInterior
-  spawnPointIndex: 1
-  sceneVariant: 9
-  skybox: {fileID: 0}
-  cameraTarget: {fileID: 0}
---- !u!114 &1309376327
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1309376324}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 14ce5c596a29e284c91b0e2209200b81, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  encounterID: 
-  active: 1
-  blockInteraction: 0
-  failBranch: 
-  dialog:
-  - text: 'Well, it looks like it''s getting late...
-
-      Better get back to the
-      dojo, we have a midnight meeting to host'
-    name: Storm
-    character: {fileID: 0}
-    pose: HandsOnHips
-    cameraAngle: 2
-    face: Surprised
-  - text: It's time we let Thad in on the true purpose of the S.A.F.E. club
-    name: Storm
-    character: {fileID: 0}
-    pose: HandsOnHips
-    cameraAngle: 6
-    face: Confused
-  turnToFace: 0
-  snapPlayerPosition: 0
---- !u!114 &1309376328
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1309376324}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 39dbe71c188417348bd6d12fd2a31004, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  encounterID: 
-  active: 1
-  blockInteraction: 0
-  failBranch: 
-  questsToComplete:
-  - Investigate the Rival Dojo
-  - Investigate the Forest
-  - Investigate the Fight Club
-  - Learn about the Spartans at the Library
 --- !u!114 &1309376329
 MonoBehaviour:
   m_ObjectHideFlags: 0

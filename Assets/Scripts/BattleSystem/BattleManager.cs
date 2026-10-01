@@ -51,6 +51,7 @@ public class BattleManager : MonoBehaviour
     bool gainTP = true;
     public bool dontPause = false;
     bool executingActions = false;
+    bool activeTurnSkipped = false;
     bool canWin = true;
     public bool waitingForQuickTime = false;
     [HideInInspector] public GameObject pendingCardObject;
@@ -81,6 +82,8 @@ public class BattleManager : MonoBehaviour
     GameObject player;
     List<LootDrop> lootRewards = new List<LootDrop>();
     List<CardLootDrop> cardLootRewards = new List<CardLootDrop>();
+    public int triggerStatusEffect = 0;
+    Action afterDamageResolved;
 
     public LayerMask normalMask;
     public LayerMask characterMask;
@@ -277,11 +280,13 @@ public class BattleManager : MonoBehaviour
                     Debug.Log($"Caller: {action.caller}");
                     actionQueue.Add(action);
                     actionQueue.Add(action);
+                    //BattleManager.Instance.SetPose(caller.transform,"FightingIdle",CameraAngle.behind,"Mad");
                     ConsumeCard(card);
                 }
                 else if (action.wildSwing)
                 {
                     actionQueue.Add(action);
+                    //BattleManager.Instance.SetPose(caller.transform,"FightingIdle",CameraAngle.behind,"Mad");
                     ConsumeCard(card,true);
                 }
                 else
@@ -307,6 +312,7 @@ public class BattleManager : MonoBehaviour
         {
             deckSize.text = $"{activePlayer.deck.Count}";
             discardSize.text = $"{activePlayer.discard.Count}";
+            Debug.Log($"Deck size: {activePlayer.deck.Count}, Discard size: {activePlayer.discard.Count}");
         }
         
     }
@@ -314,14 +320,16 @@ public class BattleManager : MonoBehaviour
     public void ConsumeCard(Card card, bool ignoreCost = false)
     {
         if(activePlayer != null && card != null){
+            var cardCost = card.tempCost != -1 ? card.tempCost : card.cost;
             activePlayer.hand.Remove(card);
             if(card.exile == false) //Exiled cards aren't added to discard
                 activePlayer.discard.Add(card);
 
             if(ignoreCost == false){
-                activePlayer.mp = Mathf.Max(0, activePlayer.mp - card.cost);
+                activePlayer.mp = Mathf.Max(0, activePlayer.mp - cardCost);
                 activePlayer.tp = Mathf.Max(0, activePlayer.tp - card.tpCost);
             }
+            card.tempCost = -1;
             if(card.tpCost > 0) gainTP = false; else gainTP = true;
             if(gainTP) activePlayer.tp += 5; //Gain TERROR points
             BattleManager.Instance.activePlayer.ShowStats();
@@ -333,6 +341,7 @@ public class BattleManager : MonoBehaviour
                 Destroy(pendingCardObject);
                 pendingCardObject = null;
             }
+            if(handManager != null) handManager.UpdateHandVisuals();
         }
         UpdateDeckSize();
     }
@@ -503,6 +512,7 @@ public class BattleManager : MonoBehaviour
                 character = null
             }
         });
+        d.ShowChoiceButtons("Retry Battle","Load Last Save");
         AudioManager.Instance.PlayMusic(Resources.Load<AudioClip>("Sound/Music/Lose"), 0.2f);
         d.OnDialogFinished += OnLoseDialogFinished;
     }
@@ -512,8 +522,14 @@ public class BattleManager : MonoBehaviour
         if(player != null) player.SetActive(true);
         Cursor.lockState = CursorLockMode.Locked;
         Cursor.visible = false;
-        YourParty.instance.LoadLastSave();
+        Time.timeScale = 0f;
+        
          var d = FindFirstObjectByType<DialogBox>();
+        if(d.choice == "Yes"){
+            YourParty.instance.RestartBattle();
+        }else{
+            YourParty.instance.LoadLastSave();
+        }
         d.OnDialogFinished -= OnLoseDialogFinished;
         Destroy(gameObject);
     }
@@ -628,27 +644,7 @@ public class BattleManager : MonoBehaviour
                 if(newDodgeInput != "")
                 {
                     dodgeInput = newDodgeInput;
-                    /*
-                    if(currentTargets.Count == 1)
-                    {
-                        if(dodgeInput == "Left")
-                        {
-                            cameraAnimator.Play("Camera_DodgeLeft");
-                        }
-                        else if(dodgeInput == "Right")
-                        {
-                            cameraAnimator.Play("Camera_DodgeRight");
-                        }
-                        else if(dodgeInput == "Jump")
-                        {
-                            cameraAnimator.Play("Camera_Jump");
-                        }
-                        else if(dodgeInput == "Duck")
-                        {
-                            cameraAnimator.Play("Camera_Duck");
-                        }
-                    }
-                    */
+        
                     AudioManager.Instance.PlaySoundEffect("Whoosh",UnityEngine.Random.Range(0.8f,1.2f));
                     dodgeWindow = dodgeInputWindow;
                     if(gameDifficulty.value == 0) dodgeWindow = dodgeInputWindow * 1.5f;
@@ -686,13 +682,14 @@ public class BattleManager : MonoBehaviour
                     var attackFullyResolved = actionQueue.Count == 0 && hitsRemaining <= 0;
                     var playerCannotContinue = activePlayer != null && attackFullyResolved &&
                         (!activePlayer.HasAffordableCard());
-                    if(activeCombatant.alive == false ||
+                    if((activeTurnSkipped && attackFullyResolved) ||
+                        activeCombatant.alive == false ||
                         (activePlayer == null && attacksRemaining <= 0) ||
                         (activePlayer != null && playerCannotContinue))
                     {
                         NextTurn();
                         attacksRemaining = 1;
-                    }else{
+                    }else if(!activeTurnSkipped){
                         if(activePlayer != null){
                             activePlayer.BonusTurn();
                             itemContainer.gameObject.SetActive(false);
@@ -815,6 +812,8 @@ public class BattleManager : MonoBehaviour
         pitch = 1f;
         itemContainer.gameObject.SetActive(false);
         buttonContainer.gameObject.SetActive(false);
+        if(handManager != null) handManager.SetHandActive(false);
+        activeTurnSkipped = false;
         string pose = "FightingIdle";
         foreach(Combatant combatant in combatants)
         {
@@ -838,7 +837,7 @@ public class BattleManager : MonoBehaviour
         // Consume initiative
         current.initiative -= 100f;
         UpdateDiscardPower(0);
-        current.StartTurn();
+        activeTurnSkipped = !current.StartTurn();
         hitCounter = 0;
         activeCombatant = current;
         pose = "FightingIdle";
@@ -849,7 +848,7 @@ public class BattleManager : MonoBehaviour
             activePlayer = (PlayerCombatant)current;
             
             SetPose(current.transform, pose, CameraAngle.behind, "Mad");
-            buttonContainer.gameObject.SetActive(true);
+            if(!activeTurnSkipped) buttonContainer.gameObject.SetActive(true);
         }
         else
         {
@@ -858,7 +857,7 @@ public class BattleManager : MonoBehaviour
         }
         
         UpdateTurnOrderUI();
-        if (activePlayer != null && (activePlayer.mp <= 0 || !activePlayer.HasAffordableCard()))
+        if (!activeTurnSkipped && activePlayer != null && (activePlayer.mp <= 0 || !activePlayer.HasAffordableCard()))
         {
             Invoke(nameof(NextTurn), 0.1f);
         }
@@ -943,7 +942,7 @@ public class BattleManager : MonoBehaviour
                 if(invincible != null)
                 {
                     invincible.amount -= 1;
-                    t.PlayAnimation("BlockSuccess");
+                    t.PlayAnimation("Rage");
                     AudioManager.Instance.PlaySoundEffect("Parry");
                     if(invincible.amount <= 0) t.RemoveStatusEffect("Block");
                 }else{
@@ -958,13 +957,14 @@ public class BattleManager : MonoBehaviour
                     }
                     //Take damage
                     var damageCaller = activeActionCaller != null ? activeActionCaller : activeCombatant;
-                    var d = t.TakeDamage(damageCaller,(int)pendingDamage * quickTimeMultiplier, pendingDamageType);
+                    var d = t.TakeDamage(damageCaller,(int)pendingDamage * quickTimeMultiplier, pendingDamageType, triggerStatusEffect);
                     var effect = Instantiate(Resources.Load<GameObject>("Particles/Hit"), t.transform);
                     
-                        {
-                            if(hitsRemaining == 0) t.PlayAnimation("Knockdown");
-                                else t.PlayAnimation("Stunned");
-                        }
+                    {
+                        if(d > 100) t.PlayAnimation("Launcher");
+                        else if(d > 50) t.PlayAnimation("Knockdown");
+                        else t.PlayAnimation("Stunned");
+                    }
                 
                     if(pendingDamageType == DamageType.Slashing)
                         AudioManager.Instance.PlaySoundEffect("HitSlash",UnityEngine.Random.Range(0.8f,1.2f));
@@ -981,7 +981,7 @@ public class BattleManager : MonoBehaviour
                     if(pendingStatusEffect != null){ t.ApplyStatusEffect(pendingStatusEffect);}
                     if (activeCombatant.HasStatusEffect("Poisoner") != null)
                     {
-                        t.ApplyStatusEffect(CardDatabase.Instance.getStatusEffect("Poisoned",1,1));
+                        t.ApplyStatusEffect(CardDatabase.Instance.getStatusEffect("Shamed",1,1));
                     }
                  
                 }
@@ -999,9 +999,23 @@ public class BattleManager : MonoBehaviour
         {
             loopAnimation = false;
             pendingStatusEffect = null;  
+            ResolveAfterDamage();
             EndAction();
         }
     }
+
+    public void AddAfterDamageResolved(Action callback)
+    {
+        afterDamageResolved += callback;
+    }
+
+    void ResolveAfterDamage()
+    {
+        var callback = afterDamageResolved;
+        afterDamageResolved = null;
+        callback?.Invoke();
+    }
+
     public void EnemyHit(string direction)
     {
         if(direction == dodgeInput || (direction == "Dodge" && dodgeInput == "Left") || (direction == "Dodge" && dodgeInput == "Right"))
@@ -1037,15 +1051,14 @@ public class BattleManager : MonoBehaviour
                         AudioManager.Instance.PlaySoundEffect("Parry");
                         block.amount -= 1;
                         if(block.amount <= 0) t.RemoveStatusEffect("Block");
+                        continue;
                     }
-                    else
-                    {
-                        perfectDodge = false;
-                    }
+                   
+                    perfectDodge = false;
                     var effect = Instantiate(Resources.Load<GameObject>("Particles/Hit"), t.transform);
                     CameraShake(1f,0.2f);
                     var damageCaller = activeActionCaller != null ? activeActionCaller : activeCombatant;
-                    t.TakeDamage(damageCaller,(int)pendingDamage, pendingDamageType);
+                    t.TakeDamage(damageCaller,(int)pendingDamage, pendingDamageType,triggerStatusEffect);
                     if(currentTargets.Count > 0 && currentTargets[0] == activeCombatant)
                     {
                         GameManager.Instance.ShowMessage($"{activeCombatant.combatantName} hits themself!");
@@ -1076,6 +1089,7 @@ public class BattleManager : MonoBehaviour
         }
         if(hitsRemaining <= 0)
         {
+            ResolveAfterDamage();
             if(perfectDodge && actionQueue.Count == 0) //you dodged perfectly and there are no more actions queued
             {
                 AudioManager.Instance.PlaySoundEffect("SwordClang");
@@ -1096,10 +1110,11 @@ public class BattleManager : MonoBehaviour
                             animation = "SwordCounter",
                             damage = "LEVEL*10",
                             damageType = DamageType.Psychic,
-                            hits = 1
+                            hits = 1,
+                            triggerStatusEffect = 0,
                         };
                         
-                        if(t.HasStatusEffect("Rock Solid") != null)
+                        if(t.HasStatusEffect("Casual Lean") != null)
                         {
                             action.statusEffect = CardDatabase.Instance.getStatusEffect("Off-Balance");
                         }

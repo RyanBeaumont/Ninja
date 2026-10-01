@@ -23845,6 +23845,146 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 7823580282688705621, guid: 819b977d9379dd9419c9771c0231ac6e, type: 3}
   m_PrefabInstance: {fileID: 642400226}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &642669269
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 642669270}
+  - component: {fileID: 642669276}
+  - component: {fileID: 642669275}
+  - component: {fileID: 642669277}
+  - component: {fileID: 642669273}
+  - component: {fileID: 642669271}
+  m_Layer: 0
+  m_Name: SceneLoad
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &642669270
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 642669269}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 796155441}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &642669271
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 642669269}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 61b4ef69776623b4f92b74bdf634fb1e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  encounterID: 
+  active: 1
+  blockInteraction: 0
+  failBranch: 
+  sceneName: DojoTunnels
+  spawnPointIndex: 0
+  sceneVariant: 6
+  skybox: {fileID: 0}
+  cameraTarget: {fileID: 0}
+--- !u!114 &642669273
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 642669269}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c530a24ea0ef8d34990d94afbefe7c3f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  encounterID: 
+  active: 1
+  blockInteraction: 0
+  failBranch: 
+  dialog:
+  - (WEEK TWO - SPARTAN JACK) Well, I went on this quest to figure out who the mysterious
+    Jade was, and I sure did that. In fact, I'd go so far as to say I've seen far
+    TOO much of her.
+  - 'Apparently this dojo is filled with a bunch of murderous karate psychos, and
+    in the few days I was away, Thad joined the cult? But at least he has his head
+    half screwed on right, enough to stand by my side and make things right. '
+  - Either way, Jade is certainly not dead enough for my liking. As long as that
+    sword Khan keeps putting out magical energy into this world, her ghost might
+    live on forever
+  - Good thing I'm the prophesized, all-powerful Spartan. Might as well live up to
+    that legend - I have a vault to break into, and a magical sword to destroy
+--- !u!114 &642669275
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 642669269}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 39dbe71c188417348bd6d12fd2a31004, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  encounterID: 
+  active: 1
+  blockInteraction: 0
+  failBranch: 
+  questsToComplete:
+  - Go to Jade and Storm's House
+  - Take the Party Bus and interrogate Chrome Dome
+  - Learn about the Spartans at the Library
+  - Take the Porta-Comm to Torch
+--- !u!114 &642669276
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 642669269}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fb13d357c8524d4458483b65365c6668, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  encounterID: 
+  active: 1
+  blockInteraction: 0
+  failBranch: 
+--- !u!114 &642669277
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 642669269}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a22cf3f2be276b74e86b599d61e9adce, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  encounterID: 
+  active: 1
+  blockInteraction: 0
+  failBranch: 
+  toBlack: 1
+  cameraTarget: {fileID: 0}
 --- !u!1001 &653930311
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -28012,6 +28152,7 @@ Transform:
   - {fileID: 511280159}
   - {fileID: 147697227}
   - {fileID: 1768310612}
+  - {fileID: 642669270}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &805642006
@@ -46674,22 +46815,30 @@ MonoBehaviour:
     pose: Embarrassed
     cameraAngle: 2
     face: Confused
-  - text: 'NO TIME FOR QUESTIONS! Lesson two: TP! TP stands for TERRROR POINTS. The
-      more you BEAT THE $@&* out of your enemies, the more TERROR POINTS you earn.
-      Build up enough and you can perform high powered attacks.'
+  - text: NO TIME FOR QUESTIONS! Your weak and puny mind will only grant you 2 TP
+      each turn - but as your PSYCHIC ability increases, this number will grow
     name: Sensei
     character: {fileID: 1980157446}
     pose: ArmsCrossed
-    cameraAngle: 3
+    cameraAngle: 6
     face: Angry
-  - text: 'Final lesson: When an enemy ATTACKS, you get to DODGE with WASD. (Duck
-      under YELLOW attacks, sidestep GREEN attacks, and jump over BLUE attacks) Time
-      it perfectly and you get to COUNTERATTACK.'
+  - text: The only way to get more MP is by scoring a CRITICAL HIT against a WEAKNESS.
+      Each enemy is WEAK to a certain type of attack - slashing, bludgeoning, or
+      psychic! Once you've discovered a weakness, you can see it by mousing over
+      the enemy.
     name: Sensei
     character: {fileID: 1980157446}
     pose: Explaining
     cameraAngle: 3
     face: Happy
+  - text: 'Lesson two: TP! TP stands for TERRROR POINTS. The more you BEAT THE $@&*
+      out of your enemies, the more TERROR POINTS you earn. Build up 50 of em and
+      you can perform high powered attacks.'
+    name: Sensei
+    character: {fileID: 1980157446}
+    pose: ArmsCrossed
+    cameraAngle: 3
+    face: Angry
   - text: "Now that we got the basics out of the way\u2026 It\u2019s time to try
       it out. Spartan Jack, you\u2019re partners with Big Sam"
     name: Sensei
@@ -59539,35 +59688,41 @@ MonoBehaviour:
   active: 1
   blockInteraction: 0
   failBranch: 
+  shopID: 
   items:
   - item:
       itemName: Coke
       quantity: 10
       description: 
+      mpCost: 0
       function: 
     cost: 50
   - item:
       itemName: Coffee
       quantity: 10
       description: 
+      mpCost: 0
       function: 
     cost: 40
   - item:
       itemName: Lockpick
       quantity: 1
       description: 
+      mpCost: 0
       function: 
     cost: 100
   - item:
       itemName: Coca-Cola Keg
       quantity: 2
       description: 
+      mpCost: 0
       function: 
     cost: 100
   - item:
       itemName: DrPepper
       quantity: 2
       description: 
+      mpCost: 0
       function: 
     cost: 150
   cancel: {fileID: 0}
@@ -69707,11 +69862,13 @@ MonoBehaviour:
   active: 1
   blockInteraction: 0
   failBranch: 
+  shopID: 
   items:
   - item:
       itemName: Coke
       quantity: 3
       description: 
+      mpCost: 0
       function: 
     cost: 0
   cancel: {fileID: 0}
@@ -70104,23 +70261,27 @@ MonoBehaviour:
   active: 1
   blockInteraction: 0
   failBranch: 
+  shopID: 
   items:
   - item:
       itemName: Coke
       quantity: 10
       description: 
+      mpCost: 0
       function: 
     cost: 50
   - item:
       itemName: Coffee
       quantity: 10
       description: 
+      mpCost: 0
       function: 
     cost: 40
   - item:
       itemName: Lockpick
       quantity: 1
       description: 
+      mpCost: 0
       function: 
     cost: 100
   cancel: {fileID: 0}
@@ -74828,11 +74989,13 @@ MonoBehaviour:
   active: 1
   blockInteraction: 0
   failBranch: 
+  shopID: 
   items:
   - item:
       itemName: Dark Black Clothes
       quantity: 1
       description: 
+      mpCost: 0
       function: 
     cost: 0
   cancel: {fileID: 0}

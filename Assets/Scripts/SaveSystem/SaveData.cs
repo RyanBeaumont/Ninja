@@ -18,6 +18,7 @@ public class SaveData
     public List<int> itemQuantities = new List<int>();
     public List<string> finishedEncounters = new List<string>();
     public List<string> quests = new List<string>();
+    public List<SaveShopStock> shopStock = new List<SaveShopStock>();
 
     public string saveFileName = "savefile_1";
 
@@ -43,6 +44,7 @@ public static class SaveDataBuilder
         }
         data.finishedEncounters = GameManager.Instance.finishedEncounters;
         data.quests = GameManager.Instance.quests;
+        data.shopStock = GameManager.Instance.GetShopStockForSave();
         data.playTime = GameManager.Instance.playTime;
         data.gold = YourParty.instance.gold;
         data.day = YourParty.instance.day;
@@ -63,6 +65,13 @@ public static class SaveDataBuilder
 
         return data;
     }
+}
+
+[System.Serializable]
+public class SaveShopStock
+{
+    public string shopID;
+    public List<int> quantities = new List<int>();
 }
 
 [System.Serializable]

@@ -19,8 +19,9 @@ MonoBehaviour:
     amount: 1
     description: 'Your attack is increased by [amount] levels '
     additive: 1
-    duration: -1
+    duration: 1
     removeOnHit: 0
+    buff: 1
     caller: {fileID: 0}
-    statusUpdate: 0
+    statusUpdate: 1
     particleEffect: {fileID: 4208484295450631797, guid: b8ad6a4f2febde644a7e59faf5d6e647, type: 3}

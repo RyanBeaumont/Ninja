@@ -137,6 +137,7 @@ MonoBehaviour:
   canCancel: -1
   vel: {x: 0, y: 0, z: 0}
   MoveSpeed: 5
+  timeBetweenFootsteps: 0.3
   pendingJump: 0
   attackName: 
   comboStep: 0

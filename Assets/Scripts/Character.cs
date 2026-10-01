@@ -32,6 +32,9 @@ public class Character : MonoBehaviour
     float smoothTime = 0.1f;
     float airActions = 1;
     float autoAim = 0f;
+    float footstepTimer = 0.4f;
+    PhysicsMaterial groundMaterial;
+    public float timeBetweenFootsteps = 0.4f;
     float maxAirActions = 1;
     [HideInInspector] public float pendingJump = 0f;
     GameplayInput lastInput = GameplayInput.None;
@@ -153,6 +156,7 @@ public class Character : MonoBehaviour
                     state = State.Idle;
                     vel.y = GameConstants.JumpForce * 1.5f;
                     animator.SetTrigger("Flip");
+                    AudioManager.Instance.PlaySoundEffect($"Whoosh", 0.5f);
                 }
             }
             
@@ -188,6 +192,16 @@ public class Character : MonoBehaviour
 
             // --- 2. Compute movement ---
             motion = new Vector3(moveDirection.x, 0f, moveDirection.z).normalized * MoveSpeed;
+        }
+
+        if(isGrounded && motion != Vector3.zero)
+        {
+            footstepTimer -= Time.deltaTime;
+            if(footstepTimer <= 0)
+            {
+                footstepTimer = timeBetweenFootsteps;
+                PlayFootstep();
+            }
         }
 
         // --- 3. Gravity ---
@@ -226,6 +240,7 @@ public class Character : MonoBehaviour
             {
                 if(!isGrounded) {airActions -= 1; animator.SetTrigger("Flip");}
                 vel.y = GameConstants.JumpForce;
+                AudioManager.Instance.PlaySoundEffect($"Whoosh", 0.5f);
             }
         }
         if(lastInput == GameplayInput.Dash && state == State.Idle)
@@ -262,6 +277,7 @@ public class Character : MonoBehaviour
         RaycastHit hit;
         if (vel.y <=0f && Physics.CapsuleCast(p1,p2,controller.radius * 0.9f,Vector3.down,out hit,snapDistance,LayerMask.GetMask("Ground","Roof","Default"),QueryTriggerInteraction.Ignore))
         {
+            groundMaterial = hit.collider.sharedMaterial;
             // Ensure we stick to ground
             controller.Move(Vector3.down * hit.distance);
             isGrounded = true;
@@ -341,6 +357,21 @@ public class Character : MonoBehaviour
                                 }
 
         }
+    }
+
+    void PlayFootstep()
+    {
+        string footstepFolder = "grass";
+         if(groundMaterial != null)
+        {
+            if(groundMaterial.name == "P_Stone") footstepFolder = "stone";
+            else if(groundMaterial.name == "P_Snow") footstepFolder = "grass";
+            else if(groundMaterial.name == "P_Wood") footstepFolder = "wood";
+        }
+
+        //Choose random sound from folder
+        AudioManager.Instance.PlaySoundEffect($"{footstepFolder}/{Random.Range(1,8)}", 0.5f);
+
     }
 
     

@@ -3,6 +3,7 @@ using UnityEngine;
 using TMPro;
 using System.Text.RegularExpressions;
 using System.Linq;
+using Unity.VisualScripting;
 
 
 public class Combatant : MonoBehaviour
@@ -66,7 +67,7 @@ public class Combatant : MonoBehaviour
         decreaseStatusEffects(statusUpdate: StatusUpdate.TurnEnd);
     }
 
-    public virtual float TakeDamage(Combatant caller, float baseDamage, DamageType damageType)
+    public virtual float TakeDamage(Combatant caller, float baseDamage, DamageType damageType, int triggerStatusEffect)
     {
         if(!alive) return 0f;
         var strong = false;
@@ -155,45 +156,6 @@ public class Combatant : MonoBehaviour
                          GameManager.Instance.ShowMessage($"{p.combatantName} gains {se.amount} MP on crit!");
                     }
                 }
-
-                /* OLD CRIT LOGIC
-                var character = YourParty.instance.GetPartyMember(p.combatantName);
-                if(character != null)
-                {
-                    if(character.mainClass == CardClass.Warrior)
-                    {
-                        p.DrawCards(1);
-                        GameManager.Instance.ShowMessage($"<color=green>WARRIOR: {p.combatantName} draws a card on crit!</color>");
-                    }
-                    if(character.mainClass == CardClass.Ninja)
-                    {
-                        //Additional damage action
-                        var action = new DamageAction()
-                        {
-                            caller = p,
-                            damage = "5*LEVEL",
-                            hits = 1,
-                            damageType = DamageType.None,
-                            animation = "SwordBackhand",
-                            text = $"<color=green> NINJA: {p.combatantName} gets an extra attack on crit!</color>"
-                        };
-                        BattleManager.Instance.actionQueue.Insert(0,action);
-                    }
-                    if(character.mainClass == CardClass.Psychic)
-                    {
-                        var mpAmount = 5 + p.level;
-                        p.GainMP(mpAmount);
-                        GameManager.Instance.ShowMessage($"<color=green>PSYCHIC: {p.combatantName} gains {mpAmount} MP on crit!</color>");
-                    }
-                    if(character.mainClass == CardClass.Grappler)
-                    {
-                        var counterAmount = 5 + p.level;
-                        p.ApplyStatusEffect(CardDatabase.Instance.getStatusEffect("Increased Counter"));
-                        GameManager.Instance.ShowMessage($"<color=green>GRAPPLER: {p.combatantName}'s counter-hit gains +{counterAmount} damage</color>");
-                    }
-                    
-                }
-                */
             }
 
             AudioManager.Instance.PlaySoundEffect("OrchestraHit",Random.Range(0.9f,1.1f));
@@ -223,13 +185,54 @@ public class Combatant : MonoBehaviour
         }
 
         var statusesToRemove = new List<string>();
-        for (int i = statusEffects.Count - 1; i >= 0; i--)
-        {
-            if (statusEffects[i].removeOnHit && damageType != DamageType.Psychic)
+        //repeat triggerStatusEffect times:
+        if(baseDamage >= 50){
+            for (int i = 0; i < triggerStatusEffect; i++)
             {
-                statusesToRemove.Add(statusEffects[i].name);
+                for (int j = statusEffects.Count - 1; j >= 0; j--)
+                {
+                    var thisEffect = statusEffects[j];
+                    if (thisEffect.removeOnHit)
+                    {
+                        statusesToRemove.Add(thisEffect.name);
+                        switch(thisEffect.name)
+                        {
+                            case "Off-Balance":
+                               //Create bonus damage action
+                               var action = new SelfDamageAction()
+                               {
+                                   caller = this,
+                                   damage = $"{Mathf.Round(baseDamage*thisEffect.amount)}",
+                                   damageType = DamageType.None,
+                                   animation = "Launcher",
+                                   text = "Target takes " + Mathf.Round(baseDamage*thisEffect.amount) + " Off-Balance damage"
+                               };
+                               BattleManager.Instance.actionQueue.Add(action);
+                            break;
+                            case "Concussed":
+                               //stun
+                               var stunEffect = CardDatabase.Instance.getStatusEffect("Stunned");
+                               ApplyStatusEffect(stunEffect);
+                               GameManager.Instance.ShowMessage($"{combatantName} is stunned!");
+                            break;
+                            case "DrawOnHit":
+                               if(caller is PlayerCombatant p) p.DrawCards((int)thisEffect.amount);
+                               GameManager.Instance.ShowMessage($"Smart! {combatantName} draws {(int)thisEffect.amount}");
+                            break;
+                            case "Target Nuts":
+                                if(caller is PlayerCombatant player)
+                                {
+                                    player.hand.Add(CardDatabase.Instance.GetCardByName("Critical Hit"));
+                                    player.hand.Add(CardDatabase.Instance.GetCardByName("Critical Hit"));
+                                }
+                               GameManager.Instance.ShowMessage($"{combatantName} takes it TO THE NUTS!");
+                            break;
+                        }
+                    }
+                }
             }
         }
+        
 
         foreach (var effectName in statusesToRemove)
         {
@@ -422,7 +425,7 @@ public class Combatant : MonoBehaviour
         {
             var effect = statusEffects[i];
             if(effect.statusUpdate != statusUpdate) continue; //Only update the correct type
-            if(effect.name == "Poisoned") // || effect.name == "Suplex
+            if(effect.name == "Shamed") // || effect.name == "Suplex
             {
                 effect.amount --;
                 if(effect.amount <= 0) statusEffects.Remove(effect);
@@ -437,9 +440,9 @@ public class Combatant : MonoBehaviour
     public virtual bool StartTurn()
     {
         bool success = true;
-        if(HasStatusEffect("Poisoned") != null)
+        if(HasStatusEffect("Shamed") != null)
         {
-            var poison = HasStatusEffect("Poisoned");
+            var poison = HasStatusEffect("Shamed");
 
             BattleManager.Instance.actionQueue.Add(new SelfDamageAction()
             {
@@ -465,7 +468,7 @@ public class Combatant : MonoBehaviour
                 caller = this,
                 animation = "Defeated",
             });
-            GameManager.Instance.ShowMessage($"<color=red>{combatantName} is stunned and cannot move!</red>");
+            GameManager.Instance.ShowMessage($"<color=red>{combatantName} is stunned and cannot move!");
             success = false;
         }
 

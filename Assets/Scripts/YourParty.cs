@@ -1,6 +1,18 @@
 using System.Collections.Generic;
+using System.Collections;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using System.Linq;
+
+[System.Serializable] public class TempSave
+{
+    public List<SavePartyMember> partyMembers;
+    public List<InventoryItem> inventory;
+    public List<GameObject> enemies;
+    public Transform position;
+    public GameObject player;
+    public CombatEncounter encounter;
+}
 
 [System.Serializable] public class PartyMember
 {
@@ -29,6 +41,50 @@ public class YourParty : MonoBehaviour
     public float gold;
     public float spacing = 1f;
     public int day = 18;
+    CombatEncounter encounter;
+    public TempSave tempSave;
+
+
+    public void RestartBattle()
+    {
+        if(tempSave != null) StartCoroutine(RestartBattleRoutine(tempSave));
+    }
+
+    IEnumerator RestartBattleRoutine(TempSave savedBattle)
+    {
+        Time.timeScale = 1f;
+        var battleManager = FindFirstObjectByType<BattleManager>();
+        if(battleManager != null) Destroy(battleManager.gameObject);
+        GameManager.Instance.SetGameplayState(GameplayState.FreeMovement);
+
+        foreach(var saveMember in savedBattle.partyMembers)
+        {
+            ConvertFromSavePartyMember(saveMember);
+        }
+
+        GameManager.Instance.inventory.Clear();
+        foreach(var item in savedBattle.inventory)
+        {
+            GameManager.Instance.AddInventoryItem(item.itemName, item.quantity);
+        }
+
+        var player = savedBattle.player != null
+            ? savedBattle.player
+            : GameObject.FindGameObjectWithTag("Player");
+        if(player != null) player.SetActive(true);
+
+        yield return null;
+
+        if(savedBattle.encounter != null)
+        {
+            savedBattle.encounter.RestartBattle(player);
+        }
+        else
+        {
+            StartEncounter(savedBattle.enemies, savedBattle.position, player);
+            AudioManager.Instance.PlayEncounterTheme();
+        }
+    }
     void Awake()
     {
         if (instance == null)
@@ -45,7 +101,7 @@ public class YourParty : MonoBehaviour
     public void BuildStartingDeck()
     {
         var startingClasslessCards = CardDatabase.Instance.allCards.FindAll(card =>
-            card.cardClass == CardClass.None && card.level == 1);
+            card.cardClass == CardClass.None && (card.level == 1 || card.level == 0));
         earnedClasslessCards.Clear();
 
         foreach (Card card in startingClasslessCards)
@@ -176,6 +232,7 @@ public class YourParty : MonoBehaviour
         gold = data.gold;
         day = data.day;
         GameManager.Instance.finishedEncounters = data.finishedEncounters;
+        GameManager.Instance.LoadShopStock(data.shopStock);
         foreach(var quest in data.quests)
         {
             GameManager.Instance.AddQuest(quest);
@@ -220,6 +277,22 @@ public class YourParty : MonoBehaviour
 
     public void StartEncounter(List<GameObject> enemyPrefabs, Transform position, GameObject newplayer)
     {
+        Time.timeScale = 1f;
+        tempSave = new TempSave
+        {
+            enemies = new List<GameObject>(enemyPrefabs),
+            inventory = GameManager.Instance.inventory
+                .Select(item => new InventoryItem(item.itemName, item.quantity))
+                .ToList(),
+            position = position,
+            player = newplayer,
+            encounter = position.GetComponent<CombatEncounter>(),
+            partyMembers = new List<SavePartyMember>()
+        };
+        foreach (var p in partyMembers)
+        {
+            tempSave.partyMembers.Add(ConvertToSavePartyMember(GetPartyMember(p)));
+        }
         //Find closest battle area
          var battleAreas = GameObject.FindGameObjectsWithTag("BattleArea");
             //find nearest one
@@ -442,6 +515,10 @@ public class YourParty : MonoBehaviour
                     text  += $"{card.cardName}!\n";
                     if(partyMember.deck.Count < CardDatabase.Instance.deckMax){
                         partyMember.deck.Add(card);
+                        if(card.cardClass == partyMember.mainClass)
+                        {
+                            partyMember.deck.Add(card);
+                        }
                     }
                     else
                     {

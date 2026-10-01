@@ -42,9 +42,9 @@ public class EnemyTorch : EnemyCombatant
             base.OnHitSuccess();
     }
 
-    public override float TakeDamage(Combatant caller, float baseDamage, DamageType damageType)
+    public override float TakeDamage(Combatant caller, float baseDamage, DamageType damageType, int triggerStatusEffect=1)
     {
-        var dmg = base.TakeDamage(caller, baseDamage, damageType);
+        var dmg = base.TakeDamage(caller, baseDamage, damageType, triggerStatusEffect);
         if(damageType != DamageType.None){
             if(weaknesses.Contains(damageType))
             {

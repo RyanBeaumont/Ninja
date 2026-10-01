@@ -2791,11 +2791,6 @@ GameObject:
   - component: {fileID: 92059669}
   - component: {fileID: 92059677}
   - component: {fileID: 92059683}
-  - component: {fileID: 92059684}
-  - component: {fileID: 92059685}
-  - component: {fileID: 92059682}
-  - component: {fileID: 92059681}
-  - component: {fileID: 92059680}
   - component: {fileID: 92059676}
   m_Layer: 7
   m_Name: StartEncounter
@@ -3272,63 +3267,6 @@ MonoBehaviour:
     face: Confused
   turnToFace: 0
   snapPlayerPosition: 0
---- !u!114 &92059680
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 92059667}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 31441617c7f832e43b2308e10814aa79, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  encounterID: 
-  active: 1
-  blockInteraction: 0
-  failBranch: 
-  branchName: 
---- !u!114 &92059681
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 92059667}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 61b4ef69776623b4f92b74bdf634fb1e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  encounterID: 
-  active: 1
-  blockInteraction: 0
-  failBranch: 
-  sceneName: TorchHouse
-  spawnPointIndex: 0
-  sceneVariant: 1
-  skybox: {fileID: 0}
-  cameraTarget: {fileID: 0}
---- !u!114 &92059682
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 92059667}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 39dbe71c188417348bd6d12fd2a31004, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  encounterID: 
-  active: 1
-  blockInteraction: 0
-  failBranch: 
-  questsToComplete:
-  - Go to Jade and Storm's House
-  - Learn about the Spartans at the Library
 --- !u!114 &92059683
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3339,46 +3277,6 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: a6a0affe508a3704499e97b9e921b1b7, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  encounterID: 
-  active: 1
-  blockInteraction: 0
-  failBranch: 
---- !u!114 &92059684
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 92059667}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 89b5bf5e381673248b03fce9dbf3fef0, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  encounterID: 
-  active: 1
-  blockInteraction: 0
-  failBranch: 
-  questName: Take the Porta-Comm to Torch
-  consume: 1
-  xpReward: 0
-  goldReward: 0
-  giveQuestIfMissing: 1
-  completeEvenIfMissing: 1
-  hideIfMissing: 0
-  incompleteDialog: []
---- !u!114 &92059685
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 92059667}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 679e7d6cbd6ea234daa49f6a576b7c62, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   encounterID: 
@@ -8170,7 +8068,7 @@ MonoBehaviour:
   active: 1
   blockInteraction: 0
   failBranch: 
-  hideObject: 1
+  hideObject: 0
   additionalObjects: []
   endingPose: 
   endingFace: 

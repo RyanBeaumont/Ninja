@@ -14,10 +14,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   statusEffect:
     name: Off-Balance
-    stat: DEF
+    stat: 
     sprite: {fileID: 21300000, guid: 00982ae52b6a6594e9e95cc3952d5c44, type: 3}
     amount: 0.25
-    description: Next hit deals [amount*100]% more damage
+    description: Next heavy hit deals [amount*100]% more damage
     additive: 1
     duration: -1
     removeOnHit: 1

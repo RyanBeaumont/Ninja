@@ -61,6 +61,7 @@ public class RandomEncounter : MonoBehaviour
         if(validEncounters.Count == 0) return;
         var thisEncounter = validEncounters[UnityEngine.Random.Range(0, validEncounters.Count)];
         var player = GameObject.FindGameObjectWithTag("Player");
+        var startMusic = GameObject.FindFirstObjectByType<StartMusic>();
         YourParty.instance.StartEncounter(thisEncounter.enemyPrefabs, position, player);
         gracePeriod = 10;
         StartCoroutine(DisableTemporarily());
