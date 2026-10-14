@@ -12,6 +12,10 @@ PrefabInstance:
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 2100000, guid: 36278323bfb8ef44bad44a5091534232, type: 2}
+    - target: {fileID: 4104283603811406106, guid: bf624347d4f3a4641846aae466b7870b, type: 3}
+      propertyPath: portrait
+      value: 
+      objectReference: {fileID: 21300000, guid: 6e74f35b91f67c84396e4603cb3db580, type: 3}
     - target: {fileID: 4512601328384662351, guid: bf624347d4f3a4641846aae466b7870b, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 

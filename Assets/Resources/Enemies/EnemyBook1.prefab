@@ -152,6 +152,7 @@ MonoBehaviour:
       additive: 1
       duration: -1
       removeOnHit: 0
+      buff: 1
       caller: {fileID: 0}
       statusUpdate: 0
       particleEffect: {fileID: 0}
@@ -174,6 +175,7 @@ MonoBehaviour:
       additive: 1
       duration: -1
       removeOnHit: 0
+      buff: 1
       caller: {fileID: 0}
       statusUpdate: 0
       particleEffect: {fileID: 0}
@@ -191,7 +193,7 @@ MonoBehaviour:
   xpReward: 20
   goldReward: 20
   attackSpeed: 0.75
-  portrait: {fileID: 21300000, guid: 4eb34c1fdaaa2584fbf6502556111180, type: 3}
+  portrait: {fileID: 21300000, guid: 3c1bd965aa188324dac9d1070b556e3e, type: 3}
   boss: 0
   tempAttackData:
     attackPattern: 
@@ -208,6 +210,7 @@ MonoBehaviour:
       additive: 1
       duration: -1
       removeOnHit: 0
+      buff: 1
       caller: {fileID: 0}
       statusUpdate: 0
       particleEffect: {fileID: 0}

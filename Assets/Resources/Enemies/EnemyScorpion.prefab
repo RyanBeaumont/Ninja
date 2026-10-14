@@ -152,7 +152,7 @@ MonoBehaviour:
   xpReward: 20
   goldReward: 20
   attackSpeed: 0.75
-  portrait: {fileID: 21300000, guid: 115ed6f6645682c4a99b2e8fb2d707f3, type: 2}
+  portrait: {fileID: 21300000, guid: 7f58ceff3efebe9469f940a58d8a258c, type: 3}
   boss: 0
   tempAttackData:
     attackPattern: 

@@ -170,8 +170,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 0}
-  m_AnchoredPosition: {x: 1.5, y: 5}
-  m_SizeDelta: {x: -20, y: 82.4}
+  m_AnchoredPosition: {x: 0.34999847, y: 5}
+  m_SizeDelta: {x: -25.700005, y: 84.65}
   m_Pivot: {x: 0.5, y: 0}
 --- !u!222 &2693876434072573286
 CanvasRenderer:
@@ -228,8 +228,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 12
-  m_fontSizeBase: 12
+  m_fontSize: 11
+  m_fontSizeBase: 11
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
@@ -1080,12 +1080,20 @@ MonoBehaviour:
   discardImage: {fileID: 4918490989510486175}
   tpImage: {fileID: 1438693236956723480}
   discardCost: {fileID: 6181529063315227739}
+  count: {fileID: 0}
+  displayMode: 0
+  displaySelectedScale: 1.05
+  displaySelectedColor: {r: 1, g: 0.95, b: 0.6, a: 1}
+  displayNormalColor: {r: 1, g: 1, b: 1, a: 1}
   targetLocalPos: {x: 0, y: 0, z: 0}
   damageTypeOverlay: {fileID: 5720001956778892180}
   targetLocalRot: {x: 0, y: 0, z: 0, w: 0}
   smoothFactor: 0.125
   horOffset: 2
   vertOffset: 0.5
+  initialized: 0
+  handManager: {fileID: 0}
+  handIndex: -1
 --- !u!225 &8655685457828652980
 CanvasGroup:
   m_ObjectHideFlags: 0

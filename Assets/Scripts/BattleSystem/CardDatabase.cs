@@ -1391,7 +1391,7 @@ public class CardDatabase : MonoBehaviour
         {
             cardName = "Dropkick",
             description = "Deal heavy damage based on your MP and use it up",
-            artwork = "IconSpartaKick",
+            artwork = "IconKick",
             cardClass = CardClass.Warrior,
 
             level = 5,
@@ -1533,7 +1533,7 @@ public class CardDatabase : MonoBehaviour
                     targetType = TargetType.SingleEnemy,
                     hits = 1,
                     increasing = true,
-                    pattern = "222"
+                    pattern = "111"
                 }
             }
         });

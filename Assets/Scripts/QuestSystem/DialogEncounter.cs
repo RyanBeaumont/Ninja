@@ -76,7 +76,7 @@ public class DialogEncounter : ChainedInteractable
             currentlyTurningToFace = false;
 
             
-            SnapToGround(player);
+            
             //player.transform.position += player.transform.up * 0.5f;
 
             if (snapPlayerPosition)
@@ -84,8 +84,10 @@ public class DialogEncounter : ChainedInteractable
                 transform.rotation = originalRotation;
                 //change only player x and z
                 var targetPoint = transform.position + transform.forward * 1.5f;
-                player.position = new Vector3(targetPoint.x, player.position.y, targetPoint.z);
+                //player.position = new Vector3(targetPoint.x, player.position.y, targetPoint.z);
+                player.position = targetPoint;
             }
+            SnapToGround(player);
             Vector3 direction = transform.position - player.position;
             direction.y = 0f; // ignore vertical
             player.transform.rotation = Quaternion.LookRotation(direction);
@@ -153,16 +155,17 @@ public class DialogEncounter : ChainedInteractable
     private void SnapToGround(Transform model)
     {
         //Move player up or down to meet the ground
-            CapsuleCollider collider = model.GetComponent<CapsuleCollider>();
+            CapsuleCollider collider = model.GetComponentInChildren<CapsuleCollider>();
             if (collider != null)
             {
                 LayerMask groundMask = LayerMask.GetMask("Ground");
                 RaycastHit hit;
-                if (Physics.Raycast(collider.transform.position + Vector3.up * 0.5f, Vector3.down, out hit, 4f, groundMask))
+                if (Physics.Raycast(collider.transform.position + Vector3.up * 0.5f, Vector3.down, out hit, 3f, groundMask))
                 {
                     float halfHeight = collider.height / 2f;
                     Vector3 newPosition = hit.point + Vector3.up * halfHeight;
-                    model.transform.position = newPosition;
+                    model.transform.position = newPosition + Vector3.up * 0.4f; // small offset to avoid clipping
+                    Debug.Log("Snapped " + model.name + " to ground at: " + newPosition);
                 }
             }
     }
