@@ -734,7 +734,7 @@ RectTransform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 38653066}
   m_LocalRotation: {x: 1.7763692e-14, y: 0.7071141, z: 1.40665305e-14, w: 0.70709956}
-  m_LocalPosition: {x: 0, y: 0, z: 20}
+  m_LocalPosition: {x: 0, y: 0, z: 26}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -1051,7 +1051,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5880966151668079918, guid: 7e7f1160f3f3ffb47968b5618bc236b5, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -48.00001
+      value: -46
       objectReference: {fileID: 0}
     - target: {fileID: 5880966151668079918, guid: 7e7f1160f3f3ffb47968b5618bc236b5, type: 3}
       propertyPath: m_LocalPosition.y
@@ -13323,8 +13323,8 @@ MonoBehaviour:
     pose: ArmsCrossed
     cameraAngle: 2
     face: Confused
-  - text: That, when a tragic accident left me orphaned at the age of 10, Storm begged
-      and begged to adopt me. This is all true, and I owe my whole life to Storm..
+  - text: When a tragic accident left me orphaned at the age of 10, Storm brought
+      me into their family. This is all true, and I owe my whole life to Storm..
       But no one will tell you the details of this accident.
     name: Jade
     character: {fileID: 243701856}
@@ -13466,127 +13466,161 @@ MonoBehaviour:
   failBranch: 
   dialog:
   - text: "I didn\u2019t tell anyone how it happened, or how the sword got into my
-      hands, but I had delivered Storm and Master something terribly powerful\u2026
-      Something that belongs to me."
+      hands, but I had delivered Storm and Master something terribly powerful\u2026"
     name: Jade
     character: {fileID: 627397545}
     pose: 
     cameraAngle: 5
     face: 
-  - text: "I began training for years, for the day I would one day take my revenge.
-      But the Master wouldn\u2019t let me have my sword back. He could never understand.
-      You could never."
+  - text: ' It belonged to me, and it never should have existed in the first place.
+      I began training for years to defeat him, and Chrome Dome, and everyone who
+      wronged me.'
     name: Jade
     character: {fileID: 1377066189}
     pose: Explaining
     cameraAngle: 7
     face: Surprised
-  - text: "You\u2019ve made a big mistake making enemies with me. But I am not cruel
-      \u2013 I will not kill you like the original Protectors\u2026 Instead, I will
-      give you a choice. Storm, give me Spartan Jack and Chrome Dome, so that I can
-      finish what you cannot\u2026 or face my fist."
+  - text: "But the Master wouldn\u2019t let me have my sword back. None of you could
+      understand."
     name: Jade
     character: {fileID: 1377066189}
     pose: ArmsCrossed
     cameraAngle: 3
-    face: Surprised
-  - text: Storm, are you really gonna hand me over to this psychotic-- piece of trash--
-      backstabbing--
+    face: Dissappointed
+  - text: "So you\u2019re gonna kill us all??"
     name: Spartan Jack
     character: {fileID: 627397545}
     pose: HandsOnHips
     cameraAngle: 2
     face: Angry
-  - text: I will not let you kill anyone, Jade. You know you went a step too far
-      last night, and I cannot let you put any lives in danger.
-    name: Storm
-    character: {fileID: 779853421}
+  - text: "Yep. I\u2019m making my way down the list. That\u2019s what we do, isn\u2019t
+      it"
+    name: Jade
+    character: {fileID: 243701856}
     pose: HandsOnHips
     cameraAngle: 2
     face: Confused
-  - text: "You said you were a Protector. You have sworn an oath to the Sword \u2013
-      let alone me and my family \u2013 and killing has given us nothing but grief"
+  - text: What we did to you was an accident!
     name: Storm
     character: {fileID: 779853421}
     pose: HandsOnHips
-    cameraAngle: 2
-    face: Confused
-  - text: "You\u2019re wrong \u2013 killing would only be a small hiccup in my quest
-      to protect the sword. And the only way we can achieve that is by REMOVING the
-      ones that wronged us\u2013 the ones that tried to steal from us, and the ones
-      who know our secrets."
+    cameraAngle: 6
+    face: Mad
+  - text: "It wasn\u2019t an accident, it\u2019s what soulblades do!  I\u2019ve tried
+      to make you Insiders understand for years, but it\u2019s the one thing I can\u2019t
+      get into your thick skulls!"
     name: Jade
     character: {fileID: 1377066189}
     pose: HandsOnHips
     cameraAngle: 3
     face: Dissappointed
-  - text: "Face it, Storm. You don\u2019t have the GUTS to do what needs to be done.
-      That\u2019s why your father was going to give me the blade- he liked me more!"
+  - text: "This isn\u2019t some funny secret club where you wave around your powers
+      and pretend you\u2019re high and mighty, it\u2019s a death sentence!"
     name: Jade
     character: {fileID: 1377066189}
     pose: Explaining
     cameraAngle: 3
     face: Mad
-  - text: "IF BEING A RECLKESS KILLING MACHINE IS WHAT HE WANTS, then I am done with
-      him and I am HELLA DONE WITH YOU. I\u2019ve had it up to here!"
+  - text: "Chrome Dome killed my PARENTS with that blade and you\u2019re protecting
+      it?? The only way out of this is to end the cycle"
+    name: Jade
+    character: {fileID: 1377066189}
+    pose: Unsheath
+    cameraAngle: 7
+    face: Mad
+  - text: "It\u2019ll never end, all we can do is make sure it doesn\u2019t fall
+      into the wrong hands"
     name: Storm
     character: {fileID: 779853421}
-    pose: Unsheath
+    pose: ArmsCrossed
     cameraAngle: 3
-    face: Mad
-  - text: "Think, Storm!\nShe's strong here in the spirit world...\nYou don\u2019t
-      wanna\u2014"
-    name: Stretch
-    character: {fileID: 1114201581}
-    pose: Embarrassed
-    cameraAngle: 6
-    face: Mad
-  - text: "I believe the INSIDERS are all more of a headache than they\u2019re worth.
-      People lie, Storm. They corrupt you. Heck, even my own SISTER threw me off
-      a rooftop!"
+    face: Confused
+  - text: "All of you RUINED MY LIFE. I\u2019m just trying to get it all back"
     name: Jade
     character: {fileID: 1377066189}
     pose: Explaining
     cameraAngle: 3
     face: Mad
-  - text: "She\u2019s trying to tilt you, Storm. Mind games"
+  - text: I will not let you kill anyone, Jade.
+    name: Storm
+    character: {fileID: 779853421}
+    pose: Explaining
+    cameraAngle: 2
+    face: Confused
+  - text: "Face it, Storm. You don\u2019t want this life either. I know deep down
+      you just wanna be a normal girl, away from a family who lies and manipulates
+      and forces you to do ugly things you can\u2019t bring yourself to do. You and
+      I both want this all to end. You\u2019re just too soft to do anything about
+      it\r"
+    name: Jade
+    character: {fileID: 1377066189}
+    pose: Explaining
+    cameraAngle: 3
+    face: Confused
+  - text: "SOFT??! IT\u2019S CALLED HAVING A CONSCIENCE, JADE! Not like you\u2019d
+      know anything about that!\r\n"
+    name: Storm
+    character: {fileID: 779853421}
+    pose: Objection
+    cameraAngle: 6
+    face: Mad
+  - text: "Think, Storm - you don\u2019t wanna\u2014"
+    name: Spartan Jack
+    character: {fileID: 627397545}
+    pose: Explaining
+    cameraAngle: 2
+    face: Confused
+  - text: "The INSIDERS are no better than the SPARTANS! Disgusting, corrupted liars.
+      The only difference is that you have the sword and they don\u2019t"
+    name: Jade
+    character: {fileID: 1377066189}
+    pose: Explaining
+    cameraAngle: 7
+    face: Mad
+  - text: "With both the Insiders and the Spartans gone, I can collect all three
+      swords - Yours, Torch\u2019s and Spartan Jack\u2019s - and destroy them. I\u2019ve
+      figured out a way."
+    name: Jade
+    character: {fileID: 1377066189}
+    pose: Explaining
+    cameraAngle: 7
+    face: Mad
+  - text: "Congrats. You\u2019ve discovered murder. You\u2019re no better than Chrome
+      Dome after all\r\n"
+    name: Storm
+    character: {fileID: 779853421}
+    pose: ArmsCrossed
+    cameraAngle: 2
+    face: Mad
+  - text: ' Ladies! Stop!'
     name: Stretch
     character: {fileID: 1114201581}
     pose: Explaining
     cameraAngle: 2
-    face: Confused
-  - text: "With both the Insiders and the Spartans gone, the Sword will remain inert
-      forever\u2026 Yes\u2026 Even if you are not Spartans\u2026 You are all just
-      LOOSE ENDS in the GRAND PLAN. And I will be the one to tie you up. The spirit
-      world isnt a bad place, I hear. You\u2019ll like it"
-    name: Jade
-    character: {fileID: 1377066189}
-    pose: Explaining
-    cameraAngle: 3
-    face: Confused
-  - text: "What I\u2019m saying is, you have made an enemy of me. I was trying to
-      keep my plan a secret, but oh well, the cat is out of the bag. I can feel my
-      power growing with every day leading up to the winter solstice in one day,
-      where the spirit Chi is at full potency, and on that day, I will be made real"
-    name: Jade
-    character: {fileID: 1377066189}
-    pose: Explaining
-    cameraAngle: 7
-    face: Surprised
-  - text: "When I lay my hands on that blade, my spirit will be BACK ON EARTH! I\u2019ll
-      break into the Vault, take my good friend Khan out for one final spin, and
-      put things right. And then I\u2019ll vanish, out of everyone\u2019s hair like
-      you always wanted"
-    name: Jade
-    character: {fileID: 1377066189}
-    pose: Explaining
-    cameraAngle: 7
     face: Mad
-  - text: (Suddenly, just as soon as she appeared...)
-    name: 
-    character: {fileID: 627397545}
-    pose: Embarrassed
-    cameraAngle: 5
+  - text: I was trying to keep my plan a secret, but oh well, the cat is out of the
+      bag. My power grows as we near the winter solstice, and on that day, I will
+      be able to interact with the material world once again.
+    name: Jade
+    character: {fileID: 1377066189}
+    pose: ArmsCrossed
+    cameraAngle: 2
+    face: Mad
+  - text: " I\u2019ll break into the Vault, take my good friend Khan out for one
+      final spin, and put things right. I\u2019ll destroy the swords and everyone
+      corrupted by greed and I\u2019ll vanish, out of everyone\u2019s hair like you
+      always wanted. "
+    name: Jade
+    character: {fileID: 1377066189}
+    pose: ArmsCrossed
+    cameraAngle: 2
+    face: Mad
+  - text: "Everyone, come with me. We are escaping through the tunnels and NOT coming
+      back. It\u2019s for the good of us all.\r\n"
+    name: Stretch
+    character: {fileID: 1114201581}
+    pose: ArmsCrossed
+    cameraAngle: 2
     face: Mad
   turnToFace: 0
   snapPlayerPosition: 0
@@ -30829,142 +30863,6 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 78532bd5430b50f4889efc2c1c7c661f, type: 3}
---- !u!1001 &1478039651
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 0}
-    m_Modifications:
-    - target: {fileID: -8679921383154817045, guid: 99b97f0b25dbffd4881b08ee9d7fa366, type: 3}
-      propertyPath: m_LocalScale.x
-      value: 5
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 99b97f0b25dbffd4881b08ee9d7fa366, type: 3}
-      propertyPath: m_LocalScale.y
-      value: 5
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 99b97f0b25dbffd4881b08ee9d7fa366, type: 3}
-      propertyPath: m_LocalScale.z
-      value: 5
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 99b97f0b25dbffd4881b08ee9d7fa366, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: -41.334
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 99b97f0b25dbffd4881b08ee9d7fa366, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 8.588
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 99b97f0b25dbffd4881b08ee9d7fa366, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 53.869003
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 99b97f0b25dbffd4881b08ee9d7fa366, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 0.7071067
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 99b97f0b25dbffd4881b08ee9d7fa366, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: -0.7071068
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 99b97f0b25dbffd4881b08ee9d7fa366, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 99b97f0b25dbffd4881b08ee9d7fa366, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 99b97f0b25dbffd4881b08ee9d7fa366, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 99b97f0b25dbffd4881b08ee9d7fa366, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 99b97f0b25dbffd4881b08ee9d7fa366, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 99b97f0b25dbffd4881b08ee9d7fa366, type: 3}
-      propertyPath: m_ConstrainProportionsScale
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 919132149155446097, guid: 99b97f0b25dbffd4881b08ee9d7fa366, type: 3}
-      propertyPath: m_Name
-      value: Plate
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 99b97f0b25dbffd4881b08ee9d7fa366, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1478039654}
-    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 99b97f0b25dbffd4881b08ee9d7fa366, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1478039653}
-  m_SourcePrefab: {fileID: 100100000, guid: 99b97f0b25dbffd4881b08ee9d7fa366, type: 3}
---- !u!1 &1478039652 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 99b97f0b25dbffd4881b08ee9d7fa366, type: 3}
-  m_PrefabInstance: {fileID: 1478039651}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &1478039653
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1478039652}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 14ce5c596a29e284c91b0e2209200b81, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  encounterID: 
-  active: 1
-  blockInteraction: 0
-  failBranch: 
-  dialog:
-  - text: No FOOOOOOOODDDD????
-    name: Thad
-    character: {fileID: 0}
-    pose: Explaining
-    cameraAngle: 5
-    face: 
-  - text: This IS a nightmare!
-    name: Thad
-    character: {fileID: 0}
-    pose: Explaining
-    cameraAngle: 2
-    face: Angry
-  turnToFace: 0
-  snapPlayerPosition: 0
---- !u!65 &1478039654
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1478039652}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 0.09998861, y: 0.099988595, z: 0.0062109805}
-  m_Center: {x: -0.0000000037252903, y: 0, z: 0.0016779978}
 --- !u!1001 &1480060180
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -42755,7 +42653,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5880966151668079918, guid: 7e7f1160f3f3ffb47968b5618bc236b5, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -48.00001
+      value: -46
       objectReference: {fileID: 0}
     - target: {fileID: 5880966151668079918, guid: 7e7f1160f3f3ffb47968b5618bc236b5, type: 3}
       propertyPath: m_LocalPosition.y
@@ -43573,7 +43471,6 @@ SceneRoots:
   - {fileID: 666655254}
   - {fileID: 1548346120}
   - {fileID: 1101913948}
-  - {fileID: 1478039651}
   - {fileID: 548103339}
   - {fileID: 412138812}
   - {fileID: 560404813}

@@ -17005,6 +17005,7 @@ MonoBehaviour:
   active: 1
   blockInteraction: 0
   failBranch: 
+  shopID: 
   items:
   - item:
       itemName: Viking Helmet
@@ -24513,6 +24514,10 @@ GameObject:
   - component: {fileID: 1841830737}
   - component: {fileID: 1841830736}
   - component: {fileID: 1841830735}
+  - component: {fileID: 1841830755}
+  - component: {fileID: 1841830754}
+  - component: {fileID: 1841830753}
+  - component: {fileID: 1841830752}
   - component: {fileID: 1841830744}
   - component: {fileID: 1841830734}
   - component: {fileID: 1841830742}
@@ -24560,37 +24565,37 @@ MonoBehaviour:
   blockInteraction: 0
   failBranch: 
   dialog:
-  - text: "This is not how Ancient Sparta was at all \u2014 it\u2019s like they just
-      slapped the name onto some sort of cult to pull in people like me"
+  - text: "This is not how Ancient Sparta was at all \u2014 but are they really thinking
+      that *I* can give us all powers?"
     name: Spartan Jack
     character: {fileID: 401832728}
     pose: Meditating
     cameraAngle: 13
     face: Confused
+  - text: "Think, Jack. \nThe world wouldn\u2019t be safer if everyone could become
+      a killer"
+    name: Storm
+    character: {fileID: 1033884060}
+    pose: ArmsCrossed
+    cameraAngle: 3
+    face: Mad
+  - text: So what, only YOU get to be one?
+    name: Spartan Jack
+    character: {fileID: 401832728}
+    pose: Objection
+    cameraAngle: 6
+    face: Angry
   - text: "They were right about one thing- We can\u2019t trust a soul"
     name: Thad
     character: {fileID: 583000417}
     pose: CasualLean
     cameraAngle: 3
     face: Confused
-  - text: "Did they mention the part about the true Spartan performing a SOUL RELEASE
-      with the blade? It\u2019s supposed to be cataclysmic"
+  - text: We have to keep that sword locked down. But really we have nothing to fear
+      - only Sensei and Storm can perform that apocalyptic soul release. They are
+      the blade's heirs... I think.
     name: Stretch
     character: {fileID: 974648309}
-    pose: Meditating
-    cameraAngle: 13
-    face: Confused
-  - text: "That\u2019s the one part of the prophecy that might hold water - and it\u2019s
-      why we have to keep it locked down. But really we have nothing to fear."
-    name: Storm
-    character: {fileID: 1033884060}
-    pose: Meditating
-    cameraAngle: 13
-    face: Confused
-  - text: Sensei and I are the owners of that blade, we are the only ones who could
-      perform that soul release... Plus, the vault is... Hazardous...
-    name: Storm
-    character: {fileID: 1033884060}
     pose: Meditating
     cameraAngle: 13
     face: Confused
@@ -24687,23 +24692,16 @@ MonoBehaviour:
   blockInteraction: 0
   failBranch: 
   dialog:
-  - EVER SINCE ANCIENT TIMES, the Spartans have believed in Strength above all else
-    - in a world that has gone weak, a modern day Spartan carries with them the ancient
-    beliefs.
-  - Spartans carry no attachments, except to their country and their family. The
-    world has tried to suppress the Spartan nation through trickery and fear - fear
-    for our strength - but we are alive and we are hiding.
-  - 'Lying in wait for the true Spartan to usher in a new era where the only thing
-    that matters is strength. The cowardly, double crossing ninjas will come to light,
-    and the spirits will empower us to take back our world! '
-  - Every Spartan owns an untraceable communication unit, and the true allies of
-    the true Spartan will hear the calling. If you are deemed worthy, you must blindly
-    obey.
-  - You must use your Strength to move the prophecy forward. You must trust no one
-    but the call, as you cannot trust anyone - especially those closest to you. Ninjas
-    surround us.
-  - Anyone could be one. They prey upon your weakness and corrupt your mind. Stay
-    strong, and you will be welcomed in the end times!
+  - In a world that has gone weak, a modern day Spartan carries with them the ancient
+    beliefs. The world has tried to suppress the Spartan nation through trickery
+    and fear - but we are alive and we are hiding
+  - ' Lying in wait for the true Spartan to perform the greatest soul release known
+    to man, one that will empower the world.'
+  - Beware of the cult that claims to protect Khan.
+  - They stole the sword from the Spartans long ago through double-crossing murder,
+    and they control us through lies and mind games.
+  - "They keep Khan\u2019s power for themselves, but Khan\u2019s power belongs to
+    us all!"
 --- !u!114 &1841830737
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -25123,6 +25121,106 @@ MonoBehaviour:
   active: 1
   blockInteraction: 0
   failBranch: 
+--- !u!114 &1841830752
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1841830732}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a22cf3f2be276b74e86b599d61e9adce, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  encounterID: 
+  active: 1
+  blockInteraction: 0
+  failBranch: 
+  toBlack: 0
+  cameraTarget: {fileID: 401832728}
+--- !u!114 &1841830753
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1841830732}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c530a24ea0ef8d34990d94afbefe7c3f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  encounterID: 
+  active: 1
+  blockInteraction: 0
+  failBranch: 
+  dialog:
+  - Every Spartan owns an untraceable communication unit, and the true allies of
+    the true Spartan will hear the calling. If you are deemed worthy, you must use
+    your Strength to move the prophecy forward and deliver the true Spartan to his
+    rightful sword
+  - You must trust no one but the call, as you cannot trust anyone - especially those
+    closest to you. Anyone could be a ninja.
+  - When we release our souls from Khan, we will once again be connected with the
+    power of our ancestors.
+  - 'Magic will not be controlled by those who wield a blade - it will be free to
+    us all! '
+--- !u!114 &1841830754
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1841830732}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a22cf3f2be276b74e86b599d61e9adce, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  encounterID: 
+  active: 1
+  blockInteraction: 0
+  failBranch: 
+  toBlack: 1
+  cameraTarget: {fileID: 401832728}
+--- !u!114 &1841830755
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1841830732}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14ce5c596a29e284c91b0e2209200b81, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  encounterID: 
+  active: 1
+  blockInteraction: 0
+  failBranch: 
+  dialog:
+  - text: This is bull crap. Give that book to me!
+    name: Storm
+    character: {fileID: 1033884060}
+    pose: HandsOnHips
+    cameraAngle: 0
+    face: Mad
+  - text: Oh, is that a controlling mind game I smell?
+    name: Thad
+    character: {fileID: 583000417}
+    pose: ArmsCrossed
+    cameraAngle: 3
+    face: Mad
+  - text: Let him read. This could be useful for us all
+    name: Stretch
+    character: {fileID: 974648309}
+    pose: Sass
+    cameraAngle: 2
+    face: Confused
+  turnToFace: 0
+  snapPlayerPosition: 0
 --- !u!1001 &1848678163
 PrefabInstance:
   m_ObjectHideFlags: 0

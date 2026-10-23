@@ -388,6 +388,7 @@ MonoBehaviour:
   active: 1
   blockInteraction: 0
   failBranch: 
+  shopID: 
   items:
   - item:
       itemName: Ninja Headband
@@ -31486,12 +31487,15 @@ PrefabInstance:
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 6465271996756332302, guid: af99c4916e80fd44aa5a52648222fb62, type: 3}
       insertIndex: 2
-      addedObject: {fileID: 1309376331}
+      addedObject: {fileID: 1309376332}
     - targetCorrespondingSourceObject: {fileID: 6465271996756332302, guid: af99c4916e80fd44aa5a52648222fb62, type: 3}
       insertIndex: 3
-      addedObject: {fileID: 1309376330}
+      addedObject: {fileID: 1309376331}
     - targetCorrespondingSourceObject: {fileID: 6465271996756332302, guid: af99c4916e80fd44aa5a52648222fb62, type: 3}
       insertIndex: 4
+      addedObject: {fileID: 1309376330}
+    - targetCorrespondingSourceObject: {fileID: 6465271996756332302, guid: af99c4916e80fd44aa5a52648222fb62, type: 3}
+      insertIndex: 5
       addedObject: {fileID: 1309376329}
   m_SourcePrefab: {fileID: 100100000, guid: af99c4916e80fd44aa5a52648222fb62, type: 3}
 --- !u!4 &1309376323 stripped
@@ -31566,6 +31570,27 @@ MonoBehaviour:
   completeEvenIfMissing: 0
   hideIfMissing: 0
   incompleteDialog: []
+--- !u!114 &1309376332
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1309376324}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 70bf4172aedc168478a45f52bdfd7867, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  encounterID: 
+  active: 1
+  blockInteraction: 0
+  failBranch: 
+  levelGate: -1
+  allowedSceneVariants: 00000000010000000200000004000000
+  needsPartyMember: 
+  excludePartyMember: 
+  hideObject: 0
 --- !u!1001 &1309670123
 PrefabInstance:
   m_ObjectHideFlags: 0

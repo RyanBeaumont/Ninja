@@ -1595,6 +1595,9 @@ GameObject:
   - component: {fileID: 419053734}
   - component: {fileID: 419053745}
   - component: {fileID: 419053743}
+  - component: {fileID: 419053749}
+  - component: {fileID: 419053748}
+  - component: {fileID: 419053747}
   - component: {fileID: 419053746}
   m_Layer: 0
   m_Name: Storm
@@ -1970,6 +1973,60 @@ MonoBehaviour:
   sceneVariant: 0
   skybox: {fileID: 0}
   cameraTarget: {fileID: 419053738}
+--- !u!114 &419053747
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 419053731}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1315f8dfa9a1acb4c8d1cda437bd0446, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  encounterID: 
+  active: 1
+  blockInteraction: 0
+  failBranch: 
+--- !u!114 &419053748
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 419053731}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c530a24ea0ef8d34990d94afbefe7c3f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  encounterID: 
+  active: 1
+  blockInteraction: 0
+  failBranch: 
+  dialog:
+  - CONGRATS! You have finished the demo!
+  - If you've made it this far, give me a Steam wishlist and support an indie dev!
+  - The game will now quit, but your progress will be saved for the full release
+--- !u!114 &419053749
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 419053731}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a22cf3f2be276b74e86b599d61e9adce, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  encounterID: 
+  active: 1
+  blockInteraction: 0
+  failBranch: 
+  toBlack: 1
+  cameraTarget: {fileID: 0}
 --- !u!1001 &423831681
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -3628,23 +3685,18 @@ MonoBehaviour:
     pose: ArmsCrossed
     cameraAngle: 2
     face: Mad
-  - text: "And Jade, if you can hear me\u2026"
+  - text: "And Jade, I know you\u2019re out there thinking the same thoughts as me\u2026"
     name: Storm
     character: {fileID: 1993290824}
     pose: HandsOnHips
     cameraAngle: 2
     face: Confused
-  - text: 'YOU CANNOT CONTROL ME, DO YOU HEAR ME?!
-
-      I WILL NOT BEND TO YOUR
-      WILL ANY LONGER
-
-'
+  - text: "This is wrong. It\u2019s all wrong. Why do I have to be a killer?"
     name: Storm
     character: {fileID: 1993290824}
     pose: HandsOnHips
     cameraAngle: 3
-    face: Mad
+    face: Sigh
   turnToFace: 0
   snapPlayerPosition: 0
 --- !u!114 &763555216

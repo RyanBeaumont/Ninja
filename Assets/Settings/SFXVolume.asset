@@ -12,5 +12,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0c34c8b1354bea5489518a31775f141c, type: 3}
   m_Name: SFXVolume
   m_EditorClassIdentifier: 
-  defaultValue: 0.5
-  _value: 0.6250143
+  defaultValue: 0.2
+  _value: 0.30068725
