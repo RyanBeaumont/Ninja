@@ -147,10 +147,17 @@ public class EnemyAttackAction : GameAction
         
         AudioManager.Instance.PlaySoundEffect("s_dbz_jump",UnityEngine.Random.Range(0.8f,1.2f));
         if(specialTarget != null){
-            battleManager.SelectTargets(new List<Combatant>(){specialTarget});
-            Transform spawnPoint = GameObject.Find("BattleSetup/PlayerSpawn").transform;
-            battleManager.SetPose(specialTarget.transform, "", CameraAngle.behind, "");
-            
+            var targetIsTauntEligible = specialTarget is PlayerCombatant &&
+                battleManager.GetTargetableCombatants("PlayerCombatant").Contains(specialTarget);
+            if (specialTarget is PlayerCombatant && !targetIsTauntEligible)
+            {
+                battleManager.SelectRandomTargets(caller, targetType);
+            }
+            else
+            {
+                battleManager.SelectTargets(new List<Combatant>(){specialTarget});
+                battleManager.SetPose(specialTarget.transform, "", CameraAngle.behind, "");
+            }
         }
         else
         {
@@ -603,30 +610,15 @@ public class SummonAction : GameAction
     
 }
 
-public class LockInAction : StatusEffectAction
+public class LockInAction : GameAction
 {
     public override void Execute(BattleManager battleManager)
     {
         base.Execute(battleManager);
         foreach(var t in battleManager.currentTargets)
         {
-            t.ApplyStatusEffect(new StatusEffect()
-            {
-                name = "Weakened",
-                stat = "DEF",
-                amount = 1.75f,
-                additive = true,
-                duration = 3,
-
-            });
-            t.ApplyStatusEffect(new StatusEffect()
-            {
-                name = "Locked In",
-                duration = 3,
-                additive = true,
-                amount = 1,
-
-            });
+            t.ApplyStatusEffect(CardDatabase.Instance.getStatusEffect("Weakened"));
+            t.ApplyStatusEffect(CardDatabase.Instance.getStatusEffect("Locked In"));
         }
     }
 }
@@ -773,12 +765,12 @@ public class CloserAction : DamageAction
     public override void Execute(BattleManager battleManager)
     {
         var cards = 0;
-        foreach(Card card in battleManager.activePlayer.hand)
+        foreach(Card card in battleManager.activePlayer.hand.ToList())
         {
             battleManager.activePlayer.DiscardCard(card);
             cards += 1;
         }
-        damage = $"30 + {30*cards}*MED";
+        damage = $"20 + {20*cards}*MED";
         base.Execute(battleManager);
     }
 }
@@ -791,16 +783,7 @@ public class DrawUntilAction : DrawCardsAction
         if (caller is PlayerCombatant player)
         {
             var handManager = GameObject.FindFirstObjectByType<HandManager>();
-            cardCount = (int)caller.EvaluateStatFormula("PSY/6");
-
-            for (int i = handManager.cardsInHand.Count - 1; i >= 0; i--)
-            {
-                var cardGO = handManager.cardsInHand[i];
-                var card = cardGO.GetComponent<CardDisplay>().card;
-                player.DiscardCard(card);
-                handManager.cardsInHand.RemoveAt(i);
-                GameObject.Destroy(cardGO);
-            }
+            cardCount -= player.hand.Count;
 
             player.DrawCards(cardCount);
             handManager.InitializeHand(player.hand);
@@ -944,10 +927,8 @@ public class ReduceCostAction : GameAction
             if(t is PlayerCombatant p){
                 foreach(Card card in p.hand)
                 {
-                    if(card.tempCost != 0)
-                    card.tempCost = Mathf.Max(0,card.tempCost - 1);
-                    else
-                    card.tempCost = Mathf.Max(0,card.cost - 1);
+                    var currentCost = card.tempCost != -1 ? card.tempCost : card.cost;
+                    card.tempCost = Mathf.Max(0, currentCost - 1);
                 }
                 GameObject.FindFirstObjectByType<HandManager>().UpdateHandVisuals();
                 GameManager.Instance.ShowMessage("Card cost reduced!");
@@ -965,7 +946,7 @@ public class EnergySuckAction : GameAction
         base.Execute(battleManager);
         if(battleManager.currentTargets[0] is PlayerCombatant p)
         {
-            p.GainMP(caller.EvaluateStatFormula(mpAmount));
+            p.GainMP(Mathf.Round(caller.EvaluateStatFormula(mpAmount)));
             GameManager.Instance.ShowMessage($"{caller.combatantName} winks at {p.combatantName}. You got this, girl! +{caller.EvaluateStatFormula(mpAmount)} MP");
         }
         else
@@ -975,6 +956,23 @@ public class EnergySuckAction : GameAction
             caller.GainMP(suckAmount);
             GameManager.Instance.ShowMessage($"{caller.combatantName} winks at {battleManager.currentTargets[0].combatantName}, stealing their heart and {suckAmount} MP");
 
+        }
+        caller.PlayAnimation(animation);
+    }
+}
+
+//Energy Suck 2 Action - suck all MP from an enemy and give it to the caller
+public class EnergySuck2Action : GameAction
+{
+    public override void Execute(BattleManager battleManager)
+    {
+        base.Execute(battleManager);
+        if(battleManager.currentTargets[0] is EnemyCombatant e)
+        {
+            float suckAmount = e.mp;
+            e.GainMP(-suckAmount);
+            caller.GainMP(suckAmount);
+            GameManager.Instance.ShowMessage($"{caller.combatantName} bites {e.combatantName}, stealing {suckAmount} MP");
         }
         caller.PlayAnimation(animation);
     }

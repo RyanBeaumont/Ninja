@@ -96,7 +96,7 @@ public class HandManager : MonoBehaviour
 
         if (cd.card != null && cd.card.cardName == "Soul Blast" && BattleManager.Instance.activePlayer != null)
         {
-            cd.card.tempCost = Mathf.Max(0, cd.card.cost - BattleManager.Instance.activePlayer.discard.Count / 2);
+            cd.card.tempCost = Mathf.Max(0, cd.card.cost - BattleManager.Instance.activePlayer.discard.Count);
         }
 
         float t = (cardCount > 1) ? i / (float)(cardCount - 1) : 0.5f;

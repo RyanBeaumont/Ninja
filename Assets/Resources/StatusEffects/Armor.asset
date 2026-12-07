@@ -14,13 +14,14 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   statusEffect:
     name: Armor
-    stat: 
+    stat: DEF
     sprite: {fileID: 21300000, guid: a6a152ad706672740b941fa88e3d5689, type: 3}
-    amount: 10
-    description: Take [amount] less damage
+    amount: -0.25
+    description: Take [amount]x damage. A heavy hit will break the armor
     additive: 1
-    duration: 1
-    removeOnHit: 0
+    duration: -1
+    removeOnHit: 1
+    buff: 1
     caller: {fileID: 0}
     statusUpdate: 2
     particleEffect: {fileID: 4208484295450631797, guid: b8ad6a4f2febde644a7e59faf5d6e647, type: 3}

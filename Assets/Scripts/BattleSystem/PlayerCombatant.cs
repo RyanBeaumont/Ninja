@@ -119,7 +119,9 @@ public class PlayerCombatant : Combatant
             else if(tp < card.tpCost)
                 GameManager.Instance.ShowMessage("Not enough TP!");
             else if(BattleManager.Instance.discardPower < card.discardCost){
-                if(hand.Count >= card.discardCost - BattleManager.Instance.discardPower){
+                var cardsAvailableToDiscard = hand.Count - (hand.Contains(card) ? 1 : 0);
+                var cardsNeededToPayDiscardCost = card.discardCost - BattleManager.Instance.discardPower;
+                if(cardsAvailableToDiscard >= cardsNeededToPayDiscardCost){
                     GameManager.Instance.ShowMessage("Discard cards to pay the discard cost first.");
                     BattleManager.Instance.pendingCard = card;
                     BattleManager.Instance.discardMode = true;

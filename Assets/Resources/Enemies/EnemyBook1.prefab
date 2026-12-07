@@ -121,7 +121,7 @@ MonoBehaviour:
   hp: 120
   attack: 10
   defense: 1
-  speed: 15
+  speed: 50
   psychic: 1
   surprise: 0
   mp: 0

@@ -160,7 +160,7 @@ public class DialogEncounter : ChainedInteractable
             {
                 LayerMask groundMask = LayerMask.GetMask("Ground");
                 RaycastHit hit;
-                if (Physics.Raycast(collider.transform.position + Vector3.up * 0.5f, Vector3.down, out hit, 3f, groundMask))
+                if (Physics.Raycast(collider.transform.position + Vector3.up * 0.5f, Vector3.down, out hit, 5f, groundMask))
                 {
                     float halfHeight = collider.height / 2f;
                     Vector3 newPosition = hit.point + Vector3.up * halfHeight;

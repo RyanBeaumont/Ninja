@@ -202,12 +202,17 @@ public class YourParty : MonoBehaviour
         return member;
     }
 
-    public void LoadLastSave()
+    public void LoadLastSave(bool preservePlayTime = false)
     {
+        var currentPlayTime = GameManager.Instance.playTime;
         var data = SaveSystem.LoadGame(currentSaveFileName);
         if(data != null)
         {
             LoadGame(data);
+            if (preservePlayTime)
+            {
+                GameManager.Instance.playTime = Mathf.Max(currentPlayTime, GameManager.Instance.playTime);
+            }
         }
         else
         {

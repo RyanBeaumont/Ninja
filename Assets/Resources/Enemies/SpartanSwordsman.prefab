@@ -145,6 +145,9 @@ MonoBehaviour:
   - cardName: M-M-Mystery Block
     dropChance: 50
     quantity: 1
+  - cardName: Channel Rage
+    dropChance: 25
+    quantity: 1
   xpReward: 20
   goldReward: 20
   attackSpeed: 0.25

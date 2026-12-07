@@ -83,6 +83,7 @@ MonoBehaviour:
       additive: 1
       duration: 1
       removeOnHit: 0
+      buff: 1
       caller: {fileID: 0}
       statusUpdate: 0
       particleEffect: {fileID: 0}
@@ -105,6 +106,7 @@ MonoBehaviour:
       additive: 1
       duration: 1
       removeOnHit: 0
+      buff: 1
       caller: {fileID: 0}
       statusUpdate: 0
       particleEffect: {fileID: 0}
@@ -127,6 +129,7 @@ MonoBehaviour:
       additive: 1
       duration: 1
       removeOnHit: 0
+      buff: 1
       caller: {fileID: 0}
       statusUpdate: 0
       particleEffect: {fileID: 0}
@@ -164,6 +167,7 @@ MonoBehaviour:
       additive: 1
       duration: -1
       removeOnHit: 0
+      buff: 1
       caller: {fileID: 0}
       statusUpdate: 0
       particleEffect: {fileID: 0}

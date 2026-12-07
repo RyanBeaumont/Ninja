@@ -71,8 +71,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   level: 8
-  maxHp: 1000
-  hp: 1000
+  maxHp: 900
+  hp: 900
   attack: 15
   defense: 1
   speed: 15
@@ -106,6 +106,7 @@ MonoBehaviour:
       additive: 0
       duration: 1
       removeOnHit: 0
+      buff: 1
       caller: {fileID: 0}
       statusUpdate: 0
       particleEffect: {fileID: 0}
@@ -128,6 +129,7 @@ MonoBehaviour:
       additive: 0
       duration: 1
       removeOnHit: 0
+      buff: 1
       caller: {fileID: 0}
       statusUpdate: 0
       particleEffect: {fileID: 0}
@@ -150,6 +152,7 @@ MonoBehaviour:
       additive: 0
       duration: 1
       removeOnHit: 0
+      buff: 1
       caller: {fileID: 0}
       statusUpdate: 0
       particleEffect: {fileID: 0}
@@ -165,7 +168,10 @@ MonoBehaviour:
     dropChance: 100
   - itemID: DrPepper
     dropChance: 100
-  cardLootDrops: []
+  cardLootDrops:
+  - cardName: Smart Strike
+    dropChance: 100
+    quantity: 1
   xpReward: 80
   goldReward: 80
   attackSpeed: 0.5
@@ -186,6 +192,7 @@ MonoBehaviour:
       additive: 1
       duration: -1
       removeOnHit: 0
+      buff: 1
       caller: {fileID: 0}
       statusUpdate: 0
       particleEffect: {fileID: 0}

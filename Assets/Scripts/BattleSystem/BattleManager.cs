@@ -218,6 +218,18 @@ public class BattleManager : MonoBehaviour
         currentTargets = targets;
     }
 
+    public List<Combatant> GetTargetableCombatants(string targetTag)
+    {
+        var possibleTargets = combatants
+            .Where(c => c.tag == targetTag && c.alive)
+            .ToList();
+        var tauntingTargets = possibleTargets
+            .Where(c => c.HasStatusEffect("Taunt") != null)
+            .ToList();
+
+        return tauntingTargets.Count > 0 ? tauntingTargets : possibleTargets;
+    }
+
     public void EndAction()
     {
         waitingForInput = false;
@@ -365,24 +377,18 @@ public class BattleManager : MonoBehaviour
 
         if(targetType == TargetType.SingleEnemy || targetType == TargetType.AllEnemies)
         {
-            //players in activeCombatants
-            possibleTargets = combatants.Where(c => c.tag == targetTag && c.alive).ToList();
+            possibleTargets = GetTargetableCombatants(targetTag);
             if(targetType == TargetType.AllEnemies){
                 currentTargets = new List<Combatant>(possibleTargets);
-                var tauntingTargets = possibleTargets.Where(c => c.HasStatusEffect("Taunt") != null).ToList();
-                if (tauntingTargets.Count > 0)
-                {
-                    possibleTargets = tauntingTargets;
-                }
                 Transform spawnPoint = GameObject.Find("BattleSetup/PlayerSpawn").transform;
                 SetPose(spawnPoint.transform, "", CameraAngle.wideBehind, "");
             }
             else
             {
-                var tauntingTargets = possibleTargets.Where(c => c.HasStatusEffect("Taunt") != null).ToList();
-                if (tauntingTargets.Count > 0)
+                if (possibleTargets.Count == 0)
                 {
-                    possibleTargets = tauntingTargets;
+                    currentTargets.Clear();
+                    return;
                 }
                 var target = possibleTargets[UnityEngine.Random.Range(0, possibleTargets.Count)];
                 caller.SetTargetPosition(target.transform.position + target.transform.forward * 2f);
@@ -528,7 +534,7 @@ public class BattleManager : MonoBehaviour
         if(d.choice == "Yes"){
             YourParty.instance.RestartBattle();
         }else{
-            YourParty.instance.LoadLastSave();
+            YourParty.instance.LoadLastSave(preservePlayTime: true);
         }
         d.OnDialogFinished -= OnLoseDialogFinished;
         Destroy(gameObject);
@@ -837,6 +843,7 @@ public class BattleManager : MonoBehaviour
         // Consume initiative
         current.initiative -= 100f;
         UpdateDiscardPower(0);
+        activePlayer = current as PlayerCombatant;
         activeTurnSkipped = !current.StartTurn();
         hitCounter = 0;
         activeCombatant = current;
@@ -845,15 +852,12 @@ public class BattleManager : MonoBehaviour
         if(defaultPose2 != null && defaultPose2.combatIdle != "") pose = defaultPose2.combatIdle;
         if(current is PlayerCombatant)
         {
-            activePlayer = (PlayerCombatant)current;
-            
             SetPose(current.transform, pose, CameraAngle.behind, "Mad");
             if(!activeTurnSkipped) buttonContainer.gameObject.SetActive(true);
         }
         else
         {
             SetPose(current.transform, pose, CameraAngle.zoom, "Mad");
-            activePlayer = null;
         }
         
         UpdateTurnOrderUI();

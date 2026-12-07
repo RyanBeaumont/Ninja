@@ -83,6 +83,7 @@ MonoBehaviour:
       additive: 1
       duration: -1
       removeOnHit: 1
+      buff: 1
       caller: {fileID: 0}
       statusUpdate: 0
       particleEffect: {fileID: 0}
@@ -105,6 +106,7 @@ MonoBehaviour:
       additive: 1
       duration: 0
       removeOnHit: 0
+      buff: 1
       caller: {fileID: 0}
       statusUpdate: 0
       particleEffect: {fileID: 0}
@@ -127,6 +129,7 @@ MonoBehaviour:
       additive: 1
       duration: 0
       removeOnHit: 0
+      buff: 1
       caller: {fileID: 0}
       statusUpdate: 0
       particleEffect: {fileID: 0}
@@ -143,8 +146,8 @@ MonoBehaviour:
   - itemID: Bang
     dropChance: 100
   cardLootDrops:
-  - cardName: Intro to ESP
-    dropChance: 100
+  - cardName: Cheap Shot
+    dropChance: 33
     quantity: 1
   xpReward: 25
   goldReward: 25
@@ -166,6 +169,7 @@ MonoBehaviour:
       additive: 1
       duration: -1
       removeOnHit: 0
+      buff: 1
       caller: {fileID: 0}
       statusUpdate: 0
       particleEffect: {fileID: 0}

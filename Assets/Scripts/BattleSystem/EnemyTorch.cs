@@ -42,6 +42,21 @@ public class EnemyTorch : EnemyCombatant
             base.OnHitSuccess();
     }
 
+    public void SoulSuplex()
+    {
+        GameManager.Instance.ShowMessage($"{combatantName} uses SOUL SUPLEX!!!");
+        var attackAction = new SoulSuplexAction()
+        {
+            caller = this,
+            specialTarget = BattleManager.Instance.combatants.FirstOrDefault(p => p.alive && p is PlayerCombatant),
+            targetType = TargetType.SingleEnemy,
+            animation = "SlamAttacker",
+            receivingAnimation = "SlamVictim",
+            damage = "10",
+        };
+        BattleManager.Instance.actionQueue.Add(attackAction);
+    }
+
     public override float TakeDamage(Combatant caller, float baseDamage, DamageType damageType, int triggerStatusEffect=1)
     {
         var dmg = base.TakeDamage(caller, baseDamage, damageType, triggerStatusEffect);

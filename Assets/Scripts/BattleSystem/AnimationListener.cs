@@ -38,12 +38,24 @@ public class AnimationListener : MonoBehaviour
         }
         if(weapon == "Soda"){weaponGO = Resources.Load<GameObject>($"Weapons/Soda");}
         
+        
         ClearWeapon();
 
         if(weaponGO == null){print("Weapon model not found");return;}
         var i = Instantiate(weaponGO, weaponHolder);
         i.transform.localPosition = Vector3.zero;
         i.transform.localRotation = Quaternion.identity;
+
+        //if weapon is DoubleSword, spawn two weapons, one in each hand
+        if(weapon == "DoubleSword")
+        {
+            var weaponGO2 = Resources.Load<GameObject>($"Weapons/Scythe");
+            var weaponHolder2 = FindTransformRecursive(transform, "WeaponL");
+            if(weaponHolder2 == null){print("WeaponL not found in skeleton");return;}
+            var i2 = Instantiate(weaponGO2, weaponHolder2);
+            i2.transform.localPosition = Vector3.zero;
+            i2.transform.localRotation = Quaternion.identity;
+        }
     }
 
     public void ClearWeapon()

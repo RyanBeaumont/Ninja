@@ -828,6 +828,32 @@ AnimatorState:
   m_MirrorParameter: 
   m_CycleOffsetParameter: 
   m_TimeParameter: 
+--- !u!1102 &-5424550331521137052
+AnimatorState:
+  serializedVersion: 6
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: JadeSpin2
+  m_Speed: 1
+  m_CycleOffset: 0
+  m_Transitions: []
+  m_StateMachineBehaviours: []
+  m_Position: {x: 50, y: 50, z: 0}
+  m_IKOnFeet: 0
+  m_WriteDefaultValues: 1
+  m_Mirror: 0
+  m_SpeedParameterActive: 0
+  m_MirrorParameterActive: 0
+  m_CycleOffsetParameterActive: 0
+  m_TimeParameterActive: 0
+  m_Motion: {fileID: 7400000, guid: 94e57568b78f41845b9b176571703307, type: 2}
+  m_Tag: 
+  m_SpeedParameter: 
+  m_MirrorParameter: 
+  m_CycleOffsetParameter: 
+  m_TimeParameter: 
 --- !u!1102 &-5313477653843504065
 AnimatorState:
   serializedVersion: 6
@@ -2976,13 +3002,19 @@ AnimatorStateMachine:
     m_Position: {x: -418.76294, y: 707.4914, z: 0}
   - serializedVersion: 1
     m_State: {fileID: 7144901657912386932}
-    m_Position: {x: 1345.0687, y: 148.74812, z: 0}
+    m_Position: {x: 1330, y: 90, z: 0}
   - serializedVersion: 1
     m_State: {fileID: -3177460467036160832}
-    m_Position: {x: 1355.0687, y: 158.74812, z: 0}
+    m_Position: {x: 1350, y: 140, z: 0}
   - serializedVersion: 1
     m_State: {fileID: 7717390631788526908}
     m_Position: {x: 1365.0687, y: 168.74812, z: 0}
+  - serializedVersion: 1
+    m_State: {fileID: 8059827180448067148}
+    m_Position: {x: -132.4975, y: 1084.7134, z: 0}
+  - serializedVersion: 1
+    m_State: {fileID: -5424550331521137052}
+    m_Position: {x: -122.4975, y: 1094.7134, z: 0}
   m_ChildStateMachines: []
   m_AnyStateTransitions: []
   m_EntryTransitions: []
@@ -3322,6 +3354,32 @@ AnimatorState:
   m_CycleOffsetParameterActive: 0
   m_TimeParameterActive: 0
   m_Motion: {fileID: 7400000, guid: bb70ba4f501ce0448adaf5f4b16fe278, type: 2}
+  m_Tag: 
+  m_SpeedParameter: 
+  m_MirrorParameter: 
+  m_CycleOffsetParameter: 
+  m_TimeParameter: 
+--- !u!1102 &8059827180448067148
+AnimatorState:
+  serializedVersion: 6
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: JadeSpin1
+  m_Speed: 1
+  m_CycleOffset: 0
+  m_Transitions: []
+  m_StateMachineBehaviours: []
+  m_Position: {x: 50, y: 50, z: 0}
+  m_IKOnFeet: 0
+  m_WriteDefaultValues: 1
+  m_Mirror: 0
+  m_SpeedParameterActive: 0
+  m_MirrorParameterActive: 0
+  m_CycleOffsetParameterActive: 0
+  m_TimeParameterActive: 0
+  m_Motion: {fileID: 7400000, guid: f5ef9fbf742ddc54783175d63b1a8afa, type: 2}
   m_Tag: 
   m_SpeedParameter: 
   m_MirrorParameter: 

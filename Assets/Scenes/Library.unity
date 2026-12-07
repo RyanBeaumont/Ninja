@@ -29376,6 +29376,73 @@ MonoBehaviour:
   active: 1
   blockInteraction: 0
   failBranch: 
+--- !u!114 &7095386176128879884
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3342594783103442814}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 31441617c7f832e43b2308e10814aa79, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  encounterID: 
+  active: 1
+  blockInteraction: 0
+  failBranch: 
+  branchName: 
+--- !u!114 &7095386176128879885
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3342594783103442814}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14ce5c596a29e284c91b0e2209200b81, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  encounterID: 
+  active: 1
+  blockInteraction: 0
+  failBranch: 
+  dialog:
+  - text: (You don't wanna come back empty handed - Go find those eight suspicious
+      black books)
+    name: 
+    character: {fileID: 0}
+    pose: 
+    cameraAngle: 0
+    face: 
+  turnToFace: 0
+  snapPlayerPosition: 0
+--- !u!114 &7095386176128879886
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3342594783103442814}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 89b5bf5e381673248b03fce9dbf3fef0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  encounterID: 
+  active: 1
+  blockInteraction: 0
+  failBranch: 
+  questName: Find 8 suspicious black books
+  consume: 0
+  xpReward: 0
+  goldReward: 0
+  giveQuestIfMissing: 0
+  completeEvenIfMissing: 0
+  hideIfMissing: 0
+  incompleteDialog: []
 --- !u!4 &7620324096060793904
 Transform:
   m_ObjectHideFlags: 0
@@ -29465,6 +29532,15 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 3867433396447540958, guid: 70a07ba5a8d3ed5448ef363ff8d68384, type: 3}
       insertIndex: -1
       addedObject: {fileID: 7095386176128879875}
+    - targetCorrespondingSourceObject: {fileID: 3867433396447540958, guid: 70a07ba5a8d3ed5448ef363ff8d68384, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 7095386176128879886}
+    - targetCorrespondingSourceObject: {fileID: 3867433396447540958, guid: 70a07ba5a8d3ed5448ef363ff8d68384, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 7095386176128879885}
+    - targetCorrespondingSourceObject: {fileID: 3867433396447540958, guid: 70a07ba5a8d3ed5448ef363ff8d68384, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 7095386176128879884}
     - targetCorrespondingSourceObject: {fileID: 3867433396447540958, guid: 70a07ba5a8d3ed5448ef363ff8d68384, type: 3}
       insertIndex: -1
       addedObject: {fileID: 7095386176128879874}

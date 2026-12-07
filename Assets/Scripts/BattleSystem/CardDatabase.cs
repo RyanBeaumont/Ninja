@@ -836,7 +836,6 @@ public class CardDatabase : MonoBehaviour
                     animation = "SwordBackhand",
                     damageType = DamageType.Slashing,
                     targetType = TargetType.SingleEnemy,
-                    statusEffect = getStatusEffect("Shamed", 1, -1),
                     hits = 1,
                     loopAnimation = true,
                     pattern = "11  2"
@@ -888,7 +887,7 @@ public class CardDatabase : MonoBehaviour
         {
             cardName = "Tactical Reload",
             cardClass = CardClass.Ninja,
-            description = "Discard your hand and draw cards equal to your max MP",
+            description = "Draw until you have 4 cards in your hand",
             artwork = "IconCard",
             cost = 3,
             level = 7,
@@ -948,7 +947,7 @@ public class CardDatabase : MonoBehaviour
         allCards.Add(new Card()
         {
             cardName = "Five Knives",
-            description = "Costs 50 TP. Throw 5 knives at random",
+            description = "Throw 5 knives at random",
             cost = 1,
             tpCost = 50,
             level = 12,
@@ -990,7 +989,7 @@ public class CardDatabase : MonoBehaviour
             {
                 new DamageAction()
                 {
-                    damage = "30 + 30*MEDPSY",
+                    damage = "30 + 15*MEDPSY",
                     animation = "PsychicLift",
                     damageType = DamageType.Psychic,
                     targetType = TargetType.SingleEnemy,
@@ -1107,17 +1106,16 @@ public class CardDatabase : MonoBehaviour
         allCards.Add(new Card()
         {
             cardName = "Vampire Energy Suck",
-            description = "Steal MP from an enemy equal to your PSY",
+            description = "Steal all MP from an enemy",
             artwork = "IconPsychic",
             cardClass = CardClass.Psychic,
             level = 7,
             cost = 2,
             effects = new List<GameAction>()
             {
-                new EnergySuckAction()
+                new EnergySuck2Action()
                 {
                     targetType = TargetType.SingleEnemy,
-                    mpAmount = "PSY/10",
                     animation = "Sass"
                 }
             }
@@ -1173,7 +1171,7 @@ public class CardDatabase : MonoBehaviour
         {
             cardName = "E-S-Pow",
             description = "Make the enemy loco. They hit themselves or an ally",
-            tpCost = 50,
+            tpCost = 75,
             cost = 1,
             cardClass = CardClass.Psychic,
             artwork = "IconPsychic",
@@ -1367,8 +1365,8 @@ public class CardDatabase : MonoBehaviour
         allCards.Add(new Card()
         {
             cardName = "Soul Blast",
-            description = "Costs 1 MP less for every 2 cards in your discard pile",
-            cost = 8,
+            description = "Costs 1 MP less for every card in your discard pile",
+            cost = 10,
             level = 6,
             cardClass = CardClass.Warrior,
             artwork = "IconSlash",
@@ -1376,7 +1374,7 @@ public class CardDatabase : MonoBehaviour
             {
                 new DamageAction()
                 {
-                    damage = "40 + 40*MED",
+                    damage = "50 + 50*MED",
                     animation = "LongswordBlast",
                     damageType = DamageType.Slashing,
                     targetType = TargetType.SingleEnemy,
@@ -1465,7 +1463,7 @@ public class CardDatabase : MonoBehaviour
         {
             cardName = "Berzerk!",
             description = "Wild Swing 3 times. Exile this card",
-            tpCost = 50,
+            tpCost = 100,
             cost = 1,
             exile = true,
             cardClass = CardClass.Warrior,
@@ -1816,7 +1814,7 @@ public class CardDatabase : MonoBehaviour
             description = "Enemies only target you, and your counter damage is increased",
             cost = 2,
             level = 8,
-            artwork = "IconObjection",
+            artwork = "IconTarget",
             cardClass = CardClass.Grappler,
             effects = new List<GameAction>()
             {
@@ -2031,7 +2029,7 @@ public class CardDatabase : MonoBehaviour
             artwork = "IconKick",
             effects = new List<GameAction>()
             {
-                new OmnisweepDamageAction()
+                new DamageAction()
                 {
                     damage = "70*MED",
                     animation = "Sweep",

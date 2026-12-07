@@ -19063,41 +19063,48 @@ MonoBehaviour:
   active: 1
   blockInteraction: 0
   failBranch: 
+  shopID: 
   items:
   - item:
       itemName: Bang
       quantity: 8
       description: 
+      mpCost: 0
       function: 
     cost: 25
   - item:
       itemName: Coke
       quantity: 5
       description: 
+      mpCost: 0
       function: 
     cost: 50
   - item:
       itemName: DrPepper
       quantity: 5
       description: 
+      mpCost: 0
       function: 
     cost: 100
   - item:
       itemName: Leather Vest
       quantity: 1
       description: 
+      mpCost: 0
       function: 
     cost: 200
   - item:
       itemName: Jockstrap
       quantity: 1
       description: 
+      mpCost: 0
       function: 
     cost: 300
   - item:
       itemName: Suit of Armor
       quantity: 1
       description: 
+      mpCost: 0
       function: 
     cost: 500
   cancel: {fileID: 0}
@@ -20050,7 +20057,7 @@ MonoBehaviour:
     duration: 2
     sound: 
   - waypointTransform: {fileID: 1605501844}
-    animation: Walking
+    animation: ArmsCrossed
     duration: 0.1
     sound: 
   waitForEnd: 1
@@ -20083,7 +20090,7 @@ MonoBehaviour:
     duration: 2
     sound: 
   - waypointTransform: {fileID: 1077095532}
-    animation: Walking
+    animation: ArmsCrossed
     duration: 0.1
     sound: 
   waitForEnd: 0
@@ -43972,7 +43979,6 @@ GameObject:
   - component: {fileID: 1053185389}
   - component: {fileID: 1053185400}
   - component: {fileID: 1053185399}
-  - component: {fileID: 1053185398}
   - component: {fileID: 1053185397}
   - component: {fileID: 1053185396}
   - component: {fileID: 1053185395}
@@ -43981,8 +43987,9 @@ GameObject:
   - component: {fileID: 1053185392}
   - component: {fileID: 1053185391}
   - component: {fileID: 1053185390}
+  - component: {fileID: 1053185401}
   m_Layer: 0
-  m_Name: StartEncounter (1)
+  m_Name: BigSamEncounter
   m_TagString: Untagged
   m_Icon: {fileID: 5132851093641282708, guid: 0000000000000000d000000000000000, type: 0}
   m_NavMeshLayer: 0
@@ -43997,7 +44004,7 @@ Transform:
   m_GameObject: {fileID: 1053185388}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: 1, z: -0, w: -0.000008493661}
-  m_LocalPosition: {x: -24, y: -4.5, z: 1}
+  m_LocalPosition: {x: -24, y: -4.5, z: 1.145}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -44209,28 +44216,6 @@ MonoBehaviour:
   active: 1
   blockInteraction: 0
   failBranch: 
---- !u!95 &1053185398
-Animator:
-  serializedVersion: 7
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1053185388}
-  m_Enabled: 1
-  m_Avatar: {fileID: 9000000, guid: 4a3f43c48b55a97419ef73b4fe12a250, type: 3}
-  m_Controller: {fileID: 9100000, guid: 4abfd846172c05c4d9640c387e26d453, type: 2}
-  m_CullingMode: 0
-  m_UpdateMode: 0
-  m_ApplyRootMotion: 0
-  m_LinearVelocityBlending: 0
-  m_StabilizeFeet: 0
-  m_AnimatePhysics: 0
-  m_WarningMessage: 
-  m_HasTransformHierarchy: 1
-  m_AllowConstantClipSamplingOptimization: 1
-  m_KeepAnimatorStateOnDisable: 0
-  m_WriteDefaultValuesOnDisable: 0
 --- !u!136 &1053185399
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -44262,6 +44247,28 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1053185388}
   m_Mesh: {fileID: 10208, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!95 &1053185401
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1053185388}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 0}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1 &1055030676
 GameObject:
   m_ObjectHideFlags: 0
@@ -61026,7 +61033,9 @@ MonoBehaviour:
   blockInteraction: 0
   failBranch: 
   hideObject: 1
-  additionalObjects: []
+  additionalObjects:
+  - {fileID: 472883134}
+  - {fileID: 1364881549}
   endingPose: 
   endingFace: 
 --- !u!114 &1468522255
@@ -85813,23 +85822,27 @@ MonoBehaviour:
   active: 1
   blockInteraction: 0
   failBranch: 
+  shopID: 
   items:
   - item:
       itemName: Coke
       quantity: 10
       description: 
+      mpCost: 0
       function: 
     cost: 50
   - item:
       itemName: Coffee
       quantity: 10
       description: 
+      mpCost: 0
       function: 
     cost: 40
   - item:
       itemName: Lockpick
       quantity: 1
       description: 
+      mpCost: 0
       function: 
     cost: 100
   cancel: {fileID: 0}

@@ -71,15 +71,15 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   level: 10
-  maxHp: 2500
-  hp: 2500
+  maxHp: 4000
+  hp: 4000
   attack: 15
   defense: 1
-  speed: 60
-  psychic: 30
+  speed: 75
+  psychic: 2
   surprise: 0
-  mp: 0
-  maxMp: 90
+  mp: 2
+  maxMp: 6
   hpBar: {fileID: 0}
   startPosition: {x: 0, y: 0, z: 0}
   alive: 1
@@ -106,6 +106,7 @@ MonoBehaviour:
       additive: 1
       duration: 2
       removeOnHit: 0
+      buff: 1
       caller: {fileID: 0}
       statusUpdate: 0
       particleEffect: {fileID: 0}
@@ -128,6 +129,7 @@ MonoBehaviour:
       additive: 1
       duration: 2
       removeOnHit: 0
+      buff: 1
       caller: {fileID: 0}
       statusUpdate: 0
       particleEffect: {fileID: 0}
@@ -150,6 +152,7 @@ MonoBehaviour:
       additive: 1
       duration: 2
       removeOnHit: 0
+      buff: 1
       caller: {fileID: 0}
       statusUpdate: 0
       particleEffect: {fileID: 0}
@@ -158,7 +161,34 @@ MonoBehaviour:
     healthThreshold: 100
     altFunction: 
     consumeMana: 1
+  - attackPattern: 
+    attackName: SOUL SUPLEX
+    damage: 
+    damageType: 0
+    targetType: 1
+    statusEffect:
+      name: 
+      stat: 
+      sprite: {fileID: 0}
+      amount: 0
+      description: 
+      additive: 1
+      duration: 2
+      removeOnHit: 0
+      buff: 1
+      caller: {fileID: 0}
+      statusUpdate: 0
+      particleEffect: {fileID: 0}
+    hits: 1
+    mpCost: 6
+    healthThreshold: 100
+    altFunction: SoulSuplex
+    consumeMana: 1
   lootDrops: []
+  cardLootDrops:
+  - cardName: Double Draw
+    dropChance: 100
+    quantity: 1
   xpReward: 10
   goldReward: 10
   attackSpeed: 0.6
@@ -179,6 +209,7 @@ MonoBehaviour:
       additive: 1
       duration: -1
       removeOnHit: 0
+      buff: 1
       caller: {fileID: 0}
       statusUpdate: 0
       particleEffect: {fileID: 0}

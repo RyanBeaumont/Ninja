@@ -360,6 +360,9 @@ MonoBehaviour:
   - cardName: Smart Strike
     dropChance: 75
     quantity: 1
+  - cardName: Smart Setup
+    dropChance: 25
+    quantity: 1
   xpReward: 50
   goldReward: 50
   attackSpeed: 1

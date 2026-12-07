@@ -43194,6 +43194,51 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 0.010573765, y: 0.03998267, z: 0.0016905052}
   m_Center: {x: 0.00000007590657, y: 0.007875944, z: -0.00000000869504}
+--- !u!1 &330431245
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 330431246}
+  - component: {fileID: 330431247}
+  m_Layer: 7
+  m_Name: SpawnPoint (1)
+  m_TagString: Untagged
+  m_Icon: {fileID: 2974397684917235467, guid: 0000000000000000d000000000000000, type: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 2147483647
+  m_IsActive: 1
+--- !u!4 &330431246
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 330431245}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -1.8973889, y: -1.4045801, z: 32.000008}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1433401791}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &330431247
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 330431245}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 43380566ebb04274f83352d0e5e2ebbe, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  index: 44
 --- !u!1001 &331664239
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -47876,8 +47921,9 @@ GameObject:
   - component: {fileID: 369911432}
   - component: {fileID: 369911431}
   - component: {fileID: 369911430}
-  - component: {fileID: 369911429}
   - component: {fileID: 369911436}
+  - component: {fileID: 369911438}
+  - component: {fileID: 369911429}
   - component: {fileID: 369911435}
   - component: {fileID: 369911434}
   - component: {fileID: 369911437}
@@ -47897,7 +47943,7 @@ Transform:
   m_GameObject: {fileID: 369911426}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0.70710576, z: -0, w: 0.7071079}
-  m_LocalPosition: {x: 42, y: 6.632, z: 32}
+  m_LocalPosition: {x: 41, y: 6.704, z: 32}
   m_LocalScale: {x: 2, y: 0.2, z: 2}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -48129,6 +48175,30 @@ MonoBehaviour:
   - {fileID: 2066147007}
   endingPose: 
   endingFace: 
+--- !u!114 &369911438
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 369911426}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 89b5bf5e381673248b03fce9dbf3fef0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  encounterID: 
+  active: 1
+  blockInteraction: 0
+  failBranch: 
+  questName: Assemble a Squad
+  consume: 1
+  xpReward: 10
+  goldReward: 10
+  giveQuestIfMissing: 1
+  completeEvenIfMissing: 1
+  hideIfMissing: 0
+  incompleteDialog: []
 --- !u!1001 &370039860
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -78286,6 +78356,10 @@ PrefabInstance:
       value: -0.00046908855
       objectReference: {fileID: 0}
     - target: {fileID: 2998450168725448681, guid: af99c4916e80fd44aa5a52648222fb62, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 2.089
+      objectReference: {fileID: 0}
+    - target: {fileID: 2998450168725448681, guid: af99c4916e80fd44aa5a52648222fb62, type: 3}
       propertyPath: m_LocalPosition.z
       value: 2.0190425
       objectReference: {fileID: 0}
@@ -83029,6 +83103,7 @@ MonoBehaviour:
   - Investigate the Fight Club
   - Talk to Torch at the Dojo
   - Take Down 5 Wanted Posters
+  - Assemble a Squad
 --- !u!114 &668677015
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -89050,6 +89125,9 @@ PrefabInstance:
       addedObject: {fileID: 718702538}
     - targetCorrespondingSourceObject: {fileID: 4258848384577057107, guid: 1e900c52880401240bf2d47e3cac92e0, type: 3}
       insertIndex: -1
+      addedObject: {fileID: 718702541}
+    - targetCorrespondingSourceObject: {fileID: 4258848384577057107, guid: 1e900c52880401240bf2d47e3cac92e0, type: 3}
+      insertIndex: -1
       addedObject: {fileID: 718702537}
   m_SourcePrefab: {fileID: 100100000, guid: 1e900c52880401240bf2d47e3cac92e0, type: 3}
 --- !u!4 &718702535 stripped
@@ -89195,6 +89273,27 @@ MonoBehaviour:
     pose: ArmsCrossed
     cameraAngle: 0
     face: Surprised
+--- !u!114 &718702541
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 718702536}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 61b4ef69776623b4f92b74bdf634fb1e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  encounterID: 
+  active: 1
+  blockInteraction: 0
+  failBranch: 
+  sceneName: Overworld
+  spawnPointIndex: 44
+  sceneVariant: 5
+  skybox: {fileID: 0}
+  cameraTarget: {fileID: 0}
 --- !u!1001 &718971638
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -177547,7 +177646,10 @@ PrefabInstance:
     m_RemovedComponents:
     - {fileID: 684623941448871463, guid: af99c4916e80fd44aa5a52648222fb62, type: 3}
     m_RemovedGameObjects: []
-    m_AddedGameObjects: []
+    m_AddedGameObjects:
+    - targetCorrespondingSourceObject: {fileID: 8992729449467408391, guid: af99c4916e80fd44aa5a52648222fb62, type: 3}
+      insertIndex: 1
+      addedObject: {fileID: 330431246}
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 6465271996756332302, guid: af99c4916e80fd44aa5a52648222fb62, type: 3}
       insertIndex: -1

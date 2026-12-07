@@ -1,6 +1,5 @@
 using UnityEngine;
 using System.Collections.Generic;
-using System.Linq;
 using TMPro;
 
 public class Projectile : MonoBehaviour
@@ -17,10 +16,7 @@ public class Projectile : MonoBehaviour
     {
         tagToHit = targetTag;
         initialized = true;
-        var list = GameObject.FindGameObjectsWithTag(tagToHit)
-        .Select(go => go.GetComponent<Combatant>())
-        .Where(c => c != null && c.alive)
-        .ToList();
+        var list = BattleManager.Instance.GetTargetableCombatants(tagToHit);
         if(list.Count > 0)
         {
             indexToHit = Random.Range(0,list.Count);
@@ -62,15 +58,15 @@ public class Projectile : MonoBehaviour
         if (other.gameObject.CompareTag(tagToHit))
         {
             Combatant c = other.GetComponent<Combatant>();
-            if(c != null)
+            if(c != null && c == target)
             {
                 BattleManager.Instance.currentTargets = new List<Combatant>(){c};
                 if(tagToHit == "Enemy")
                     BattleManager.Instance.PlayerHit();
                 else
                     BattleManager.Instance.EnemyHit(directions[indexToHit]);
+                Destroy(gameObject);
             }
-            Destroy(gameObject);
         }
     }
 

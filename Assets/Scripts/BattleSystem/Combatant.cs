@@ -73,7 +73,8 @@ public class Combatant : MonoBehaviour
         var strong = false;
         if(caller == null)return 0f;
         //Damage = BaseDamage × (Attack / AttackBaseline) × (K / (Defense + K))
-        baseDamage = Mathf.Abs(baseDamage *EvaluateStatFormula("DEF")); 
+        var defenseMultiplier = damageType == DamageType.None ? 1f : EvaluateStatFormula("DEF");
+        baseDamage = Mathf.Abs(baseDamage * defenseMultiplier);
         var damageNumber = Instantiate(Resources.Load<GameObject>("DamageNumber"), transform.position, Quaternion.identity);
         var damageText = damageNumber.GetComponentInChildren<TMP_Text>();
         var armorEffect = HasStatusEffect("Armor");
@@ -214,6 +215,13 @@ public class Combatant : MonoBehaviour
                                var stunEffect = CardDatabase.Instance.getStatusEffect("Stunned");
                                ApplyStatusEffect(stunEffect);
                                GameManager.Instance.ShowMessage($"{combatantName} is stunned!");
+                            break;
+                            case "Armor":
+                               //stun
+                               var weakEffect = CardDatabase.Instance.getStatusEffect("Weak");
+                               weakEffect.removeOnHit = true;
+                               ApplyStatusEffect(weakEffect);
+                               GameManager.Instance.ShowMessage($"{combatantName} is weak to the next attack!");
                             break;
                             case "DrawOnHit":
                                if(caller is PlayerCombatant p) p.DrawCards((int)thisEffect.amount);
@@ -359,7 +367,7 @@ public class Combatant : MonoBehaviour
         {
             copyAnimator.Play(animationName,0,0f);
         }
-        return animator.GetCurrentAnimatorStateInfo(0).length;
+        return animator.GetCurrentAnimatorStateInfo(0).length * speed;
     }
 
      public float RestartAnimation()

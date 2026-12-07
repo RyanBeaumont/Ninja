@@ -106,6 +106,7 @@ MonoBehaviour:
       additive: 1
       duration: -1
       removeOnHit: 0
+      buff: 1
       caller: {fileID: 0}
       statusUpdate: 0
       particleEffect: {fileID: 0}
@@ -128,6 +129,7 @@ MonoBehaviour:
       additive: 0
       duration: 0
       removeOnHit: 0
+      buff: 1
       caller: {fileID: 0}
       statusUpdate: 0
       particleEffect: {fileID: 0}
@@ -150,6 +152,7 @@ MonoBehaviour:
       additive: 0
       duration: 0
       removeOnHit: 0
+      buff: 1
       caller: {fileID: 0}
       statusUpdate: 0
       particleEffect: {fileID: 0}
@@ -159,11 +162,14 @@ MonoBehaviour:
     altFunction: UltimateAttack
     consumeMana: 1
   lootDrops: []
-  cardLootDrops: []
+  cardLootDrops:
+  - cardName: Heavy Blow
+    dropChance: 100
+    quantity: 1
   xpReward: 100
   goldReward: 100
   attackSpeed: 0.5
-  portrait: {fileID: 0}
+  portrait: {fileID: 21300000, guid: 69d54cb3188b1aa44a7ed3cde532dcca, type: 3}
   boss: 0
   tempAttackData:
     attackPattern: 
@@ -180,6 +186,7 @@ MonoBehaviour:
       additive: 1
       duration: -1
       removeOnHit: 0
+      buff: 1
       caller: {fileID: 0}
       statusUpdate: 0
       particleEffect: {fileID: 0}

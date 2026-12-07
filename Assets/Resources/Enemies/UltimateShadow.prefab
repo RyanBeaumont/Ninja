@@ -48,8 +48,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   level: 1
-  maxHp: 550
-  hp: 550
+  maxHp: 650
+  hp: 650
   attack: 10
   defense: 1
   speed: 15

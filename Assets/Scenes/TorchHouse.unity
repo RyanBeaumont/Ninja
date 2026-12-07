@@ -3214,7 +3214,7 @@ MonoBehaviour:
   active: 1
   blockInteraction: 0
   failBranch: 
-  questName: Give Torch the Porta-Comm
+  questName: Take the Porta-Comm to Torch
   consume: 1
   xpReward: 100
   goldReward: 100
@@ -7879,6 +7879,7 @@ MonoBehaviour:
   active: 1
   blockInteraction: 0
   failBranch: 
+  shopID: 
   items:
   - item:
       itemName: Keg Backpack
@@ -29441,6 +29442,7 @@ MonoBehaviour:
   active: 1
   blockInteraction: 0
   failBranch: 
+  shopID: 
   items:
   - item:
       itemName: Lockpick

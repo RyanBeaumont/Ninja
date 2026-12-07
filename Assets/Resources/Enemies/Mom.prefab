@@ -141,7 +141,10 @@ MonoBehaviour:
   lootDrops:
   - itemID: Coke
     dropChance: 100
-  cardLootDrops: []
+  cardLootDrops:
+  - cardName: B. Slap
+    dropChance: 100
+    quantity: 1
   xpReward: 50
   goldReward: 30
   attackSpeed: 0.25

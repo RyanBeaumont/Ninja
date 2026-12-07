@@ -48,8 +48,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   level: 1
-  maxHp: 1200
-  hp: 1200
+  maxHp: 1000
+  hp: 1000
   attack: 20
   defense: 1
   speed: 40
@@ -83,6 +83,7 @@ MonoBehaviour:
       additive: 1
       duration: 1
       removeOnHit: 0
+      buff: 1
       caller: {fileID: 0}
       statusUpdate: 0
       particleEffect: {fileID: 0}
@@ -105,6 +106,7 @@ MonoBehaviour:
       additive: 1
       duration: -1
       removeOnHit: 0
+      buff: 1
       caller: {fileID: 0}
       statusUpdate: 0
       particleEffect: {fileID: 0}
@@ -127,6 +129,7 @@ MonoBehaviour:
       additive: 1
       duration: 1
       removeOnHit: 0
+      buff: 1
       caller: {fileID: 0}
       statusUpdate: 0
       particleEffect: {fileID: 0}
@@ -149,6 +152,7 @@ MonoBehaviour:
       additive: 1
       duration: -1
       removeOnHit: 0
+      buff: 1
       caller: {fileID: 0}
       statusUpdate: 0
       particleEffect: {fileID: 0}
@@ -164,7 +168,10 @@ MonoBehaviour:
     dropChance: 100
   - itemID: Rocket Fist
     dropChance: 100
-  cardLootDrops: []
+  cardLootDrops:
+  - cardName: Gather Hella Chi
+    dropChance: 100
+    quantity: 1
   xpReward: 150
   goldReward: 150
   attackSpeed: 0.6
@@ -185,6 +192,7 @@ MonoBehaviour:
       additive: 1
       duration: -1
       removeOnHit: 0
+      buff: 1
       caller: {fileID: 0}
       statusUpdate: 0
       particleEffect: {fileID: 0}

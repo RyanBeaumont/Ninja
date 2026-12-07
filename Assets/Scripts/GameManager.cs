@@ -680,7 +680,7 @@ public class GameManager : MonoBehaviour
             }
         }
 
-        playTime += Time.deltaTime;
+        playTime += Time.unscaledDeltaTime;
 
     }
 

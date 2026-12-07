@@ -121,7 +121,7 @@ MonoBehaviour:
   hp: 120
   attack: 10
   defense: 1
-  speed: 15
+  speed: 50
   psychic: 1
   surprise: 0
   mp: 0
@@ -189,7 +189,10 @@ MonoBehaviour:
     dropChance: 25
   - itemID: Coffee
     dropChance: 50
-  cardLootDrops: []
+  cardLootDrops:
+  - cardName: Smart Strike
+    dropChance: 50
+    quantity: 1
   xpReward: 20
   goldReward: 20
   attackSpeed: 0.75

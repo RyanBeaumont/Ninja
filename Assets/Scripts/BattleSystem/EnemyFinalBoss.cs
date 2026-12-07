@@ -7,13 +7,32 @@ public class EnemyFinalBoss : EnemyCombatant
 
     public override void DefaultAttack()
     {
-        resistances = new DamageType[]{};
-        weaknesses = new DamageType[]{DamageType.Slashing,DamageType.Bludgeoning,DamageType.Psychic};
-        discoveredWeaknesses = new List<DamageType>();
-        discoveredResistances.Clear();
-        base.DefaultAttack();
+
+       
+        ExtraAction();
+         base.DefaultAttack();
     }
 
+    public void ExtraAction()
+    {
+        //Add a status effect action to the queue
+        if(statusEffects.Any(se => se.name == "Armor"))
+        {
+            //If the enemy already has armor, do nothing
+            return;
+        }
+        var action = new StatusEffectAction()
+        {
+            caller = this,
+            animation = "Rage",
+            targetType = TargetType.Self,
+            statusEffect = CardDatabase.Instance.getStatusEffect("Armor"),
+            text = "Jade armors herself. Only a strong attack can break the armor"
+        };
+        BattleManager.Instance.actionQueue.Add(action);
+    }
+
+/*
     public override float TakeDamage(Combatant caller, float baseDamage, DamageType damageType, int triggerStatusEffect=1)
     {
         float dmg = base.TakeDamage(caller, baseDamage, damageType, triggerStatusEffect);
@@ -61,7 +80,7 @@ public class EnemyFinalBoss : EnemyCombatant
 
         return dmg;
     }
-
+*/
 
     public void ManaDrain()
     {
