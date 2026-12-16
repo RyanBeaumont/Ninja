@@ -1153,7 +1153,7 @@ public class CardDatabase : MonoBehaviour
             cardName = "Lightning",
             description = "Attack all enemies each turn until you take damage",
             cost = 3,
-            level = 15,
+            level = 99,
             artwork = "IconShield",
             cardClass = CardClass.Grappler,
             effects = new List<GameAction>()

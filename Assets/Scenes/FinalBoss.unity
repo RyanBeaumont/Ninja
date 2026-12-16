@@ -293,6 +293,9 @@ GameObject:
   - component: {fileID: 309936902}
   - component: {fileID: 309936901}
   - component: {fileID: 309936900}
+  - component: {fileID: 309936907}
+  - component: {fileID: 309936905}
+  - component: {fileID: 309936906}
   m_Layer: 0
   m_Name: BossBattle
   m_TagString: Untagged
@@ -336,6 +339,7 @@ MonoBehaviour:
   - {fileID: 6882711519849729283, guid: 3d611685ccd9edc4a9a8930a7a1ac754, type: 3}
   hideObjects: []
   battleMusic: {fileID: 8300000, guid: d9a8935931bc36a468b36fe921130a6a, type: 3}
+  battleArena: {fileID: 0}
 --- !u!114 &309936901
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -426,6 +430,81 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 309936898}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!114 &309936905
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 309936898}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 61b4ef69776623b4f92b74bdf634fb1e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  encounterID: 
+  active: 1
+  blockInteraction: 0
+  failBranch: 
+  sceneName: DojoTunnels
+  spawnPointIndex: 67
+  sceneVariant: 2
+  skybox: {fileID: 0}
+  cameraTarget: {fileID: 0}
+--- !u!114 &309936906
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 309936898}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e4945c5368fd6444bb073ea86d422e2e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  encounterID: 
+  active: 1
+  blockInteraction: 0
+  failBranch: 
+  hideObject: 1
+  additionalObjects: []
+  endingPose: 
+  endingFace: 
+--- !u!114 &309936907
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 309936898}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14ce5c596a29e284c91b0e2209200b81, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  encounterID: 
+  active: 1
+  blockInteraction: 0
+  failBranch: 
+  dialog:
+  - text: '(All of a sudden, the spirit realm begins to collapse...
+
+      Jade''s
+      body and spirit merge into one, and disintegrate into a cloud of dust)'
+    name: 
+    character: {fileID: 0}
+    pose: Idle
+    cameraAngle: 7
+    face: Blank
+  - text: (This time, you saw the body)
+    name: 
+    character: {fileID: 0}
+    pose: Idle
+    cameraAngle: 7
+    face: Blank
+  turnToFace: 0
+  snapPlayerPosition: 0
 --- !u!1001 &429501340
 PrefabInstance:
   m_ObjectHideFlags: 0

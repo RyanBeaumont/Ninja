@@ -76,6 +76,10 @@ public class EnemyCombatant : Combatant
         Attack(null);
     }
 
+    public void EndBattle(){
+       BattleManager.Instance.EndBattle();
+    }
+
     public void Attack(List<EnemyAttackData> attacksToUse = null, Combatant specialTarget = null)
     {
         if (!alive) return;

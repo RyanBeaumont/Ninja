@@ -17337,6 +17337,7 @@ MonoBehaviour:
   - {fileID: 0}
   - {fileID: 0}
   battleMusic: {fileID: 8300000, guid: cc63f7f524e316645bad53d8e1e13b7d, type: 3}
+  battleArena: {fileID: 0}
 --- !u!1001 &444527513
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -23856,9 +23857,10 @@ GameObject:
   - component: {fileID: 642669270}
   - component: {fileID: 642669276}
   - component: {fileID: 642669275}
-  - component: {fileID: 642669271}
   - component: {fileID: 642669277}
   - component: {fileID: 642669273}
+  - component: {fileID: 642669278}
+  - component: {fileID: 642669271}
   m_Layer: 0
   m_Name: SceneLoad
   m_TagString: Untagged
@@ -23909,7 +23911,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 642669269}
-  m_Enabled: 0
+  m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: c530a24ea0ef8d34990d94afbefe7c3f, type: 3}
   m_Name: 
@@ -23975,7 +23977,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 642669269}
-  m_Enabled: 0
+  m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: a22cf3f2be276b74e86b599d61e9adce, type: 3}
   m_Name: 
@@ -23986,6 +23988,31 @@ MonoBehaviour:
   failBranch: 
   toBlack: 1
   cameraTarget: {fileID: 0}
+--- !u!114 &642669278
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 642669269}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14ce5c596a29e284c91b0e2209200b81, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  encounterID: 
+  active: 1
+  blockInteraction: 0
+  failBranch: 
+  dialog:
+  - text: (Meanwhile, lower beneath the dojoplex...)
+    name: 
+    character: {fileID: 0}
+    pose: 
+    cameraAngle: 5
+    face: 
+  turnToFace: 0
+  snapPlayerPosition: 0
 --- !u!1001 &653930311
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -46758,6 +46785,7 @@ MonoBehaviour:
   - {fileID: 8346498964973016767, guid: 790e06b1820895b4d94dffb0e3b70c45, type: 3}
   hideObjects: []
   battleMusic: {fileID: 8300000, guid: bbbc1fc114e2ded4bbf301255e648906, type: 3}
+  battleArena: {fileID: 0}
 --- !u!114 &1324303869
 MonoBehaviour:
   m_ObjectHideFlags: 0

@@ -8,12 +8,13 @@ public class CombatEncounter : ChainedInteractable
     public List<GameObject> enemies;
     public List<GameObject> hideObjects;
     public AudioClip battleMusic;
+    public Transform battleArena;
 
     GameObject player;
 
     void StartBattle()
     {
-        YourParty.instance.StartEncounter(enemies, transform, player);
+        YourParty.instance.StartEncounter(enemies, transform, player, battleArena);
         AudioManager.Instance.PlaySoundEffect("Battle");
         AudioManager.Instance.PlayMusic(battleMusic);
         if(transform.childCount > 0)

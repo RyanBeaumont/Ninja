@@ -40,7 +40,7 @@ public class YourParty : MonoBehaviour
     public string currentSaveFileName = "savefile_1";
     public float gold;
     public float spacing = 1f;
-    public int day = 18;
+    public int day = 25;
     CombatEncounter encounter;
     public TempSave tempSave;
 
@@ -280,7 +280,7 @@ public class YourParty : MonoBehaviour
     }
 
 
-    public void StartEncounter(List<GameObject> enemyPrefabs, Transform position, GameObject newplayer)
+    public void StartEncounter(List<GameObject> enemyPrefabs, Transform position, GameObject newplayer, Transform arena = null)
     {
         Time.timeScale = 1f;
         tempSave = new TempSave
@@ -299,20 +299,21 @@ public class YourParty : MonoBehaviour
             tempSave.partyMembers.Add(ConvertToSavePartyMember(GetPartyMember(p)));
         }
         //Find closest battle area
+        if(arena == null){
          var battleAreas = GameObject.FindGameObjectsWithTag("BattleArea");
             //find nearest one
             float closestDistance = Mathf.Infinity;
-            Transform closestArea = null;
             foreach(var area in battleAreas)
             {
                 float distance = Vector3.Distance(position.position, area.transform.position);
                 if(distance < closestDistance)
                 {
                     closestDistance = distance;
-                    closestArea = area.transform;
+                    arena = area.transform;
                 }
             }
-        var BattleSetup = Instantiate(Resources.Load<GameObject>("BattleSetup"), closestArea.position, closestArea.rotation);
+        }
+        var BattleSetup = Instantiate(Resources.Load<GameObject>("BattleSetup"), arena.position, arena.rotation);
         BattleSetup.name = "BattleSetup";
         var battleManager = BattleSetup.GetComponent<BattleManager>();
         var playerSpawn = BattleSetup.transform.Find("PlayerSpawn");

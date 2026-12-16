@@ -497,6 +497,14 @@ public class BattleManager : MonoBehaviour
     
     }
 
+    public void EndBattle()
+    {
+        GameManager.Instance.SetGameplayState(GameplayState.FreeMovement);
+        GameManager.Instance.DestroyCamera();
+        onWin?.Invoke();
+        Destroy(gameObject);
+    }
+
     void Lose()
     {
         Camera.main.cullingMask = normalMask;
@@ -985,7 +993,7 @@ public class BattleManager : MonoBehaviour
                     if(pendingStatusEffect != null){ t.ApplyStatusEffect(pendingStatusEffect);}
                     if (activeCombatant.HasStatusEffect("Poisoner") != null)
                     {
-                        t.ApplyStatusEffect(CardDatabase.Instance.getStatusEffect("Shamed",1,1));
+                        t.ApplyStatusEffect(CardDatabase.Instance.getStatusEffect("Shamed"));
                     }
                  
                 }
