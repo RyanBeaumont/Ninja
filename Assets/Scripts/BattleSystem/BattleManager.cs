@@ -435,7 +435,7 @@ public class BattleManager : MonoBehaviour
         
     }
 
-    void Win()
+    public void Win(bool silently = false)
     {
         AudioManager.Instance.PlayMusic(Resources.Load<AudioClip>("Sound/Music/Victory"), 0.2f);
         Camera.main.cullingMask = normalMask;
@@ -455,6 +455,7 @@ public class BattleManager : MonoBehaviour
             if(roll <= loot.dropChance)
             {
                 GameManager.Instance.AddInventoryItem(loot.itemID,1);
+                GameManager.Instance.ShowMessage($"{loot.itemID} found!");
                 dialog.Add(new Dialog()
                 {
                     name = "",
@@ -473,6 +474,7 @@ public class BattleManager : MonoBehaviour
             if(roll <= loot.dropChance && card != null && card.cardClass == CardClass.None)
             {
                 YourParty.instance.AddClasslessCard(loot.cardName, loot.quantity);
+                GameManager.Instance.ShowMessage($"New card looted: {loot.cardName} (x{loot.quantity})!");
                 dialog.Add(new Dialog()
                 {
                     name = "",
@@ -488,13 +490,18 @@ public class BattleManager : MonoBehaviour
         //disable boss hp overlay
         var menu = FindFirstObjectByType<Menu>();
         menu.bossHP.gameObject.SetActive(false);
-        DialogBox d = FindFirstObjectByType<DialogBox>();
-        d.StartDialog(dialog);
-        d.OnDialogFinished += OnDialogFinished;
-        Cursor.lockState = CursorLockMode.Locked;
-        Cursor.visible = false;
-        
-    
+        if (silently)
+        {
+            EndBattle();
+        }
+        else
+        {
+            DialogBox d = FindFirstObjectByType<DialogBox>();
+            d.StartDialog(dialog);
+            d.OnDialogFinished += OnDialogFinished;
+            Cursor.lockState = CursorLockMode.Locked;
+            Cursor.visible = false;
+        }
     }
 
     public void EndBattle()
@@ -560,6 +567,11 @@ public class BattleManager : MonoBehaviour
         onWin?.Invoke();
     }
 
+    void WinAfterDelay()
+    {
+        Win();
+    }
+
     void Update()
     {
         if(canWin == false) return;
@@ -605,7 +617,7 @@ public class BattleManager : MonoBehaviour
         
         if (combatants.Count > 0 && enemies.Count == 0 && canWin)
         {
-            Invoke("Win", 2f);
+            Invoke("WinAfterDelay", 2f);
             canWin = false;
         }
 

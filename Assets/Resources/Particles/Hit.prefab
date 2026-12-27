@@ -6227,7 +6227,7 @@ ParticleSystem:
       maxColor: {r: 1, g: 1, b: 1, a: 1}
       maxGradient:
         serializedVersion: 2
-        key0: {r: 1, g: 1, b: 1, a: 1}
+        key0: {r: 1, g: 1, b: 1, a: 0.654902}
         key1: {r: 1, g: 1, b: 1, a: 0}
         key2: {r: 0, g: 0.28627452, b: 1, a: 0.039215688}
         key3: {r: 0, g: 0.12156863, b: 0.59607846, a: 0.039215688}
@@ -6252,7 +6252,7 @@ ParticleSystem:
         atime6: 0
         atime7: 0
         m_Mode: 0
-        m_ColorSpace: -1
+        m_ColorSpace: 0
         m_NumColorKeys: 2
         m_NumAlphaKeys: 2
       minGradient:

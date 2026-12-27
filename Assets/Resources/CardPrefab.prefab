@@ -34,7 +34,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 6.7199783, y: -4.3699875}
+  m_AnchoredPosition: {x: 2.2, y: 1}
   m_SizeDelta: {x: 20.76, y: 25.26}
   m_Pivot: {x: 0, y: 1}
 --- !u!222 &5486553635443225900
@@ -67,8 +67,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: 1
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 929d3da01349e8346a842f08965c8b7b, type: 2}
-  m_sharedMaterial: {fileID: -836184801289116373, guid: 929d3da01349e8346a842f08965c8b7b, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 8d7683a525c53fe4e955ced15107bd93, type: 2}
+  m_sharedMaterial: {fileID: -836184801289116373, guid: 8d7683a525c53fe4e955ced15107bd93, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -381,8 +381,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 5.1200027, y: 1.1300125}
-  m_SizeDelta: {x: 20.76, y: 25.26}
+  m_AnchoredPosition: {x: 2.8625, y: 1.1300125}
+  m_SizeDelta: {x: 25.5175, y: 25.26}
   m_Pivot: {x: 0, y: 1}
 --- !u!222 &2364139738358611160
 CanvasRenderer:
@@ -412,10 +412,10 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 20
+  m_text: 1
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 929d3da01349e8346a842f08965c8b7b, type: 2}
-  m_sharedMaterial: {fileID: -836184801289116373, guid: 929d3da01349e8346a842f08965c8b7b, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 8d7683a525c53fe4e955ced15107bd93, type: 2}
+  m_sharedMaterial: {fileID: -836184801289116373, guid: 8d7683a525c53fe4e955ced15107bd93, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -550,8 +550,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: Basic Strike
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 929d3da01349e8346a842f08965c8b7b, type: 2}
-  m_sharedMaterial: {fileID: -836184801289116373, guid: 929d3da01349e8346a842f08965c8b7b, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 8d7683a525c53fe4e955ced15107bd93, type: 2}
+  m_sharedMaterial: {fileID: -836184801289116373, guid: 8d7683a525c53fe4e955ced15107bd93, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -920,8 +920,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: Slashing Damage
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 929d3da01349e8346a842f08965c8b7b, type: 2}
-  m_sharedMaterial: {fileID: -836184801289116373, guid: 929d3da01349e8346a842f08965c8b7b, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 8d7683a525c53fe4e955ced15107bd93, type: 2}
+  m_sharedMaterial: {fileID: -836184801289116373, guid: 8d7683a525c53fe4e955ced15107bd93, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -1236,8 +1236,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 38.9, y: -10.5}
-  m_SizeDelta: {x: 32, y: 32}
+  m_AnchoredPosition: {x: 31.2, y: -1.5}
+  m_SizeDelta: {x: 24, y: 24}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &2798075593038216541
 CanvasRenderer:

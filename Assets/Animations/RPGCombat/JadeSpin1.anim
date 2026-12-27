@@ -101731,13 +101731,13 @@ AnimationClip:
   - time: 0.31666666
     functionName: Particle
     data: 
-    objectReferenceParameter: {fileID: 5613540047909458811, guid: aac4372511be50d4d8a64df2e3e73a2a, type: 3}
+    objectReferenceParameter: {fileID: 309480444895470982, guid: 0b438317290236a4d810faf909da4c99, type: 3}
     floatParameter: 0
     intParameter: 0
     messageOptions: 0
   - time: 0.78333336
     functionName: Hit
-    data: Duck
+    data: Jump
     objectReferenceParameter: {fileID: 0}
     floatParameter: 0
     intParameter: 0
@@ -101745,13 +101745,13 @@ AnimationClip:
   - time: 0.8333333
     functionName: Particle
     data: 
-    objectReferenceParameter: {fileID: 5613540047909458811, guid: aac4372511be50d4d8a64df2e3e73a2a, type: 3}
+    objectReferenceParameter: {fileID: 309480444895470982, guid: 0b438317290236a4d810faf909da4c99, type: 3}
     floatParameter: 0
     intParameter: 0
     messageOptions: 0
   - time: 1.1
     functionName: Hit
-    data: Duck
+    data: Jump
     objectReferenceParameter: {fileID: 0}
     floatParameter: 0
     intParameter: 0

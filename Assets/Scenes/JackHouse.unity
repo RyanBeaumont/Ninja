@@ -5478,6 +5478,7 @@ MonoBehaviour:
   - {fileID: 8346498964973016767, guid: 1ef6aa7223e7f4449997993b4667feef, type: 3}
   hideObjects: []
   battleMusic: {fileID: 8300000, guid: b5b3142626e681d469109f18dcca0e8c, type: 3}
+  battleArena: {fileID: 0}
 --- !u!114 &419053743
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -26819,8 +26820,8 @@ MonoBehaviour:
   blockInteraction: 0
   failBranch: 
   dialog:
-  - text: "This is your parents\u2019 room. You probably shouldn\u2019t enter or
-      else they will NOTICE you. Your quest might get delayed until after dinner.\r\n"
+  - text: "This is your mom\u2019s room. You probably shouldn\u2019t enter or else
+      she will NOTICE you. Your quest might get delayed until after dinner.\r\n"
     name: 
     character: {fileID: 0}
     pose: 

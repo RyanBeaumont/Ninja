@@ -91,6 +91,7 @@ MonoBehaviour:
   initiative: 0
   statusEffects: []
   copyAnimator: {fileID: 3532377157586905699}
+  endBattleOnKill: 1
   attackPatterns:
   - attackPattern: KnifeTripleStab
     attackName: Stabby Stab

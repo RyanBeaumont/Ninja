@@ -72177,7 +72177,8 @@ MonoBehaviour:
     pose: SittingDown
     cameraAngle: 4
     face: Blank
-  - text: Our stuff has already been moved to the house, there's no backing out now
+  - text: We've already bought the house and moved everything in, no use complaining
+      now
     name: Mom
     character: {fileID: 1880888226}
     pose: SittingDown

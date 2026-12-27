@@ -394,6 +394,7 @@ MonoBehaviour:
   - {fileID: 8346498964973016767, guid: 8e36395a8599de849922151b8da5e2a8, type: 3}
   hideObjects: []
   battleMusic: {fileID: 0}
+  battleArena: {fileID: 0}
 --- !u!1 &187617254
 GameObject:
   m_ObjectHideFlags: 0
@@ -727,6 +728,7 @@ MonoBehaviour:
   - {fileID: 8346498964973016767, guid: 29a001229a0478c4697e5dfd649414f2, type: 3}
   hideObjects: []
   battleMusic: {fileID: 0}
+  battleArena: {fileID: 0}
 --- !u!1 &255052426 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 8629889987127832614, guid: e65782f1295db9a4b812124dd98b448e, type: 3}
@@ -997,6 +999,7 @@ MonoBehaviour:
   - {fileID: 8346498964973016767, guid: 471389ca332ff9345b9172651d8a2569, type: 3}
   hideObjects: []
   battleMusic: {fileID: 0}
+  battleArena: {fileID: 0}
 --- !u!1001 &632780854
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1088,6 +1091,7 @@ MonoBehaviour:
   - {fileID: 8346498964973016767, guid: d10e70305603f3b4e988cc0051bf78aa, type: 3}
   hideObjects: []
   battleMusic: {fileID: 0}
+  battleArena: {fileID: 0}
 --- !u!136 &632780859
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -1539,7 +1543,15 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 4358426915205826297, guid: 0c76144449242fc41ba1d85537f91f08, type: 3}
       insertIndex: -1
       addedObject: {fileID: 812761112}
+    - targetCorrespondingSourceObject: {fileID: 4358426915205826297, guid: 0c76144449242fc41ba1d85537f91f08, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 812761114}
   m_SourcePrefab: {fileID: 100100000, guid: 0c76144449242fc41ba1d85537f91f08, type: 3}
+--- !u!4 &812761110 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 3978911043939736643, guid: 0c76144449242fc41ba1d85537f91f08, type: 3}
+  m_PrefabInstance: {fileID: 812761109}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &812761111 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 4358426915205826297, guid: 0c76144449242fc41ba1d85537f91f08, type: 3}
@@ -1562,9 +1574,10 @@ MonoBehaviour:
   blockInteraction: 0
   failBranch: 
   enemies:
-  - {fileID: 8346498964973016767, guid: c6fe8b631dc88524aa8928bb91be45e0, type: 3}
+  - {fileID: 8346498964973016767, guid: bf624347d4f3a4641846aae466b7870b, type: 3}
   hideObjects: []
   battleMusic: {fileID: 8300000, guid: f9a1c497d6308274faf8dea76ff4e099, type: 3}
+  battleArena: {fileID: 0}
 --- !u!136 &812761113
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -1588,6 +1601,37 @@ CapsuleCollider:
   m_Height: 1
   m_Direction: 1
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &812761114
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 812761111}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14ce5c596a29e284c91b0e2209200b81, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  encounterID: 
+  active: 1
+  blockInteraction: 0
+  failBranch: 
+  dialog:
+  - text: Ouch!!!
+    name: 
+    character: {fileID: 812761110}
+    pose: Launcher
+    cameraAngle: 2
+    face: 
+  - text: Jade has fallen
+    name: 
+    character: {fileID: 812761110}
+    pose: Defeated
+    cameraAngle: 2
+    face: 
+  turnToFace: 0
+  snapPlayerPosition: 0
 --- !u!1 &823241014 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 7483047974945771247, guid: 819b977d9379dd9419c9771c0231ac6e, type: 3}
@@ -1904,6 +1948,7 @@ MonoBehaviour:
   - {fileID: 8346498964973016767, guid: 415c5bcff5cebfb44bbc4f942a2a8011, type: 3}
   hideObjects: []
   battleMusic: {fileID: 0}
+  battleArena: {fileID: 0}
 --- !u!1001 &997072765
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1991,6 +2036,7 @@ MonoBehaviour:
   - {fileID: 8346498964973016767, guid: 415c5bcff5cebfb44bbc4f942a2a8011, type: 3}
   hideObjects: []
   battleMusic: {fileID: 0}
+  battleArena: {fileID: 0}
 --- !u!1001 &1141459522
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2826,6 +2872,7 @@ MonoBehaviour:
   - {fileID: 8346498964973016767, guid: f2e9ea965b4b6ae48bdfb24574e06f24, type: 3}
   hideObjects: []
   battleMusic: {fileID: 0}
+  battleArena: {fileID: 0}
 --- !u!1 &1975563848 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 3696915577932073333, guid: 5812d650579aff444b6dde44e204a39e, type: 3}
@@ -3041,6 +3088,7 @@ MonoBehaviour:
   - {fileID: 8346498964973016767, guid: 874fc4e0578ffc643a1349593d5aa6db, type: 3}
   hideObjects: []
   battleMusic: {fileID: 0}
+  battleArena: {fileID: 0}
 --- !u!1001 &1414597676050615392
 PrefabInstance:
   m_ObjectHideFlags: 0

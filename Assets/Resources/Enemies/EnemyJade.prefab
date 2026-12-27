@@ -68,6 +68,7 @@ MonoBehaviour:
   initiative: 0
   statusEffects: []
   copyAnimator: {fileID: 0}
+  endBattleOnKill: 1
   attackPatterns:
   - attackPattern: Slap
     attackName: Prepare to Die
@@ -83,6 +84,7 @@ MonoBehaviour:
       additive: 0
       duration: 0
       removeOnHit: 0
+      buff: 1
       caller: {fileID: 0}
       statusUpdate: 0
       particleEffect: {fileID: 0}
@@ -105,6 +107,7 @@ MonoBehaviour:
       additive: 0
       duration: -1
       removeOnHit: 1
+      buff: 1
       caller: {fileID: 0}
       statusUpdate: 0
       particleEffect: {fileID: 0}
@@ -143,6 +146,7 @@ MonoBehaviour:
       additive: 1
       duration: -1
       removeOnHit: 0
+      buff: 1
       caller: {fileID: 0}
       statusUpdate: 0
       particleEffect: {fileID: 0}
@@ -182,6 +186,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 8833767021225393275}
     m_Modifications:
+    - target: {fileID: 360224516710609014, guid: 7e9d023fa1186ec49af4942c19d6fafb, type: 3}
+      propertyPath: m_PresetInfoIsWorld
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 3419468283069111069, guid: 7e9d023fa1186ec49af4942c19d6fafb, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
@@ -320,7 +328,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8227785349284725193, guid: 7e9d023fa1186ec49af4942c19d6fafb, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: 0.933
+      value: 2.65
       objectReference: {fileID: 0}
     - target: {fileID: 8227785349284725193, guid: 7e9d023fa1186ec49af4942c19d6fafb, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x

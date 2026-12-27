@@ -33,6 +33,7 @@ public class Combatant : MonoBehaviour
     [HideInInspector] public float initiative = 0f;
     public List<StatusEffect> statusEffects = new List<StatusEffect>();
     public Animator copyAnimator = null;
+    public bool endBattleOnKill = false;
 
     //Animation properties
     Transform model;
@@ -274,7 +275,11 @@ public class Combatant : MonoBehaviour
 
     public virtual void OnDeath()
     {
-       
+        if (endBattleOnKill)
+        {
+            BattleManager.Instance.Win(true);
+            AudioManager.Instance.PlaySoundEffect("explosion");
+        }
         if(HasStatusEffect("Choked") != null)
         {
             foreach(Combatant c in BattleManager.Instance.combatants) c.RemoveStatusEffect("Choking");
@@ -507,7 +512,10 @@ public class Combatant : MonoBehaviour
             if(sprite == null) sprite = Resources.Load<Sprite>($"Sprites/{effect.name}");
             iconImage.sprite = sprite;
             TMP_Text durationText = statusIcon.GetComponentInChildren<TMP_Text>();
-            durationText.text = "";
+            if(effect.amount > 1) {durationText.text = effect.amount.ToString();}
+            else if(effect.amount != 0 && effect.amount != 1) durationText.text = $"{effect.amount*100}%";
+            else if(effect.amount == 1 && effect.duration != -1) {durationText.text = $"{effect.duration}t";}
+            else durationText.text = "";
         }
     }
 

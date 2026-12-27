@@ -589,7 +589,7 @@ public class CardDatabase : MonoBehaviour
         {
             cardName = "Smart Strike",
             description = "Draw a card",
-            cost = 2,
+            cost = 1,
             artwork = "IconFist",
             cardClass = CardClass.None,
             level = 3,
@@ -597,7 +597,7 @@ public class CardDatabase : MonoBehaviour
             {
                 new DamageAction()
                 {
-                    damage = "20 + 20*LOW",
+                    damage = "15 + 15*LOW",
                     animation = "Jab",
                     damageType = DamageType.Bludgeoning,
                     targetType = TargetType.SingleEnemy,
@@ -1200,7 +1200,7 @@ public class CardDatabase : MonoBehaviour
             artwork = "IconPsychic",
             cardClass = CardClass.Psychic,
 
-            level = 11,
+            level = 14,
             cost = 2,
             effects = new List<GameAction>()
             {
@@ -1305,7 +1305,7 @@ public class CardDatabase : MonoBehaviour
             artwork = "IconSuperSaiyan",
             cost = 3,
             cardClass = CardClass.Psychic,
-            level = 14,
+            level = 11,
             effects = new List<GameAction>()
             {
                 new StatusEffectAction()
@@ -1345,17 +1345,17 @@ public class CardDatabase : MonoBehaviour
         allCards.Add(new Card()
         {
             cardName = "Search for Answers",
-            description = "Discard 2 cards. Draw 2 cards",
+            description = "Discard 2 cards. Draw 3 cards",
             artwork = "IconCard",
             cardClass = CardClass.Warrior,
-            cost = 0,
+            cost = 1,
             discardCost = 2,
             level = 9,
             effects = new List<GameAction>()
             {
             new DrawCardsAction()
                 {
-                    cardCount = 2,
+                    cardCount = 3,
                     animation = "GatherChi",
                     targetType = TargetType.Self
                 }
@@ -1412,9 +1412,9 @@ public class CardDatabase : MonoBehaviour
         {
             cardName = "Feed with Blood",
             cardClass = CardClass.Warrior,
-            description = "Gain 2 MP. Must discard 2 cards",
+            description = "Gain 2 MP. Must discard 1 card",
             cost = 0,
-            discardCost = 2,
+            discardCost = 1,
             level = 8,
             artwork = "IconSuperSaiyan",
             effects = new List<GameAction>()
@@ -1543,7 +1543,7 @@ public class CardDatabase : MonoBehaviour
             cost = 2,
             cardClass = CardClass.Warrior,
             artwork = "IconCard",
-            level = 10,
+            level = 15,
             effects = new List<GameAction>()
             {
                 new StatusEffectAction()
@@ -1669,7 +1669,7 @@ public class CardDatabase : MonoBehaviour
             cardName = "Here It Comes!",
             description = "Double your STRENGTH for your next turn",
             cost = 4,
-            level = 14,
+            level = 10,
             artwork = "IconSuperSaiyan",
             cardClass = CardClass.Warrior,
             effects = new List<GameAction>()

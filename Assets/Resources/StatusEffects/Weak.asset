@@ -19,9 +19,9 @@ MonoBehaviour:
     amount: 1
     description: Target is weak to all damage types
     additive: 1
-    duration: 2
+    duration: 1
     removeOnHit: 0
     buff: 0
     caller: {fileID: 0}
-    statusUpdate: 2
+    statusUpdate: 0
     particleEffect: {fileID: 0}

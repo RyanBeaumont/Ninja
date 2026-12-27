@@ -91,6 +91,7 @@ MonoBehaviour:
   initiative: 0
   statusEffects: []
   copyAnimator: {fileID: 0}
+  endBattleOnKill: 0
   attackPatterns:
   - attackPattern: SwordHeavy, SwordHeavy
     attackName: Strike HARD
@@ -266,6 +267,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 8833767021225393275}
     m_Modifications:
+    - target: {fileID: 360224516710609014, guid: 7e9d023fa1186ec49af4942c19d6fafb, type: 3}
+      propertyPath: m_PresetInfoIsWorld
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 3419468283069111069, guid: 7e9d023fa1186ec49af4942c19d6fafb, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
@@ -404,7 +409,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8227785349284725193, guid: 7e9d023fa1186ec49af4942c19d6fafb, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: 1.175
+      value: 2.05
       objectReference: {fileID: 0}
     - target: {fileID: 8227785349284725193, guid: 7e9d023fa1186ec49af4942c19d6fafb, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x

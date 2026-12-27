@@ -208,6 +208,7 @@ MonoBehaviour:
   initiative: 0
   statusEffects: []
   copyAnimator: {fileID: 0}
+  endBattleOnKill: 0
   attackPatterns:
   - attackPattern: SwordBackhand, Slash, SwordBackhand
     attackName: Shredder
@@ -223,6 +224,7 @@ MonoBehaviour:
       additive: 0
       duration: 1
       removeOnHit: 0
+      buff: 1
       caller: {fileID: 0}
       statusUpdate: 0
       particleEffect: {fileID: 0}
@@ -245,6 +247,7 @@ MonoBehaviour:
       additive: 0
       duration: 0
       removeOnHit: 0
+      buff: 1
       caller: {fileID: 0}
       statusUpdate: 0
       particleEffect: {fileID: 0}
@@ -267,6 +270,7 @@ MonoBehaviour:
       additive: 0
       duration: 0
       removeOnHit: 0
+      buff: 1
       caller: {fileID: 0}
       statusUpdate: 0
       particleEffect: {fileID: 0}
@@ -304,6 +308,7 @@ MonoBehaviour:
       additive: 1
       duration: -1
       removeOnHit: 0
+      buff: 1
       caller: {fileID: 0}
       statusUpdate: 0
       particleEffect: {fileID: 0}

@@ -1559,6 +1559,13 @@ AnimationClip:
   m_HasGenericRootTransform: 0
   m_HasMotionFloatCurves: 0
   m_Events:
+  - time: 0.5
+    functionName: Particle
+    data: 
+    objectReferenceParameter: {fileID: 309480444895470982, guid: 0b438317290236a4d810faf909da4c99, type: 3}
+    floatParameter: 0
+    intParameter: 0
+    messageOptions: 0
   - time: 0.8
     functionName: Hit
     data: Duck
@@ -1566,10 +1573,24 @@ AnimationClip:
     floatParameter: 0
     intParameter: 0
     messageOptions: 0
+  - time: 1.0666667
+    functionName: Particle
+    data: 
+    objectReferenceParameter: {fileID: 309480444895470982, guid: 0b438317290236a4d810faf909da4c99, type: 3}
+    floatParameter: 0
+    intParameter: 0
+    messageOptions: 0
   - time: 1.2666667
     functionName: Hit
     data: Duck
     objectReferenceParameter: {fileID: 0}
+    floatParameter: 0
+    intParameter: 0
+    messageOptions: 0
+  - time: 1.6666666
+    functionName: Particle
+    data: 
+    objectReferenceParameter: {fileID: 7590665085625613400, guid: 6a9299f3483a50c42b55acc40f0f211f, type: 3}
     floatParameter: 0
     intParameter: 0
     messageOptions: 0
