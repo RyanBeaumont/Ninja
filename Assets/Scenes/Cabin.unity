@@ -1600,7 +1600,7 @@ GameObject:
   - component: {fileID: 419053747}
   - component: {fileID: 419053746}
   m_Layer: 0
-  m_Name: Storm
+  m_Name: StormDemo
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -2368,6 +2368,69 @@ PrefabInstance:
 Transform:
   m_CorrespondingSourceObject: {fileID: 6231278477969313993, guid: 78532bd5430b50f4889efc2c1c7c661f, type: 3}
   m_PrefabInstance: {fileID: 479835154}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &482919628
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 1270956951}
+    m_Modifications:
+    - target: {fileID: 8610776357335420716, guid: e65782f1295db9a4b812124dd98b448e, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -1.445681
+      objectReference: {fileID: 0}
+    - target: {fileID: 8610776357335420716, guid: e65782f1295db9a4b812124dd98b448e, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8610776357335420716, guid: e65782f1295db9a4b812124dd98b448e, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 1.363874
+      objectReference: {fileID: 0}
+    - target: {fileID: 8610776357335420716, guid: e65782f1295db9a4b812124dd98b448e, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.965926
+      objectReference: {fileID: 0}
+    - target: {fileID: 8610776357335420716, guid: e65782f1295db9a4b812124dd98b448e, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8610776357335420716, guid: e65782f1295db9a4b812124dd98b448e, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0.2588185
+      objectReference: {fileID: 0}
+    - target: {fileID: 8610776357335420716, guid: e65782f1295db9a4b812124dd98b448e, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8610776357335420716, guid: e65782f1295db9a4b812124dd98b448e, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8610776357335420716, guid: e65782f1295db9a4b812124dd98b448e, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 30
+      objectReference: {fileID: 0}
+    - target: {fileID: 8610776357335420716, guid: e65782f1295db9a4b812124dd98b448e, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8629889987127832614, guid: e65782f1295db9a4b812124dd98b448e, type: 3}
+      propertyPath: m_Name
+      value: Storm
+      objectReference: {fileID: 0}
+    m_RemovedComponents:
+    - {fileID: 3381023518492330136, guid: e65782f1295db9a4b812124dd98b448e, type: 3}
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: e65782f1295db9a4b812124dd98b448e, type: 3}
+--- !u!4 &482919629 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 8610776357335420716, guid: e65782f1295db9a4b812124dd98b448e, type: 3}
+  m_PrefabInstance: {fileID: 482919628}
   m_PrefabAsset: {fileID: 0}
 --- !u!1001 &485204539
 PrefabInstance:
@@ -3922,6 +3985,7 @@ Transform:
   m_Children:
   - {fileID: 1320128508}
   - {fileID: 419053738}
+  - {fileID: 1270956951}
   - {fileID: 1151932587}
   - {fileID: 709982292}
   - {fileID: 883965461}
@@ -5780,6 +5844,397 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 7823580282688705621, guid: 819b977d9379dd9419c9771c0231ac6e, type: 3}
   m_PrefabInstance: {fileID: 1247604268}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1270956950
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1270956951}
+  - component: {fileID: 1270956959}
+  - component: {fileID: 1270956958}
+  - component: {fileID: 1270956957}
+  - component: {fileID: 1270956956}
+  - component: {fileID: 1270956955}
+  - component: {fileID: 1270956954}
+  - component: {fileID: 1270956953}
+  - component: {fileID: 1270956952}
+  m_Layer: 0
+  m_Name: StormFull
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 0
+--- !u!4 &1270956951
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1270956950}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0.37575224, z: -0, w: 0.9267202}
+  m_LocalPosition: {x: 5, y: 1.43, z: -3}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 482919629}
+  m_Father: {fileID: 820919641}
+  m_LocalEulerAnglesHint: {x: 0, y: -44.142, z: 0}
+--- !u!114 &1270956952
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1270956950}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 61b4ef69776623b4f92b74bdf634fb1e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  encounterID: 
+  active: 1
+  blockInteraction: 0
+  failBranch: 
+  sceneName: ThadHouse
+  spawnPointIndex: 0
+  sceneVariant: 0
+  skybox: {fileID: 0}
+  cameraTarget: {fileID: 1270956951}
+--- !u!114 &1270956953
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1270956950}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14ce5c596a29e284c91b0e2209200b81, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  encounterID: 
+  active: 1
+  blockInteraction: 0
+  failBranch: 
+  dialog:
+  - text: "Hey Storm.. What are you\u2026"
+    name: Stretch
+    character: {fileID: 1320128508}
+    pose: HandsOnHips
+    cameraAngle: 0
+    face: Happy
+  - text: Storm! No! We're not killers!
+    name: Stretch
+    character: {fileID: 1320128508}
+    pose: Explaining
+    cameraAngle: 2
+    face: Mad
+  - text: "I\u2019m just doing what needs to be done. We have our orders, Stretch.
+      You know them just as well as I do\r\n"
+    name: Storm
+    character: {fileID: 482919629}
+    pose: Explaining
+    cameraAngle: 0
+    face: Confused
+  - text: "You\u2019re not thinking straight! Storm, this isn\u2019t you!\r\n"
+    name: Stretch
+    character: {fileID: 1320128508}
+    pose: Explaining
+    cameraAngle: 2
+    face: Mad
+  - text: 'Tell me what you were doing here, Jack. Are you working with the kid?
+
+'
+    name: Storm
+    character: {fileID: 482919629}
+    pose: HandsOnHips
+    cameraAngle: 3
+    face: Surprised
+  - text: "N.. No! I don\u2019t know what I was doing\u2026 I was being a detective,
+      that\u2019s all"
+    name: Spartan Jack
+    character: {fileID: 1923886051}
+    pose: SittingDown
+    cameraAngle: 4
+    face: Confused
+  - text: "Pfft, detectives don\u2019t break into the dojo at night. And they definitely
+      don\u2019t steal our most valuable family weapons. I saw the lockpicks in your
+      pocket."
+    name: Storm
+    character: {fileID: 482919629}
+    pose: ArmsCrossed
+    cameraAngle: 3
+    face: Confused
+  - text: ...
+    name: Spartan Jack
+    character: {fileID: 1923886051}
+    pose: SittingDown
+    cameraAngle: 4
+    face: Blank
+  - text: "That\u2019s right, stay silent, I\u2019m onto you. You\u2019re not just
+      some random kid, you\u2019re a SPARTAN!\r\n"
+    name: Storm
+    character: {fileID: 482919629}
+    pose: Explaining
+    cameraAngle: 3
+    face: Mad
+  - text: "That\u2019s.. A thing? Besides just me?"
+    name: Spartan Jack
+    character: {fileID: 1923886051}
+    pose: SittingDown
+    cameraAngle: 4
+    face: Confused
+  - text: "I dunno, Storm, he seems like a normal kid. He might just be someone\u2019s
+      pawn"
+    name: Stretch
+    character: {fileID: 1320128508}
+    pose: Embarrassed
+    cameraAngle: 2
+    face: Confused
+  - text: Ex-CUSE me? A PAWN?
+    name: Spartan Jack
+    character: {fileID: 1923886051}
+    pose: SittingDown
+    cameraAngle: 4
+    face: Mad
+  - text: "You think it\u2019s a COINCIDENCE that just as we start having problems
+      with the rival dojo\u2013 who call themselves the Spartans\u2013 this kid named
+      Spartan Jack appears out of nowhere with some crazy new weapon?"
+    name: Storm
+    character: {fileID: 482919629}
+    pose: Sassy
+    cameraAngle: 3
+    face: Confused
+  - text: "Jack\u2019s family sword doesn\u2019t even do anything. He showed it to
+      me last night.. he did some like, kicky thingy and broke through the wall but
+      that was it. Kind of a cute trick \r\n"
+    name: Stretch
+    character: {fileID: 1320128508}
+    pose: Embarrassed
+    cameraAngle: 0
+    face: Confused
+  - text: EX-CUUUUSE ME?!?!
+    name: Spartan Jack
+    character: {fileID: 1923886051}
+    pose: SittingDown
+    cameraAngle: 4
+    face: Mad
+  - text: "Hm. Even if his sword is useless, JACK might be dangerous, with his nose
+      in our top secret business. And that Spartan name... Ugh, I do so much to maintain
+      order around here, you know I don\u2019t like when the pieces don\u2019t fit"
+    name: Storm
+    character: {fileID: 482919629}
+    pose: Explaining
+    cameraAngle: 3
+    face: Surprised
+  - text: "*Ungghhh* I\u2019m getting an awful headache. Let\u2019s get this over
+      with."
+    name: Storm
+    character: {fileID: 482919629}
+    pose: Unsheath
+    cameraAngle: 7
+    face: Dissapointed
+  - text: (Storm presses the blade of her axe to your neck)
+    name: 
+    character: {fileID: 482919629}
+    pose: SittingDown
+    cameraAngle: 4
+    face: Surprised
+  turnToFace: 0
+  snapPlayerPosition: 0
+--- !u!114 &1270956954
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1270956950}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 84032070fc2fd3049ac74cb69c5bde1b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  encounterID: 
+  active: 1
+  blockInteraction: 0
+  failBranch: 
+  model: {fileID: 1320128508}
+  rotationSpeed: 720
+  waypoints:
+  - waypointTransform: {fileID: 1151932587}
+    animation: Walking
+    duration: 1.5
+    sound: 
+  - waypointTransform: {fileID: 709982292}
+    animation: Walking
+    duration: 1
+    sound: 
+  waitForEnd: 1
+  cameraSource: {fileID: 1120917789}
+--- !u!114 &1270956955
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1270956950}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14ce5c596a29e284c91b0e2209200b81, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  encounterID: 
+  active: 1
+  blockInteraction: 0
+  failBranch: 
+  dialog:
+  - text: 'You awaken to a mysterious chamber...
+
+      And struggle against the
+      ropes binding you'
+    name: 
+    character: {fileID: 1923886051}
+    pose: SittingDown
+    cameraAngle: 4
+    face: Angry
+  - text: 'Oh, good.
+
+      You''re awake'
+    name: Storm
+    character: {fileID: 482919629}
+    pose: ArmsCrossed
+    cameraAngle: 2
+    face: Surprised
+  - text: 'There was another who broke into the dojo--
+
+      A kid.'
+    name: Storm
+    character: {fileID: 482919629}
+    pose: ArmsCrossed
+    cameraAngle: 3
+    face: Mad
+  - text: Tell me who it was and you don't have to die
+    name: Storm
+    character: {fileID: 482919629}
+    pose: ArmsCrossed
+    cameraAngle: 3
+    face: Disappointed
+  - text: 'Die??!
+
+      Isn''t that a little... Excessive? We''re f-- friends, right?'
+    name: Spartan Jack
+    character: {fileID: 1923886051}
+    pose: SittingDown
+    cameraAngle: 4
+    face: Surprised
+  - text: "Tell me who he was, Jack! If I had my say, you wouldn\u2019t die\u2026\r\nBut
+      it\u2019s not up to me. It\u2019s up to the Boss \u2013\r\n"
+    name: Storm
+    character: {fileID: 482919629}
+    pose: ArmsCrossed
+    cameraAngle: 3
+    face: Surprised
+  - text: 'Sensei?
+
+'
+    name: Spartan Jack
+    character: {fileID: 1923886051}
+    pose: SittingDown
+    cameraAngle: 3
+    face: Surprised
+  - text: "My father isn\u2019t involved. This operation is between me, Stretch,
+      and\u2026\r\n"
+    name: Storm
+    character: {fileID: 482919629}
+    pose: ArmsCrossed
+    cameraAngle: 3
+    face: Surprised
+  turnToFace: 1
+  snapPlayerPosition: 0
+--- !u!114 &1270956956
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1270956950}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e114ab93b5066be4c80a680534745c22, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  pose: HandsOnHips
+  face: Blank
+  combatIdle: 
+  combatWeapon: {fileID: 0}
+  color: {r: 0, g: 0, b: 0, a: 0}
+  heightOffset: 0
+--- !u!114 &1270956957
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1270956950}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 55c98763bde1e894f9c5f6a304ca39dc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  encounterID: 
+  active: 1
+  blockInteraction: 0
+  failBranch: 
+--- !u!95 &1270956958
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1270956950}
+  m_Enabled: 1
+  m_Avatar: {fileID: 9000000, guid: 05bd048e3e6ea7f418fafb8a6e6f5baa, type: 3}
+  m_Controller: {fileID: 9100000, guid: 4abfd846172c05c4d9640c387e26d453, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
+--- !u!136 &1270956959
+CapsuleCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1270956950}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Radius: 5
+  m_Height: 1
+  m_Direction: 1
+  m_Center: {x: 0, y: 0, z: 0}
 --- !u!1001 &1271921550
 PrefabInstance:
   m_ObjectHideFlags: 0
